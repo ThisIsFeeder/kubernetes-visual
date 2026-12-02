@@ -1,298 +1,298 @@
-# Kubernetes Visual — Plano de implementação
+# Kubernetes Visual — Implementation plan
 
-> Status (27/11/2026): **Fase 1 concluída e publicada. Trilha CKS completa** (página da prova, dicas e módulo 06, adiantados do item 16 da Fase 5). **ADRs 001–007 aceitos e implementados**, incluindo o motor de simulação (S1). Também adiantados da Fase 6: idioma sob demanda (ADR-003) e páginas por lição (C3, ADR-005). **Simulador de falha de node (S2) pronto.** Próximo: S3, S4 e S5 da Fase 2. Ver “Progresso” abaixo.
-> Legenda do backlog: ✅ feito · 🟡 parcial · sem marca = não iniciado.
-> Data da análise: 27/11/2026 · Commit analisado: `7ad7b9f` (branch `main`).
+> Status (11/27/2026): **Phase 1 complete and published. CKS track complete** (exam page, tips and module 06, brought forward from Phase 5 item 16). **ADRs 001–007 accepted and implemented**, including the simulation engine (S1). Also brought forward from Phase 6: on-demand language loading (ADR-003) and per-lesson pages (C3, ADR-005). **Node failure simulator (S2) is ready.** Next: S3, S4 and S5 of Phase 2. See “Progress” below.
+> Backlog legend: ✅ done · 🟡 partial · no mark = not started.
+> Analysis date: 11/27/2026 · Commit analyzed: `7ad7b9f` (branch `main`).
 
 ---
 
-## Progresso
+## Progress
 
-| Data | Item | Situação |
+| Date | Item | Status |
 |---|---|---|
-| 27/11/2026 | ADR-001 (Docker) | Implementado localmente: `Dockerfile`, `docker/Dockerfile.dev`, `docker-compose.yml`, `Makefile`, CI em `.github/workflows/test.yml` (ainda não enviado) |
-| 27/11/2026 | F1 Testes E2E | Implementado: 10 testes Playwright (236 passos × 2 idiomas, terminal, abas, idioma, teclado, layout desktop/celular) |
-| 27/11/2026 | F2 Paridade i18n | Implementado: `npm run test:i18n` |
-| 27/11/2026 | Unitários do terminal | Implementado: 11 testes `node:test` |
-| 27/11/2026 | Bug encontrado pelos testes | Caixa “Na prova” estourava a largura no passo `sched-1` (rolagem horizontal da página) — corrigido |
-| 27/11/2026 | F4 Refatoração (ADR-002) | Implementado localmente: `index.html` 80 KB → 7 KB + `css/app.css` + `js/{geometry,content,renderer,ui}.js`; `term.js` → `js/term/{lessons,files,engine}.js`; dados em `data/` e `i18n/`. DOM dos 236 passos idêntico antes/depois |
-| 27/11/2026 | F5 Versão de referência + EndpointSlice | Implementado localmente: `data/meta.js` com **Kubernetes v1.37** (versão das provas CKA/CKAD na página oficial da Linux Foundation, conferida em 27/11/2026), exibida no menu lateral com link da fonte; terminal simula v1.37.0; `kubectl get endpointslices` (com `-l kubernetes.io/service-name=`), `get endpoints` mostra o aviso real de deprecated (v1.33+); textos e comandos das lições trocados para EndpointSlice; exemplo de upgrade do kubeadm passa a 1.35 → 1.36 → 1.37; `node-monitor-grace-period` = 50 s (padrão desde a v1.32, conforme a documentação oficial), com a linha do tempo de “Quando um node cai” recalculada (NotReady em ~50 s, despejo em ~5 min 50 s) |
-| 27/11/2026 | F6 Currículo CKA/CKAD | Conferido no repositório oficial `cncf/curriculum` (commit `f5ab45e`): `CKA_Curriculum_v1.37.pdf` e `CKAD_Curriculum_v1.37.pdf`. Todos os pesos de domínio e as competências batem 1:1 com `data/certs.js`. Fonte e data aparecem nas abas CKA/CKAD; teste unitário fixa os pesos oficiais |
-| 27/11/2026 | F8 SEO básico | `<title>`, description, canonical, Open Graph (com `assets/og-image.png` 1200×630), Twitter Card, JSON-LD `Course` (259 min de conteúdo), `robots.txt` e `sitemap.xml`; testes unitários. Preview no LinkedIn só pode ser validado depois de publicado (LinkedIn Post Inspector) |
-| 27/11/2026 | F7 Documentação e licença | Licença MIT (código) + CC BY 4.0 (conteúdo), aprovadas pelo autor; README em inglês e `README.pt-BR.md`; CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), SECURITY, CHANGELOG, ROADMAP; `docs/ARCHITECTURE.md`; guias de lição e de animação; templates de issue e PR |
-| 27/11/2026 | F9 Lighthouse “antes” | Medido (Lighthouse 13.6.0, container): mobile 71/94/74/100, desktop 99/95/74/100 (performance/acessibilidade/boas práticas/SEO). Detalhes e o que é artefato do ambiente local em `docs/lighthouse/README.md`; `make lighthouse` |
-| 27/11/2026 | F3 CI | Enviado ao GitHub junto com a Fase 1 (autorizado pelo autor) |
-| 27/11/2026 | Trilha CKS (etapa 1) | Conferido `CKS_Curriculum v1.37.pdf` no `cncf/curriculum` (commit `f5ab45e`): 6 domínios (15/15/10/20/20/20) e 26 competências em `data/certs.js`, com cobertura honesta (4 cobertas, 12 parciais, 10 “em breve”, cada lacuna apontando para uma lição planejada). Aba CKS no topo e terceira aba na caixa “Na prova” em 9 lições. Testes: pesos oficiais da CKS, plano para toda lacuna, paridade de `examS`, E2E. Etapa 2 (módulo “Segurança avançada”, 5 lições) a fazer uma lição por vez com revisão do autor |
-| 27/11/2026 | Trilha CKS (etapa 2) | A pedido do autor, as 5 lições foram feitas juntas: `hardening`, `sistema`, `isolamento`, `supply`, `runtime` (módulo 06, nível Avançado, 52 passos, PT/EN, dicas CKS). Cobertura CKS: 26/26 competências. Caixa “Na prova” passa a aparecer em lições só com dica CKS. Testes novos: lições citadas nos mapas existem, CKS 100% coberta, passos/legendas iguais entre cenas e textos. E2E percorre 288 passos × 2 idiomas sem erro e sem seta atravessando bloco |
-| 27/11/2026 | ADR-006 kubeconform + links | Jobs `manifests` (kubeconform v0.8.0 strict, schema v1.37.0 + CRD da HTTPRoute) e `links` (lychee) no CI; `make manifests`. Os 28 YAMLs foram validados antes contra os mesmos schemas (28/28) e um teste negativo confirmou a recusa de campo inválido |
-| 27/11/2026 | ADR-003 idioma sob demanda | `i18n/labels.js` (rótulos dos dois idiomas) + `js/boot.js` carrega só `pt.js` ou `en.js`; ~67–69 KB gzip a menos na primeira visita; `file://` conferido |
-| 27/11/2026 | ADR-005 páginas por lição | 54 páginas (`licao/`, `en/lesson/`) com metadados próprios e texto completo, sem redirecionar; sitemap com `hreflang`; teste falha se estiverem desatualizadas |
-| 27/11/2026 | ADR-004 motor de simulação (S1) | `js/sim/engine.js` com 15 testes: velocidade 0,5×–10×, pausa, passo, seek, volta exata no tempo e ações do usuário |
-| 27/11/2026 | S2 simulador de falha de node | `#sim/nodefail` (botão “Simulador” na lição): derrubar/religar qualquer node; Lease, NotReady, taint, EndpointSlice, despejo, ReplicaSet, scheduler e StatefulSet na linha do tempo; tempos ajustáveis; nenhum pod se move. 8 testes do modelo + E2E em PT/EN |
-| 28/11/2026 | Correção: abas da caixa “Na prova” | Relato de Júlio César (cluster-1, nodefail-1, módulo 06). Causa: regra introduzida com o módulo CKS forçava a única prova com dicas mesmo após clique. Regra única `CERTS_TAB` (data/certs.js) + testes unitários e E2E (27 lições × 2 idiomas, desktop e celular). Mensagens “sem dicas” corrigidas; dica CKA da lição `tudo` |
-| 28/11/2026 | Simulados KCNA e KCSA | Aba “Simulados” (`#quiz`): 30 questões originais por prova, PT/EN, distribuídas pelos pesos de `KCNA_Curriculum.pdf` e `KCSA Curriculum.pdf` (commit `f5ab45e`); formato real conferido na documentação da Linux Foundation (60 questões, 90 min, 75%). 9 testes unitários (pesos, distribuição, paridade, alternativas) + 5 E2E; links das questões verificados pelo CI via `docs/quiz-references.md` |
+| 11/27/2026 | ADR-001 (Docker) | Implemented locally: `Dockerfile`, `docker/Dockerfile.dev`, `docker-compose.yml`, `Makefile`, CI in `.github/workflows/test.yml` (not yet pushed) |
+| 11/27/2026 | F1 E2E tests | Implemented: 10 Playwright tests (236 steps × 2 languages, terminal, tabs, language, keyboard, desktop/mobile layout) |
+| 11/27/2026 | F2 i18n parity | Implemented: `npm run test:i18n` |
+| 11/27/2026 | Terminal unit tests | Implemented: 11 `node:test` tests |
+| 11/27/2026 | Bug found by the tests | The “On the exam” box overflowed the width at step `sched-1` (page horizontal scroll) — fixed |
+| 11/27/2026 | F4 Refactoring (ADR-002) | Implemented locally: `index.html` 80 KB → 7 KB + `css/app.css` + `js/{geometry,content,renderer,ui}.js`; `term.js` → `js/term/{lessons,files,engine}.js`; data in `data/` and `i18n/`. DOM of the 236 steps identical before/after |
+| 11/27/2026 | F5 Reference version + EndpointSlice | Implemented locally: `data/meta.js` with **Kubernetes v1.37** (the version of the CKA/CKAD exams on the official Linux Foundation page, checked on 11/27/2026), shown in the side menu with a link to the source; the terminal simulates v1.37.0; `kubectl get endpointslices` (with `-l kubernetes.io/service-name=`), `get endpoints` shows the real deprecation warning (v1.33+); lesson texts and commands switched to EndpointSlice; kubeadm upgrade example now goes 1.35 → 1.36 → 1.37; `node-monitor-grace-period` = 50 s (default since v1.32, per the official documentation), with the “When a node goes down” timeline recalculated (NotReady at ~50 s, eviction at ~5 min 50 s) |
+| 11/27/2026 | F6 CKA/CKAD curriculum | Checked in the official `cncf/curriculum` repository (commit `f5ab45e`): `CKA_Curriculum_v1.37.pdf` and `CKAD_Curriculum_v1.37.pdf`. All domain weights and competencies match `data/certs.js` 1:1. Source and date appear in the CKA/CKAD tabs; a unit test pins the official weights |
+| 11/27/2026 | F8 Basic SEO | `<title>`, description, canonical, Open Graph (with `assets/og-image.png` 1200×630), Twitter Card, JSON-LD `Course` (259 min of content), `robots.txt` and `sitemap.xml`; unit tests. The LinkedIn preview can only be validated after publishing (LinkedIn Post Inspector) |
+| 11/27/2026 | F7 Documentation and license | MIT license (code) + CC BY 4.0 (content), approved by the author; README in English and `README.pt-BR.md`; CONTRIBUTING, CODE_OF_CONDUCT (Contributor Covenant 2.1), SECURITY, CHANGELOG, ROADMAP; `docs/ARCHITECTURE.md`; lesson and animation guides; issue and PR templates |
+| 11/27/2026 | F9 Lighthouse “before” | Measured (Lighthouse 13.6.0, container): mobile 71/94/74/100, desktop 99/95/74/100 (performance/accessibility/best practices/SEO). Details and what is an artifact of the local environment in `docs/lighthouse/README.md`; `make lighthouse` |
+| 11/27/2026 | F3 CI | Pushed to GitHub together with Phase 1 (authorized by the author) |
+| 11/27/2026 | CKS track (stage 1) | Checked `CKS_Curriculum v1.37.pdf` in `cncf/curriculum` (commit `f5ab45e`): 6 domains (15/15/10/20/20/20) and 26 competencies in `data/certs.js`, with honest coverage (4 covered, 12 partial, 10 “coming soon”, each gap pointing to a planned lesson). CKS tab at the top and a third tab in the “On the exam” box in 9 lessons. Tests: official CKS weights, a plan for every gap, `examS` parity, E2E. Stage 2 (“Advanced security” module, 5 lessons) to be done one lesson at a time with author review |
+| 11/27/2026 | CKS track (stage 2) | At the author's request, the 5 lessons were done together: `hardening`, `system`, `isolation`, `supply`, `runtime` (module 06, Advanced level, 52 steps, PT/EN, CKS tips). CKS coverage: 26/26 competencies. The “On the exam” box now appears in lessons with only a CKS tip. New tests: lessons cited in the maps exist, CKS 100% covered, steps/captions equal between scenes and texts. E2E walks through 288 steps × 2 languages with no errors and no arrow crossing a block |
+| 11/27/2026 | ADR-006 kubeconform + links | `manifests` (kubeconform v0.8.0 strict, schema v1.37.0 + HTTPRoute CRD) and `links` (lychee) jobs in CI; `make manifests`. The 28 YAMLs were validated beforehand against the same schemas (28/28) and a negative test confirmed that an invalid field is rejected |
+| 11/27/2026 | ADR-003 on-demand language | `i18n/labels.js` (labels of both languages) + `js/boot.js` loads only `pt.js` or `en.js`; ~67–69 KB gzip less on the first visit; `file://` checked |
+| 11/27/2026 | ADR-005 per-lesson pages | 54 pages (`licao/`, `en/lesson/`) with their own metadata and full text, no redirect; sitemap with `hreflang`; a test fails if they are out of date |
+| 11/27/2026 | ADR-004 simulation engine (S1) | `js/sim/engine.js` with 15 tests: speed 0.5×–10×, pause, step, seek, exact rewind in time and user actions |
+| 11/27/2026 | S2 node failure simulator | `#sim/nodefail` (“Simulator” button in the lesson): bring down/restore any node; Lease, NotReady, taint, EndpointSlice, eviction, ReplicaSet, scheduler and StatefulSet on the timeline; adjustable times; no pod moves. 8 model tests + E2E in PT/EN |
+| 11/28/2026 | Fix: “On the exam” box tabs | Report from Júlio César (cluster-1, nodefail-1, module 06). Cause: a rule introduced with the CKS module forced the only exam that had tips even after a click. Single `CERTS_TAB` rule (data/certs.js) + unit and E2E tests (27 lessons × 2 languages, desktop and mobile). “No tips” messages fixed; CKA tip for the `review` lesson |
+| 11/28/2026 | KCNA and KCSA mock exams | “Mock exams” tab (`#quiz`): 30 original questions per exam, PT/EN, distributed by the weights in `KCNA_Curriculum.pdf` and `KCSA Curriculum.pdf` (commit `f5ab45e`); real format checked in the Linux Foundation documentation (60 questions, 90 min, 75%). 9 unit tests (weights, distribution, parity, options) + 5 E2E; question links verified by CI via `docs/quiz-references.md` |
 
-## 1. Diagnóstico da arquitetura atual
+## 1. Diagnosis of the current architecture
 
-### 1.1 Visão geral
+### 1.1 Overview
 
-Site 100% estático, sem build, publicado na raiz da branch `main` pelo GitHub Pages (`.nojekyll`). Não há `package.json`, testes, CI, LICENSE nem pasta `docs/`.
+A 100% static site, with no build, published from the root of the `main` branch by GitHub Pages (`.nojekyll`). There is no `package.json`, tests, CI, LICENSE or `docs/` folder.
 
-| Arquivo | Tamanho | Linhas | Responsabilidade |
+| File | Size | Lines | Responsibility |
 |---|---:|---:|---|
-| `index.html` | 80 KB | 552 | CSS inteiro, HTML da interface e **todo o motor**: projeção isométrica, desenho de blocos e slabs, rotas das setas, pacotes animados, câmera, layout anti-sobreposição, roteamento por hash, busca, progresso, tema, idioma, telas CKA/CKAD |
-| `scenes.js` | 64 KB | 327 | Cenas das 22 lições, sem texto e iguais nos dois idiomas (`window.buildScenes(H)`, `LESSON_ORDER`) |
-| `pt.js` / `en.js` | 157 / 156 KB | 421 / 421 | Textos: UI, lições (passos, metas, “Na prova”), legendas e rótulos |
-| `certs.js` | 15 KB | 48 | Domínios e pesos de CKA/CKAD, competências → lições, status de cobertura |
-| `term.js` | 121 KB | 1.202 | Terminal simulado: deriva o estado do cluster do diagrama, interpretador de `kubectl`/shell, sobreposições por lição/passo, arquivos YAML de exemplo |
+| `index.html` | 80 KB | 552 | All the CSS, the interface HTML and **the whole engine**: isometric projection, drawing of blocks and slabs, arrow routes, animated packets, camera, anti-overlap layout, hash routing, search, progress, theme, language, CKA/CKAD screens |
+| `scenes.js` | 64 KB | 327 | Scenes for the 22 lessons, text-free and identical in both languages (`window.buildScenes(H)`, `LESSON_ORDER`) |
+| `pt.js` / `en.js` | 157 / 156 KB | 421 / 421 | Texts: UI, lessons (steps, goals, “On the exam”), captions and labels |
+| `certs.js` | 15 KB | 48 | CKA/CKAD domains and weights, competencies → lessons, coverage status |
+| `term.js` | 121 KB | 1,202 | Simulated terminal: derives the cluster state from the diagram, `kubectl`/shell interpreter, per-lesson/step overlays, sample YAML files |
 
-**Total:** cerca de 593 KB sem minificação, todos carregados no primeiro acesso. Os dois idiomas são baixados sempre, embora só um seja usado. A fonte vem do Google Fonts.
+**Total:** about 593 KB unminified, all loaded on first access. Both languages are always downloaded, although only one is used. The font comes from Google Fonts.
 
-### 1.2 Fluxo de execução
+### 1.2 Execution flow
 
-1. `pt.js`, `en.js`, `scenes.js`, `certs.js` e `term.js` definem globais em `window`.
-2. O script inline do `index.html` monta a lista `L` (ordem da trilha + textos + cenas) e registra os listeners.
-3. `show()` lê `location.hash` (`#<lição>-<passo>`, `#cka`, `#ckad`), monta a interface e chama `paint(scene, fresh)`.
-4. `paint` calcula tamanhos (`fitSizes`), separa etiquetas (`deconflict`), cria ou atualiza grupos SVG por diferença e anima com transições CSS. Setas e pacotes usam `route()`/`link()` e SMIL (`animateMotion`).
-5. `K8STERM.step()` recebe a cena (sempre gerada em inglês, para ser determinística) e deriva o estado simulado do cluster.
+1. `pt.js`, `en.js`, `scenes.js`, `certs.js` and `term.js` define globals on `window`.
+2. The inline script in `index.html` builds the list `L` (track order + texts + scenes) and registers the listeners.
+3. `show()` reads `location.hash` (`#<lesson>-<step>`, `#cka`, `#ckad`), builds the interface and calls `paint(scene, fresh)`.
+4. `paint` computes sizes (`fitSizes`), separates labels (`deconflict`), creates or updates SVG groups by diffing, and animates with CSS transitions. Arrows and packets use `route()`/`link()` and SMIL (`animateMotion`).
+5. `K8STERM.step()` receives the scene (always generated in English, to be deterministic) and derives the simulated cluster state.
 
-### 1.3 Pontos fortes (preservar)
+### 1.3 Strengths (preserve)
 
-- A identidade visual isométrica é consistente, com a mesma linguagem de cores, ícones, rótulos e animação de entrada.
-- As cenas são separadas dos textos, então dá para acrescentar um idioma sem mexer nos diagramas.
-- O desenho é atualizado por diferença: o mesmo objeto sobrevive entre passos e é animado.
-- O terminal é **determinístico** e derivado do diagrama, então diagrama e saída nunca se contradizem.
-- Paridade PT/EN: 236 passos em cada idioma, com 0 chaves faltando segundo a checagem atual.
-- Não há dependências em tempo de execução, e o site roda em qualquer hospedagem estática.
+- The isometric visual identity is consistent, with the same language of colors, icons, labels and entrance animation.
+- Scenes are separate from texts, so a language can be added without touching the diagrams.
+- The drawing is updated by diffing: the same object survives between steps and is animated.
+- The terminal is **deterministic** and derived from the diagram, so the diagram and the output never contradict each other.
+- PT/EN parity: 236 steps in each language, with 0 missing keys according to the current check.
+- There are no runtime dependencies, and the site runs on any static hosting.
 
-### 1.4 Problemas técnicos identificados
+### 1.4 Technical problems identified
 
-| # | Problema | Impacto | Gravidade |
+| # | Problem | Impact | Severity |
 |---|---|---|---|
-| T1 | `index.html` monolítico (CSS + motor + UI no mesmo arquivo) | Difícil testar, revisar PRs e reaproveitar o motor nos simuladores novos | Alta |
-| T2 | `term.js` mistura o motor do interpretador com os dados das lições (sobreposições, YAML) | O arquivo cresce linearmente a cada lição | Média |
-| T3 | Os dois idiomas são carregados sempre (cerca de 313 KB) | Desperdício na primeira carga, sobretudo no celular | Média |
-| T4 | Não há `<meta description>`, Open Graph, Twitter Card, `lang` dinâmico no `<html>` inicial, sitemap nem robots | Sem preview no LinkedIn e indexação fraca | Alta (divulgação) |
-| T5 | Rotas por hash (`#pods-3`): o crawler enxerga uma página só | SEO por lição é impossível sem pré-renderização | Média |
-| T6 | Não há testes nem CI. As verificações (sobreposição, percurso de todos os passos, varredura do terminal) existem só como scripts ad hoc fora do repositório | Regressões visuais passam despercebidas | Alta |
-| T7 | Não há LICENSE | Juridicamente, o código não é open source; contribuições ficam bloqueadas | Alta (decisão do autor) |
-| T8 | Google Fonts externo | Requisição a terceiro (privacidade/LGPD) e +1 RTT | Baixa |
-| T9 | Ganchos de depuração expostos (`window.__dbg`, `window.__audit`) | Inofensivos, mas poluem a API global | Baixa |
-| T10 | Regra global `[hidden]{display:none!important}` (correção recente) | Correta, mas deve ficar documentada | Baixa |
-| T11 | Acessibilidade não medida: o diagrama SVG não tem descrição textual equivalente além da legenda; foco e contraste das cores de estado sem auditoria; terminal sem anúncio de resultado para leitor de tela além de `aria-live` | Risco de não atingir WCAG 2.2 AA | Média |
-| T12 | Animação de pacotes via SMIL e transições CSS; não há controle de velocidade | Requisito novo (velocidade, avançar/voltar) exige um relógio próprio | Média |
+| T1 | Monolithic `index.html` (CSS + engine + UI in the same file) | Hard to test, review PRs and reuse the engine in the new simulators | High |
+| T2 | `term.js` mixes the interpreter engine with the lesson data (overlays, YAML) | The file grows linearly with each lesson | Medium |
+| T3 | Both languages are always loaded (about 313 KB) | Waste on first load, especially on mobile | Medium |
+| T4 | There is no `<meta description>`, Open Graph, Twitter Card, dynamic `lang` on the initial `<html>`, sitemap or robots | No LinkedIn preview and weak indexing | High (promotion) |
+| T5 | Hash routes (`#pods-3`): the crawler sees a single page | Per-lesson SEO is impossible without pre-rendering | Medium |
+| T6 | There are no tests or CI. The checks (overlap, walk through all steps, terminal sweep) exist only as ad hoc scripts outside the repository | Visual regressions go unnoticed | High |
+| T7 | There is no LICENSE | Legally, the code is not open source; contributions are blocked | High (author's decision) |
+| T8 | External Google Fonts | Third-party request (privacy/LGPD) and +1 RTT | Low |
+| T9 | Exposed debug hooks (`window.__dbg`, `window.__audit`) | Harmless, but they pollute the global API | Low |
+| T10 | Global rule `[hidden]{display:none!important}` (recent fix) | Correct, but must be documented | Low |
+| T11 | Accessibility not measured: the SVG diagram has no textual description equivalent beyond the caption; focus and contrast of the state colors not audited; terminal without result announcement for screen readers beyond `aria-live` | Risk of not reaching WCAG 2.2 AA | Medium |
+| T12 | Packet animation via SMIL and CSS transitions; there is no speed control | The new requirement (speed, forward/back) demands its own clock | Medium |
 
-### 1.5 Precisão técnica — pontos para revisar
+### 1.5 Technical accuracy — points to review
 
-| # | Ponto | Situação |
+| # | Point | Status |
 |---|---|---|
-| P1 ✅ | Versão de referência | O conteúdo cita v1.27 a v1.36 em pontos diferentes e o terminal simula v1.31.2. É preciso **definir uma versão de referência única** (ex.: a usada pela prova na data da consulta) e exibi-la no site |
-| P2 ✅ | Endpoints × EndpointSlice | As lições e o terminal usam `Endpoints` (4 menções em PT) e só citam EndpointSlice uma vez. A API `Endpoints` está *deprecated* desde v1.33; o material precisa priorizar EndpointSlice |
-| P3 | Rede: Service, kube-proxy e NetworkPolicy aparecem como blocos com setas | É preciso diferenciar visualmente **objeto declarativo**, **controlador** e **dataplane**, conforme o requisito §5 |
-| P4 | DNAT/SNAT, IP de origem e destino, portas | Ainda não são exibidos |
-| P5 ✅ | `node-monitor-grace-period` (40 s → 50 s na v1.32) | Conferido na documentação oficial: padrão de 50 s. Linha do tempo de “Quando um node cai” recalculada (F5) |
-| P6 ✅ | Pesos e competências CKA/CKAD em `certs.js` | Reconsultados em 27/11/2026 no `cncf/curriculum` (commit `f5ab45e`), versão v1.37: CKA e CKAD batem 1:1. A CKS (v1.37) foi adicionada depois, com as 26 competências cobertas |
-| P7 | Selos GA/Beta/Alpha/deprecated | Não existem; cada recurso citado precisa do selo e da versão |
-| P8 | Referências oficiais por lição | Não existem |
+| P1 ✅ | Reference version | The content cites v1.27 to v1.36 at different points and the terminal simulates v1.31.2. A **single reference version must be defined** (e.g. the one used by the exam at the date of consultation) and shown on the site |
+| P2 ✅ | Endpoints × EndpointSlice | The lessons and the terminal use `Endpoints` (4 mentions in PT) and mention EndpointSlice only once. The `Endpoints` API has been *deprecated* since v1.33; the material must prioritize EndpointSlice |
+| P3 | Networking: Service, kube-proxy and NetworkPolicy appear as blocks with arrows | They must be visually distinguished as **declarative object**, **controller** and **dataplane**, per requirement §5 |
+| P4 | DNAT/SNAT, source and destination IP, ports | Not yet shown |
+| P5 ✅ | `node-monitor-grace-period` (40 s → 50 s in v1.32) | Checked in the official documentation: default of 50 s. “When a node goes down” timeline recalculated (F5) |
+| P6 ✅ | CKA/CKAD weights and competencies in `certs.js` | Re-checked on 11/27/2026 in `cncf/curriculum` (commit `f5ab45e`), version v1.37: CKA and CKAD match 1:1. The CKS (v1.37) was added later, with the 26 competencies covered |
+| P7 | GA/Beta/Alpha/deprecated badges | They do not exist; each cited feature needs the badge and the version |
+| P8 | Official references per lesson | They do not exist |
 
 ---
 
-## 2. Inventário das funcionalidades existentes
+## 2. Inventory of existing features
 
-> Retrato do commit `7ad7b9f`, antes da Fase 1. O estado atual está em “Progresso” e no [CHANGELOG](../CHANGELOG.md): hoje são 27 lições e 288 passos em 6 módulos, com abas CKA, CKAD e CKS.
+> Snapshot of commit `7ad7b9f`, before Phase 1. The current state is in “Progress” and in the [CHANGELOG](../CHANGELOG.md): today there are 27 lessons and 288 steps in 6 modules, with CKA, CKAD and CKS tabs.
 
-**Conteúdo**
-- 22 lições, 236 passos por idioma, em 5 módulos:
-  - Fundamentos: intro, cluster, images.
-  - Rodando apps: pods, workloads, config, storage, service, network, netpol.
-  - Operação: escala, sched, rollout, probes, nodefail, helm, observ.
-  - Administração: kubeadm, trouble, extend.
-  - Segurança e visão geral: rbac, tudo.
-- Cada passo tem título, parágrafos, “Ideia-chave / Bom saber / Atenção”, “O que mudou”, tabela opcional, comando opcional com Copiar e quatro métricas.
-- Caixa “Na prova (CKA)” por lição, com dicas e comandos.
-- Abas CKA e CKAD com domínios, pesos, competências → lições, checklist persistente e roteiro de estudo.
+**Content**
+- 22 lessons, 236 steps per language, in 5 modules:
+  - Fundamentals: intro, cluster, images.
+  - Running apps: pods, workloads, config, storage, service, network, netpol.
+  - Operations: scaling, sched, rollout, probes, nodefail, helm, observ.
+  - Administration: kubeadm, trouble, extend.
+  - Security and overview: rbac, review.
+- Each step has a title, paragraphs, “Key idea / Good to know / Warning”, “What changed”, an optional table, an optional command with Copy, and four metrics.
+- “On the exam (CKA)” box per lesson, with tips and commands.
+- CKA and CKAD tabs with domains, weights, competencies → lessons, a persistent checklist and a study plan.
 
-**Diagramas**
-- Motor isométrico com animação de entrada (queda, pop, desenho das linhas), câmera com zoom, ajuste automático de tamanho e etiquetas sem sobreposição, setas no chão com ponta única no sentido do fluxo, pacotes animados (`req/heavy/hc/bad`) e destaque.
-- Controles: repetir, pausar e tela cheia. Atalhos: ←, →, R, Espaço e Esc.
+**Diagrams**
+- Isometric engine with entrance animation (drop, pop, line drawing), camera with zoom, automatic size fitting and non-overlapping labels, ground arrows with a single head in the direction of flow, animated packets (`req/heavy/hc/bad`) and highlighting.
+- Controls: replay, pause and full screen. Shortcuts: ←, →, R, Space and Esc.
 
-**Terminal simulado** (10 lições: pods, workloads, config, storage, service, network, netpol, probes, nodefail, trouble)
-- `get` (pods, deploy, rs, svc, ep, nodes, ing, ds, sts, jobs, cj, cm, secret, pv, pvc, sc, netpol, events, ns, leases, gateway, httproute, all), com `-o wide|yaml|name|jsonpath`, `-A`, `-n`, `-l`, `-w` e `--show-labels`.
+**Simulated terminal** (10 lessons: pods, workloads, config, storage, service, network, netpol, probes, nodefail, trouble)
+- `get` (pods, deploy, rs, svc, ep, nodes, ing, ds, sts, jobs, cj, cm, secret, pv, pvc, sc, netpol, events, ns, leases, gateway, httproute, all), with `-o wide|yaml|name|jsonpath`, `-A`, `-n`, `-l`, `-w` and `--show-labels`.
 - `describe`, `logs` (`--previous`, `-c`, `-l`), `exec` (env, id, cat, nc, wget, curl, nslookup), `scale`, `delete`, `run`, `create`, `apply`, `expose`, `patch`, `label`, `taint`, `rollout`, `set image`, `top`, `cordon`, `drain`, `--dry-run=client -o yaml`.
-- Pipes `| grep`, `| grep -v`, `| head`, `| tail` e `| base64 -d`.
-- `systemctl`, `journalctl` e `crictl` em troubleshooting.
-- Arquivos YAML somente leitura (`ls`, `cat`, `more`).
-- Aviso “simulado”, histórico (↑/↓), sugestões de comando por passo e destaque no diagrama dos objetos citados.
+- Pipes `| grep`, `| grep -v`, `| head`, `| tail` and `| base64 -d`.
+- `systemctl`, `journalctl` and `crictl` in troubleshooting.
+- Read-only YAML files (`ls`, `cat`, `more`).
+- “Simulated” notice, history (↑/↓), per-step command suggestions and diagram highlighting of the objects mentioned.
 
-**Plataforma**
-- Busca (Ctrl K), progresso por lição (`k8s-done`), checklist de competências (`k8s-chk`), tema claro/escuro (`k8s-theme`) e idioma com detecção do navegador (`k8s-lang`).
-- Links diretos por passo (`#licao-passo`), layout responsivo (desktop, notebook, celular), crédito com link para o LinkedIn e suporte parcial a `prefers-reduced-motion`.
+**Platform**
+- Search (Ctrl K), per-lesson progress (`k8s-done`), competency checklist (`k8s-chk`), light/dark theme (`k8s-theme`) and language with browser detection (`k8s-lang`).
+- Direct links per step (`#licao-passo`), responsive layout (desktop, laptop, mobile), credit with a link to LinkedIn and partial support for `prefers-reduced-motion`.
 
 ---
 
-## 3. Lacunas em relação ao objetivo
+## 3. Gaps relative to the goal
 
-> Atualização de 27/11/2026: §13 (SEO básico), §14 (documentação), §15 (testes e CI) e a versão de referência do §16 foram resolvidos na Fase 1. No §9, a trilha CKS ficou pronta. Continuam abertos: páginas por lição e `hreflang` (§13), referências por lição e selos de maturidade (§16).
+> Update of 11/27/2026: §13 (basic SEO), §14 (documentation), §15 (tests and CI) and the reference version of §16 were resolved in Phase 1. In §9, the CKS track is done. Still open: per-lesson pages and `hreflang` (§13), per-lesson references and maturity badges (§16).
 
-| Área (seção do pedido) | Já existe | Falta |
+| Area (section of the request) | Already exists | Missing |
 |---|---|---|
-| §4 Falha de node | Lição `nodefail`: 12 passos com linha do tempo, taints, tolerância, StatefulSet, out-of-service e terminal | Modo **simulador livre**: botão “derrubar node”, relógio com velocidade, pausar/avançar/voltar, tempo real × acelerado, EndpointSlices, scheduler escolhendo o node; comparativo restart × replacement × failure × drain × graceful shutdown × eviction × PDB |
-| §5 Rede | Lições `service`, `network` e `netpol` | Fluxo por pacote (IPs, portas, DNAT/SNAT, escolha de endpoint), mesmo pod / mesmo node / outro node, EndpointSlice, eBPF, MetalLB, Ingress × Gateway lado a lado, separação objeto/controle/dataplane, “enviar requisição” |
-| §6 Troubleshooting | Lição `trouble`: 11 passos com terminal | Modo **incidente guiado**: sintomas → investigar → hipóteses → causa raiz revelada só depois → solução. Dos 16 cenários, cerca de 7 existem como passos (CrashLoop, ImagePull, OOM, Pending, NotReady, Service sem endpoints, probes); faltam FailedMount, DNS, NetworkPolicy, PVC Pending, RBAC, Ingress/Gateway e HPA sem métricas como cenários. Comandos `auth can-i` (hoje responde sempre “yes”) e `rollout status` mais realistas |
-| §7 Autoscaling | Lição `escala` (HPA e Cluster Autoscaler) | Controles deslizantes (CPU, RPS, fila, min/max, janela de estabilização), gráficos dinâmicos, VPA, KEDA (com RabbitMQ) e Karpenter |
-| §8 YAML interativo | YAMLs de exemplo somente leitura no terminal | YAML ao lado do diagrama com o trecho do passo destacado, explicação por campo, parâmetros editáveis e validados que alteram a simulação |
-| §9 Trilhas | Trilha única + abas CKA/CKAD | Trilhas independentes (Fundamentals, CKA, CKAD, Networking, Troubleshooting, Advanced Ops) e estrutura preparada para KCNA/KCSA/CKS |
-| §10 Aprendizado | Progresso, checklist, busca | Favoritos, histórico, “continuar de onde parei” (parcial), glossário, pré-requisitos, quiz, exercícios, revisão de erros, modo revisão, exportar/importar/zerar progresso |
-| §11 UX | Tema, responsivo, tela cheia, atalhos, links diretos | Controle de velocidade, breadcrumbs completos, sidebar por trilha, auditoria WCAG 2.2 AA, reduced-motion completo (pacotes SMIL) |
-| §12 Performance | Arquivos pequenos e sem framework | Idioma carregado sob demanda, minificação opcional, fonte hospedada no próprio site, medição com Lighthouse (antes/depois) |
-| §13 SEO | — | Meta tags, OG/Twitter, imagem de preview, sitemap, robots, Schema.org (`Course`/`LearningResource`), `hreflang`, páginas estáticas por lição |
-| §14 Documentação | README de 4 linhas | READMEs EN/PT, CONTRIBUTING, CODE_OF_CONDUCT, CHANGELOG, ROADMAP, SECURITY, arquitetura, guias de lição e animação, templates |
-| §15 Testes/CI | Scripts ad hoc fora do repositório | Suíte versionada + GitHub Actions |
-| §16 Precisão | — | Referências por lição, selos de maturidade, versão de referência |
+| §4 Node failure | `nodefail` lesson: 12 steps with timeline, taints, toleration, StatefulSet, out-of-service and terminal | **Free simulator** mode: “bring down node” button, clock with speed, pause/forward/back, real time × accelerated, EndpointSlices, scheduler choosing the node; comparison of restart × replacement × failure × drain × graceful shutdown × eviction × PDB |
+| §5 Networking | `service`, `network` and `netpol` lessons | Per-packet flow (IPs, ports, DNAT/SNAT, endpoint choice), same pod / same node / another node, EndpointSlice, eBPF, MetalLB, Ingress × Gateway side by side, object/control/dataplane separation, “send request” |
+| §6 Troubleshooting | `trouble` lesson: 11 steps with terminal | **Guided incident** mode: symptoms → investigate → hypotheses → root cause revealed only afterwards → fix. Of the 16 scenarios, about 7 exist as steps (CrashLoop, ImagePull, OOM, Pending, NotReady, Service without endpoints, probes); FailedMount, DNS, NetworkPolicy, PVC Pending, RBAC, Ingress/Gateway and HPA without metrics are missing as scenarios. More realistic `auth can-i` (today it always answers “yes”) and `rollout status` commands |
+| §7 Autoscaling | `scaling` lesson (HPA and Cluster Autoscaler) | Sliders (CPU, RPS, queue, min/max, stabilization window), dynamic charts, VPA, KEDA (with RabbitMQ) and Karpenter |
+| §8 Interactive YAML | Read-only sample YAMLs in the terminal | YAML next to the diagram with the step's snippet highlighted, per-field explanation, editable and validated parameters that change the simulation |
+| §9 Tracks | Single track + CKA/CKAD tabs | Independent tracks (Fundamentals, CKA, CKAD, Networking, Troubleshooting, Advanced Ops) and a structure prepared for KCNA/KCSA/CKS |
+| §10 Learning | Progress, checklist, search | Favorites, history, “continue where I left off” (partial), glossary, prerequisites, quiz, exercises, mistake review, review mode, export/import/reset progress |
+| §11 UX | Theme, responsive, full screen, shortcuts, direct links | Speed control, full breadcrumbs, per-track sidebar, WCAG 2.2 AA audit, complete reduced-motion (SMIL packets) |
+| §12 Performance | Small files and no framework | On-demand language loading, optional minification, self-hosted font, Lighthouse measurement (before/after) |
+| §13 SEO | — | Meta tags, OG/Twitter, preview image, sitemap, robots, Schema.org (`Course`/`LearningResource`), `hreflang`, static pages per lesson |
+| §14 Documentation | 4-line README | EN/PT READMEs, CONTRIBUTING, CODE_OF_CONDUCT, CHANGELOG, ROADMAP, SECURITY, architecture, lesson and animation guides, templates |
+| §15 Tests/CI | Ad hoc scripts outside the repository | Versioned suite + GitHub Actions |
+| §16 Accuracy | — | Per-lesson references, maturity badges, reference version |
 
 ---
 
-## 4. Decisões arquiteturais propostas (ADRs, pedem aprovação)
+## 4. Proposed architectural decisions (ADRs, require approval)
 
-| ADR | Proposta | Motivo | Alternativa descartada |
+| ADR | Proposal | Reason | Rejected alternative |
 |---|---|---|---|
-| **ADR-001** ✅ | **Desenvolvimento orientado a Docker; produção estática sem build.** Servir, testar e medir sempre em containers (`make up/test/shell/preview`); imagem `dev` baseada em `mcr.microsoft.com/playwright` com versão fixa; o CI usa a mesma imagem. Detalhes em [`docs/adr/ADR-001-docker-first.md`](adr/ADR-001-docker-first.md) | Ambiente reprodutível (local = CI), contribuidor só precisa de Docker; o GitHub Pages continua sem build | Ferramentas instaladas no host; Vite/Next com build obrigatório |
-| **ADR-002** ✅ | Separar o `index.html` e o `term.js` em arquivos por responsabilidade (`css/`, `data/`, `i18n/`, `js/`, `js/term/`) usando **scripts clássicos** (não módulos ES, que não funcionam em `file://`). Detalhes em [`docs/adr/ADR-002-file-structure.md`](adr/ADR-002-file-structure.md) | Testabilidade e reuso sem perder abertura direta do arquivo nem exigir build | Módulos ES (quebram `file://`); manter o monólito |
-| **ADR-003** ✅ | Carregar o idioma ativo sob demanda. *Implementado com `js/boot.js` (scripts clássicos em ordem, sem `import()`, para manter `file://`). Detalhes em [`docs/adr/ADR-003-lazy-language.md`](adr/ADR-003-lazy-language.md)* | Corta cerca de 150 KB da primeira carga | Bundle por idioma, que exigiria build |
-| **ADR-004** ✅ | **Motor de simulação único** (relógio com velocidade, pausa, passo a passo, estados versionados para voltar no tempo), usado por: falha de node, autoscaling, troubleshooting e YAML interativo. *Motor em `js/sim/engine.js`, ligado à interface pelo simulador de falha de node (S2, `#sim/nodefail`). Detalhes em [`docs/adr/ADR-004-simulation-engine.md`](adr/ADR-004-simulation-engine.md)* | Evita quatro implementações paralelas (DRY) | Uma animação ad hoc por simulador |
-| **ADR-005** ✅ | Manter as rotas hash (compatibilidade) e **gerar páginas estáticas por lição** (`/licao/pods/`, `/en/lesson/pods/`) com metadados próprios, que redirecionam para o hash. Geradas por script no CI e versionadas, para o Pages continuar servindo a raiz | SEO e preview por lição sem quebrar links. *Implementado com uma mudança: as páginas têm o texto da lição e um botão para a versão interativa, sem redirecionar (redirecionar impediria a indexação). Detalhes em [`docs/adr/ADR-005-lesson-pages.md`](adr/ADR-005-lesson-pages.md)* | Trocar para History API, o que quebraria links existentes e exigiria fallback 404 |
-| **ADR-006** ✅ | Validar os YAMLs das lições com `kubeconform` no CI, contra o schema da versão de referência. Detalhes em [`docs/adr/ADR-006-kubeconform.md`](adr/ADR-006-kubeconform.md) | “Não inventar”: os manifestos ficam verificáveis | Revisão manual |
-| **ADR-007** ✅ | Licença: MIT para o código e CC BY 4.0 para o conteúdo. Detalhes em [`docs/adr/ADR-007-license.md`](adr/ADR-007-license.md) | Decisão do autor | Apache-2.0 para o código |
+| **ADR-001** ✅ | **Docker-driven development; static production with no build.** Always serve, test and measure in containers (`make up/test/shell/preview`); `dev` image based on `mcr.microsoft.com/playwright` with a pinned version; CI uses the same image. Details in [`docs/adr/ADR-001-docker-first.md`](adr/ADR-001-docker-first.md) | Reproducible environment (local = CI), the contributor only needs Docker; GitHub Pages stays build-free | Tools installed on the host; Vite/Next with a mandatory build |
+| **ADR-002** ✅ | Split `index.html` and `term.js` into files by responsibility (`css/`, `data/`, `i18n/`, `js/`, `js/term/`) using **classic scripts** (not ES modules, which do not work on `file://`). Details in [`docs/adr/ADR-002-file-structure.md`](adr/ADR-002-file-structure.md) | Testability and reuse without losing direct file opening or requiring a build | ES modules (break `file://`); keep the monolith |
+| **ADR-003** ✅ | Load the active language on demand. *Implemented with `js/boot.js` (classic scripts in order, no `import()`, to keep `file://`). Details in [`docs/adr/ADR-003-lazy-language.md`](adr/ADR-003-lazy-language.md)* | Cuts about 150 KB from the first load | Per-language bundle, which would require a build |
+| **ADR-004** ✅ | **Single simulation engine** (clock with speed, pause, step by step, versioned states to go back in time), used by: node failure, autoscaling, troubleshooting and interactive YAML. *Engine in `js/sim/engine.js`, connected to the interface by the node failure simulator (S2, `#sim/nodefail`). Details in [`docs/adr/ADR-004-simulation-engine.md`](adr/ADR-004-simulation-engine.md)* | Avoids four parallel implementations (DRY) | One ad hoc animation per simulator |
+| **ADR-005** ✅ | Keep the hash routes (compatibility) and **generate static pages per lesson** (`/licao/pods/`, `/en/lesson/pods/`) with their own metadata, which redirect to the hash. Generated by a script in CI and versioned, so Pages keeps serving the root | Per-lesson SEO and preview without breaking links. *Implemented with one change: the pages have the lesson text and a button to the interactive version, with no redirect (redirecting would prevent indexing). Details in [`docs/adr/ADR-005-lesson-pages.md`](adr/ADR-005-lesson-pages.md)* | Switch to the History API, which would break existing links and require a 404 fallback |
+| **ADR-006** ✅ | Validate the lesson YAMLs with `kubeconform` in CI, against the schema of the reference version. Details in [`docs/adr/ADR-006-kubeconform.md`](adr/ADR-006-kubeconform.md) | “Don't make things up”: the manifests become verifiable | Manual review |
+| **ADR-007** ✅ | License: MIT for the code and CC BY 4.0 for the content. Details in [`docs/adr/ADR-007-license.md`](adr/ADR-007-license.md) | Author's decision | Apache-2.0 for the code |
 
 ---
 
-## 5. Roadmap priorizado
+## 5. Prioritized roadmap
 
-As fases seguem o documento. Cada item é entregue separadamente, com testes e **sem publicar** até a sua aprovação.
+The phases follow the document. Each item is delivered separately, with tests and **without publishing** until you approve it.
 
-### Fase 1 — Fundação (pré-requisito de tudo) ✅
-1. Suíte de testes versionada a partir dos scripts já usados: percurso dos 236 passos × 2 idiomas, auditoria de sobreposição, varredura do terminal e paridade de traduções.
-2. GitHub Actions rodando os testes em PR, **sem mexer na publicação** (o Pages continua servindo `main`/raiz).
-3. Refatoração ADR-002 sem mudança visual, garantida por regressão visual (screenshots antes/depois).
-4. Correções de precisão P1, P2 e P6 (versão de referência, EndpointSlice, currículo reconsultado com data).
-5. Documentação básica: READMEs EN/PT, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG e ROADMAP. LICENSE depois da sua escolha.
-6. SEO mínimo: meta, OG, Twitter, imagem de preview, `robots.txt` e `sitemap.xml`.
-7. Lighthouse “antes”, com números reais registrados em `docs/lighthouse/`.
+### Phase 1 — Foundation (prerequisite for everything) ✅
+1. Versioned test suite built from the scripts already in use: walk through the 236 steps × 2 languages, overlap audit, terminal sweep and translation parity.
+2. GitHub Actions running the tests on PRs, **without touching publishing** (Pages keeps serving `main`/root).
+3. ADR-002 refactoring with no visual change, guaranteed by visual regression (before/after screenshots).
+4. Accuracy fixes P1, P2 and P6 (reference version, EndpointSlice, curriculum re-checked with a date).
+5. Basic documentation: EN/PT READMEs, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG and ROADMAP. LICENSE after your choice.
+6. Minimal SEO: meta, OG, Twitter, preview image, `robots.txt` and `sitemap.xml`.
+7. Lighthouse “before”, with real numbers recorded in `docs/lighthouse/`.
 
-### Fase 2 — Simulações
-8. Motor de simulação (ADR-004): relógio, velocidades 0,5×–10×, pausa, ±passo, reinício, linha do tempo “tempo real × acelerado”.
-9. Simulador de falha de node sobre a lição `nodefail` (reaproveitando a cena) + painel comparativo restart/replacement/failure/drain/graceful shutdown/eviction/PDB.
-10. Rede por pacote: modo “enviar requisição” com cabeçalho IP/porta, DNAT/SNAT, escolha de EndpointSlice, mesmo pod / mesmo node / outro node, camadas objeto/controle/dataplane, Ingress × Gateway, eBPF e MetalLB.
-11. YAML sincronizado: painel com o trecho destacado, campos explicados, cópia e parâmetros editáveis validados.
+### Phase 2 — Simulations
+8. Simulation engine (ADR-004): clock, speeds 0.5×–10×, pause, ±step, restart, “real time × accelerated” timeline.
+9. Node failure simulator on top of the `nodefail` lesson (reusing the scene) + comparison panel restart/replacement/failure/drain/graceful shutdown/eviction/PDB.
+10. Per-packet networking: “send request” mode with IP/port header, DNAT/SNAT, EndpointSlice choice, same pod / same node / another node, object/control/dataplane layers, Ingress × Gateway, eBPF and MetalLB.
+11. Synchronized YAML: panel with the snippet highlighted, explained fields, copy and validated editable parameters.
 
-### Fase 3 — Troubleshooting
-12. Modo incidente (sintomas → investigação no terminal → hipóteses → causa → solução), com a solução bloqueada até a investigação.
-13. Os 16 cenários, reaproveitando o motor do terminal; `auth can-i` com RBAC simulado de verdade.
+### Phase 3 — Troubleshooting
+12. Incident mode (symptoms → terminal investigation → hypotheses → cause → fix), with the fix locked until the investigation.
+13. The 16 scenarios, reusing the terminal engine; `auth can-i` with truly simulated RBAC.
 
-### Fase 4 — Autoscaling
-14. HPA com controles deslizantes e gráfico (fórmula `desired = ceil(current × metric/target)`, janela de estabilização).
+### Phase 4 — Autoscaling
+14. HPA with sliders and a chart (formula `desired = ceil(current × metric/target)`, stabilization window).
 15. VPA, Cluster Autoscaler, Karpenter, KEDA + RabbitMQ.
 
-### Fase 5 — Plataforma educacional
-16. Trilhas independentes + estrutura para KCNA/KCSA/CKS. *(Trilha CKS pronta em 27/11/2026: página da prova, dicas por lição e módulo 06 com 5 lições.)*
-17. Quiz por lição, revisão de erros, modo revisão, glossário, favoritos, histórico, pré-requisitos, exportar/importar/zerar progresso.
+### Phase 5 — Educational platform
+16. Independent tracks + structure for KCNA/KCSA/CKS. *(CKS track ready on 11/27/2026: exam page, per-lesson tips and module 06 with 5 lessons.)*
+17. Per-lesson quiz, mistake review, review mode, glossary, favorites, history, prerequisites, export/import/reset progress.
 
-### Fase 6 — Consolidação
-18. Performance (ADR-003, fonte local), acessibilidade WCAG 2.2 AA (axe + revisão manual), SEO por lição (ADR-005), Lighthouse “depois”, guias de lição e animação, ADRs finais.
+### Phase 6 — Consolidation
+18. Performance (ADR-003, local font), WCAG 2.2 AA accessibility (axe + manual review), per-lesson SEO (ADR-005), Lighthouse “after”, lesson and animation guides, final ADRs.
 
 ---
 
-## 6. Backlog com critérios de aceitação
+## 6. Backlog with acceptance criteria
 
-Complexidade relativa: P (até ~1 dia), M (2–3 dias), G (1 semana), GG (mais de 1 semana).
+Relative complexity: S (up to ~1 day), M (2–3 days), L (1 week), XL (more than 1 week).
 
-| ID | Item | Critérios de aceitação | Compl. | Depende de |
+| ID | Item | Acceptance criteria | Compl. | Depends on |
 |---|---|---|:-:|---|
-| F1 ✅ | Testes E2E versionados | `npm test` percorre 236×2 passos sem erro de console; auditoria aponta 0 sobreposições; varredura do terminal sem exceções; roda local e no CI | M | — |
-| F2 ✅ | Paridade i18n | Script falha se faltar chave, passo, legenda ou caixa de prova em um idioma | P | — |
-| F3 ✅ | GitHub Actions | Workflow em PR e push roda F1, F2, link-check e kubeconform; **não** altera o deploy. *Feito: F1 e F2 no CI, mais os jobs `manifests` (kubeconform) e `links` (lychee) do ADR-006.* | P | F1, F2 |
-| F4 ✅ | Refatoração em módulos | Screenshots de todos os passos idênticos antes/depois (diferença < 0,1%); nenhuma URL muda | G | F1 |
-| F5 ✅ | Versão de referência + EndpointSlice | Uma constante `K8S_REF` exibida no rodapé; textos e terminal usam EndpointSlice (`get endpointslices`); Endpoints citado como *deprecated* | M | F4 |
-| F6 ✅ | Currículo CKA/CKAD reconsultado | `certs.js` com data e link da consulta; pesos e competências conferidos no repositório oficial | P | acesso web |
-| F7 ✅ | Docs open source | Arquivos do §14 presentes, com screenshots reais e instruções de execução local | M | ADR-007 |
-| F8 🟡 | SEO básico | Preview correto no LinkedIn Post Inspector; `robots.txt` e `sitemap.xml` válidos. *Feito: meta, OG, Twitter, JSON-LD, robots e sitemap, com teste unitário. Falta conferir no LinkedIn Post Inspector (precisa da conta do autor).* | P | — |
-| F9 ✅ | Lighthouse antes | Relatórios JSON e HTML reais versionados | P | — |
-| S1 ✅ | Motor de simulação | Testes unitários do relógio: velocidade, pausa, voltar para t−1 reproduz o estado exato | G | F4 |
-| S2 ✅ | Simulador de falha de node | O usuário derruba e restaura qualquer worker; Lease, Ready, taints, eviction, novo pod, EndpointSlice e scheduler visíveis na linha do tempo; nenhum pod “se move”; tempos reais configuráveis | GG | S1 |
-| S3 | Comparativo de interrupções | Tabela e animação curta para restart/replacement/failure/drain/graceful/eviction/PDB, validadas na documentação oficial | M | S1 |
-| S4 | Rede por pacote | Para cada cenário do §5: IP origem→destino, porta, DNAT/SNAT quando houver, endpoint escolhido; Service/EndpointSlice/NetworkPolicy desenhados como objetos (não como saltos) | GG | S1 |
-| S5 | YAML sincronizado | Trecho do passo destacado; campos explicados; edição validada (ex.: `replicas` 0–10) refaz a simulação | G | S1, F5 |
-| T1 | Modo incidente | Solução só aparece depois de pelo menos N comandos relevantes ou de pedir dica; hipóteses com feedback | G | S1 |
-| T2 | 16 cenários | Cada um com os 10 itens do §6, logs e eventos com formato real de kubectl | GG | T1 |
-| A1 | HPA interativo | Controle de CPU/RPS altera réplicas pela fórmula oficial; gráfico ao vivo; janela de estabilização respeitada | G | S1 |
-| A2 | VPA, CA, Karpenter, KEDA + RabbitMQ | Diferença workload × recurso × node clara; KEDA escala a partir da fila, inclusive para 0 | GG | A1 |
-| E1 🟡 | Trilhas | 6 trilhas, cada lição mapeada a objetivos oficiais com data | G | F6 |
-| E2 🟡 | Quiz e revisão | Quiz por lição, revisão dos erros, modo revisão por certificação. *Feito: simulados KCNA e KCSA (30 questões cada, pesos oficiais, revisão com explicação e link). Falta: quiz por lição* | G | E1 |
-| E3 | Progresso completo | Favoritos, histórico, continuar, exportar/importar/zerar (JSON) | M | — |
-| E4 | Glossário | Termos com link para a lição e a documentação oficial; busca integrada | M | — |
-| C1 | Acessibilidade AA | axe sem violações sérias; navegação 100% por teclado; reduced-motion desliga pacotes | G | F4 |
-| C2 | Performance | Lighthouse ≥ 90 (quando viável), idioma sob demanda, fonte local | M | F4, F9 |
-| C3 ✅ | SEO por lição | Páginas estáticas por lição com OG próprio e hreflang; hash antigo continua funcionando | G | F4 |
+| F1 ✅ | Versioned E2E tests | `npm test` walks through 236×2 steps with no console errors; audit reports 0 overlaps; terminal sweep with no exceptions; runs locally and in CI | M | — |
+| F2 ✅ | i18n parity | Script fails if a key, step, caption or exam box is missing in one language | S | — |
+| F3 ✅ | GitHub Actions | Workflow on PR and push runs F1, F2, link-check and kubeconform; does **not** change the deploy. *Done: F1 and F2 in CI, plus the `manifests` (kubeconform) and `links` (lychee) jobs from ADR-006.* | S | F1, F2 |
+| F4 ✅ | Refactoring into modules | Screenshots of all steps identical before/after (difference < 0.1%); no URL changes | L | F1 |
+| F5 ✅ | Reference version + EndpointSlice | A `K8S_REF` constant shown in the footer; texts and terminal use EndpointSlice (`get endpointslices`); Endpoints cited as *deprecated* | M | F4 |
+| F6 ✅ | CKA/CKAD curriculum re-checked | `certs.js` with the consultation date and link; weights and competencies checked in the official repository | S | web access |
+| F7 ✅ | Open source docs | Files from §14 present, with real screenshots and local run instructions | M | ADR-007 |
+| F8 🟡 | Basic SEO | Correct preview in LinkedIn Post Inspector; valid `robots.txt` and `sitemap.xml`. *Done: meta, OG, Twitter, JSON-LD, robots and sitemap, with a unit test. Still to check in LinkedIn Post Inspector (needs the author's account).* | S | — |
+| F9 ✅ | Lighthouse before | Real versioned JSON and HTML reports | S | — |
+| S1 ✅ | Simulation engine | Unit tests of the clock: speed, pause, going back to t−1 reproduces the exact state | L | F4 |
+| S2 ✅ | Node failure simulator | The user brings down and restores any worker; Lease, Ready, taints, eviction, new pod, EndpointSlice and scheduler visible on the timeline; no pod “moves”; configurable real times | XL | S1 |
+| S3 | Disruption comparison | Table and short animation for restart/replacement/failure/drain/graceful/eviction/PDB, validated against the official documentation | M | S1 |
+| S4 | Per-packet networking | For each scenario in §5: source→destination IP, port, DNAT/SNAT when present, chosen endpoint; Service/EndpointSlice/NetworkPolicy drawn as objects (not as hops) | XL | S1 |
+| S5 | Synchronized YAML | Step snippet highlighted; explained fields; validated editing (e.g. `replicas` 0–10) reruns the simulation | L | S1, F5 |
+| T1 | Incident mode | Fix appears only after at least N relevant commands or after asking for a hint; hypotheses with feedback | L | S1 |
+| T2 | 16 scenarios | Each with the 10 items from §6, logs and events in real kubectl format | XL | T1 |
+| A1 | Interactive HPA | CPU/RPS control changes replicas by the official formula; live chart; stabilization window respected | L | S1 |
+| A2 | VPA, CA, Karpenter, KEDA + RabbitMQ | Clear workload × resource × node difference; KEDA scales from the queue, including to 0 | XL | A1 |
+| E1 🟡 | Tracks | 6 tracks, each lesson mapped to official objectives with a date | L | F6 |
+| E2 🟡 | Quiz and review | Per-lesson quiz, mistake review, review mode per certification. *Done: KCNA and KCSA mock exams (30 questions each, official weights, review with explanation and link). Missing: per-lesson quiz* | L | E1 |
+| E3 | Complete progress | Favorites, history, continue, export/import/reset (JSON) | M | — |
+| E4 | Glossary | Terms with a link to the lesson and the official documentation; integrated search | M | — |
+| C1 | AA accessibility | axe with no serious violations; 100% keyboard navigation; reduced-motion turns off packets | L | F4 |
+| C2 | Performance | Lighthouse ≥ 90 (when feasible), on-demand language, local font | M | F4, F9 |
+| C3 ✅ | Per-lesson SEO | Static pages per lesson with their own OG and hreflang; old hash keeps working | L | F4 |
 
 ---
 
-## 7. Dependências entre funcionalidades
+## 7. Dependencies between features
 
 ```
 F1 ─┬─ F3 (CI)
 F2 ─┘
-F1 ── F4 (módulos) ─┬─ F5 ── S5
-                    ├─ S1 (motor de simulação) ─┬─ S2, S3, S4
+F1 ── F4 (modules) ─┬─ F5 ── S5
+                    ├─ S1 (simulation engine) ─┬─ S2, S3, S4
                     │                           ├─ T1 ── T2
                     │                           └─ A1 ── A2
                     ├─ C1, C2, C3
 F6 ── E1 ── E2
-ADR-007 (licença) ── F7
+ADR-007 (license) ── F7
 ```
 
 ---
 
-## 8. Estratégia de testes
+## 8. Testing strategy
 
-| Tipo | Ferramenta (dev-only) | O que valida |
+| Type | Tool (dev-only) | What it validates |
 |---|---|---|
-| Unitário | `node:test` (nativo, sem dependência) | Projeção iso, rotas das setas, `deconflict`, motor do terminal (`exec` puro), relógio da simulação |
-| Integração | `node:test` + jsdom (opcional) | `derive()` diagrama → estado; paridade cena × texto |
-| E2E | Playwright | Navegação por todos os passos, troca de idioma e de aba, terminal, busca, atalhos |
-| Regressão visual | Playwright `toHaveScreenshot` | Um screenshot por passo × 3 larguras (390, 1280, 1920) |
-| Sobreposição | Script de auditoria atual (`__audit`) | 0 sobreposições de blocos, setas e etiquetas |
-| Acessibilidade | `@axe-core/playwright` | WCAG 2.2 AA automatizável |
-| Traduções | Script Node | Chaves e estrutura idênticas PT/EN |
-| Links | `lychee` (GitHub Action) | Links externos e âncoras |
-| Manifestos | `kubeconform` | Todos os YAMLs das lições e do terminal contra o schema da versão de referência |
-| Performance | Lighthouse CI | Relatórios versionados (sem números inventados) |
+| Unit | `node:test` (native, no dependency) | Iso projection, arrow routes, `deconflict`, terminal engine (pure `exec`), simulation clock |
+| Integration | `node:test` + jsdom (optional) | `derive()` diagram → state; scene × text parity |
+| E2E | Playwright | Navigation through all steps, language and tab switching, terminal, search, shortcuts |
+| Visual regression | Playwright `toHaveScreenshot` | One screenshot per step × 3 widths (390, 1280, 1920) |
+| Overlap | Current audit script (`__audit`) | 0 overlaps of blocks, arrows and labels |
+| Accessibility | `@axe-core/playwright` | Automatable WCAG 2.2 AA |
+| Translations | Node script | Identical keys and structure PT/EN |
+| Links | `lychee` (GitHub Action) | External links and anchors |
+| Manifests | `kubeconform` | All the YAMLs of the lessons and the terminal against the reference version's schema |
+| Performance | Lighthouse CI | Versioned reports (no invented numbers) |
 
 ---
 
-## 9. Como ver as mudanças antes de publicar
+## 9. How to see the changes before publishing
 
-Até sua autorização, **nada vai para `main` nem para o GitHub Pages**. Opções para pré-visualizar, a escolher:
+Until you authorize it, **nothing goes to `main` or to GitHub Pages**. Options for previewing, to choose from:
 
-1. **Rodar no seu computador**: eu envio um `.zip` com os arquivos. Você descompacta e roda `python3 -m http.server 8082` na pasta, depois abre `http://localhost:8082`.
-2. **Branch de preview no GitHub** (ex.: `preview`), sem afetar `main`. Exige autorização para *push* nessa branch.
-3. **Página de preview privada** separada, visível só para você, sem tocar na versão publicada.
+1. **Run on your computer**: I send you a `.zip` with the files. You unzip it and run `python3 -m http.server 8082` in the folder, then open `http://localhost:8082`.
+2. **Preview branch on GitHub** (e.g. `preview`), without affecting `main`. Requires authorization to *push* to that branch.
+3. **Separate private preview page**, visible only to you, without touching the published version.
 
 ---
 
-## 10. Riscos, limitações e pendências
+## 10. Risks, limitations and open items
 
-- **Escopo muito grande:** as seis fases somam várias semanas de trabalho. A entrega é incremental, uma etapa aprovada por vez.
-- **Precisão:** comportamentos de componentes, pesos de prova e status GA/Beta precisam ser conferidos nas fontes oficiais. F6 e P1 foram resolvidos na Fase 1 com consulta às fontes oficiais (27/11/2026); cada nova afirmação continua exigindo a mesma conferência.
-- **SEO com hash:** só se resolve de fato com páginas estáticas por lição (ADR-005).
-- **Lighthouse:** os números serão medidos de verdade (Chrome headless). Nenhum resultado será estimado.
-- **Licença:** decidida pelo autor: MIT para o código e CC BY 4.0 para o conteúdo ([ADR-007](adr/ADR-007-license.md)).
-- **Ferramentas dev** (Playwright, axe, kubeconform) entram só no CI e no ambiente local, nunca no site publicado.
+- **Very large scope:** the six phases add up to several weeks of work. Delivery is incremental, one approved stage at a time.
+- **Accuracy:** component behaviors, exam weights and GA/Beta status must be checked against official sources. F6 and P1 were resolved in Phase 1 by consulting the official sources (11/27/2026); each new claim still requires the same check.
+- **SEO with hash:** it is only truly solved with static pages per lesson (ADR-005).
+- **Lighthouse:** the numbers will be actually measured (headless Chrome). No result will be estimated.
+- **License:** decided by the author: MIT for the code and CC BY 4.0 for the content ([ADR-007](adr/ADR-007-license.md)).
+- **Dev tools** (Playwright, axe, kubeconform) go only into CI and the local environment, never into the published site.
 
-### Aprovações
-1. ✅ ADR-001 e ADR-002: aprovados e implementados.
-2. ✅ Licença (ADR-007): MIT + CC BY 4.0.
-3. ✅ Preview: servidor local em Docker (`make up`, porta 8082) e prévia privada no Claude.
-4. ✅ Fase 1 autorizada, concluída e publicada.
-5. ✅ ADR-003, ADR-004 (motor), ADR-005 e ADR-006 implementados (27/11/2026). Todos os ADRs do plano estão aceitos.
-6. ✅ S2: simulador de falha de node na interface, usando o motor (27/11/2026).
-7. ⏳ Próximo na Fase 2: S3 (comparativo de interrupções), S4 (rede por pacote) e S5 (YAML sincronizado).
+### Approvals
+1. ✅ ADR-001 and ADR-002: approved and implemented.
+2. ✅ License (ADR-007): MIT + CC BY 4.0.
+3. ✅ Preview: local server in Docker (`make up`, port 8082) and private preview in Claude.
+4. ✅ Phase 1 authorized, completed and published.
+5. ✅ ADR-003, ADR-004 (engine), ADR-005 and ADR-006 implemented (11/27/2026). All the ADRs in the plan are accepted.
+6. ✅ S2: node failure simulator in the interface, using the engine (11/27/2026).
+7. ⏳ Next in Phase 2: S3 (disruption comparison), S4 (per-packet networking) and S5 (synchronized YAML).

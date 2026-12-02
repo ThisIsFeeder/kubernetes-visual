@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ហេតុអ្វីបានជា Kubernetes? — Kubernetes Visual</title>
+<meta name="description" content="ពីហាងលក់ដែលរត់លើ server តែមួយ ទៅជា cluster ដែលថែរក្សាខ្លួនឯងបាន៖ រឿងរ៉ាវអំពីមូលហេតុដែល Kubernetes កើតមានឡើង។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ហេតុអ្វីបានជា Kubernetes?">
+<meta property="og:description" content="ពីហាងលក់ដែលរត់លើ server តែមួយ ទៅជា cluster ដែលថែរក្សាខ្លួនឯងបាន៖ រឿងរ៉ាវអំពីមូលហេតុដែល Kubernetes កើតមានឡើង។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ហេតុអ្វីបានជា Kubernetes?">
+<meta name="twitter:description" content="ពីហាងលក់ដែលរត់លើ server តែមួយ ទៅជា cluster ដែលថែរក្សាខ្លួនឯងបាន៖ រឿងរ៉ាវអំពីមូលហេតុដែល Kubernetes កើតមានឡើង។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ហេតុអ្វីបានជា Kubernetes?","description":"ពីហាងលក់ដែលរត់លើ server តែមួយ ទៅជា cluster ដែលថែរក្សាខ្លួនឯងបាន៖ រឿងរ៉ាវអំពីមូលហេតុដែល Kubernetes កើតមានឡើង។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"កម្រិតដំបូង","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / មូលដ្ឋានគ្រឹះ · <a href="../../../en/lesson/intro/" hreflang="en">English version</a></p>
+<h1>ហេតុអ្វីបានជា Kubernetes?</h1>
+<p class="lede">ពីហាងលក់ដែលរត់លើ server តែមួយ ទៅជា cluster ដែលថែរក្សាខ្លួនឯងបាន៖ រឿងរ៉ាវអំពីមូលហេតុដែល Kubernetes កើតមានឡើង។</p>
+<p class="chips"><span>9 នាទី</span><span>កម្រិតដំបូង</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#intro-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ថា server និងសំណើ (request) ជាអ្វី</li><li>ដឹងថា container ជាអ្វី និងហេតុអ្វីវាកើតមាន</li><li>ឃើញថាហេតុអ្វីការពឹងលើ server តែមួយគឺមានហានិភ័យ</li><li>យល់ពីអ្វីដែល orchestrator ដូចជា Kubernetes ធ្វើ</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>អ្វីៗទាំងអស់ចាប់ផ្តើមពី server</h3>
+<p>អ្នកគ្រប់គ្រងហាងលក់អនឡាញមួយ។ ហាងនោះស្ថិតនៅលើ server ដែលជាកុំព្យូទ័រគ្មានអេក្រង់ ហើយបើកជានិច្ច 24 ម៉ោងក្នុងមួយថ្ងៃ នៅក្នុង data center ដោយរង់ចាំភ្ញៀវ។</p>
+<p>រាល់ពេលដែលមានអ្នកបើកទំព័រ ដាក់ផលិតផលក្នុងរទេះ ឬបង់ប្រាក់ ទូរស័ព្ទរបស់ពួកគេផ្ញើសារទៅ server ហើយទទួលចម្លើយតបមកវិញ។ សារនោះហៅថា សំណើ (request)។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> server គឺគ្រាន់តែជាកុំព្យូទ័រមួយដែលឆ្លើយតបនឹងសំណើ (request) ប៉ុណ្ណោះ។ កាន់តែមានមនុស្សប្រើហាងច្រើន server ក៏ត្រូវដោះស្រាយសំណើច្រើនក្នុងមួយវិនាទី។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>“ប៉ុន្តែវាដំណើរការលើម៉ាស៊ីនខ្ញុំ!”</h3>
+<p>ដើម្បីដាក់ហាងលើអនឡាញ អ្នកចម្លងកូដទៅ server ហើយដំឡើងអ្វីៗដែលវាត្រូវការ៖ ភាសាសរសេរកម្មវិធី បណ្ណាល័យ (library) និងការកំណត់។</p>
+<p>ប៉ុន្តែ server មិនដូច laptop របស់អ្នកទេ។ វាមានកំណែភាសាផ្សេង និង library ផ្សេងដែលប្រព័ន្ធផ្សេងទៀតបានដំឡើង។ ហាងដាច់ៗម្តងម្កាល ហើយគ្មាននរណាអាចពន្យល់ហេតុផលបានទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការដំឡើងកម្មវិធីដោយផ្ទាល់លើ server បង្កើតភាពរញ៉េរញ៉ៃដែលពិបាកធ្វើឡើងវិញ៖ ម៉ាស៊ីននីមួយៗទីបំផុតខុសគ្នាបន្តិចបន្តួចពីម៉ាស៊ីនបន្ទាប់។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>Container៖ ប្រអប់បាយរបស់កម្មវិធី</h3>
+<p>ដំណោះស្រាយគឺវេចខ្ចប់ហាងជាមួយអ្វីៗដែលវាត្រូវការ ដូចជាប្រអប់បាយដែលមានទាំងម្ហូបទាំងសមមកជាមួយស្រាប់។ កញ្ចប់នោះហៅថា container។</p>
+<p>ដំបូងអ្នកបង្កើត image៖ រូបមន្តដែលកក់ទុកសម្រាប់ប្រអប់បាយ (ក្នុងករណីនេះ shop/app:1.0)។ បន្ទាប់មក server ណាក៏អាច “ក្តៅ” image នោះ ហើយដំណើរការ container ដូចគ្នាបេះបិទនឹងអ្វីដែលអ្នកបានសាកល្បង។</p>
+<p class="nt good"><b>គួរដឹង:</b> ឈ្មោះនេះមកពីកុងតឺន័រដឹកទំនិញ៖ កំពង់ផែមិនចាំបាច់ដឹងថាមានអ្វីនៅខាងក្នុងទេ គ្រាន់តែដឹងពីរបៀបដាក់ជង់ប្រអប់ប៉ុណ្ណោះ។ server ក៏មិនចាំបាច់ដឹងថាមានអ្វីនៅក្នុង container ដែរ។</p>
+<pre><code>docker run -d -p 80:8080 shop/app:1.0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>Container ច្រើនលើ server តែមួយ</h3>
+<p>ជាមួយ container អ្នកបំបែកហាងជាផ្នែកៗ៖ គេហទំព័រ (web), API ដែលធ្វើការគណនា, មូលដ្ឋានទិន្នន័យ (db) និង queue ដែលផ្ញើអ៊ីមែលដោយមិនធ្វើឱ្យអ្វីផ្សេងយឺត។</p>
+<p>container នីមួយៗត្រូវបានញែកដាច់ពីគ្នា៖ វាមានឯកសាររៀងខ្លួន ហើយមិនឈ្លោះជាមួយអ្នកជិតខាង។ ហើយវាស្រាល៖ ចាប់ផ្តើមក្នុងរយៈពេលប៉ុន្មានវិនាទី ព្រោះវាចែករំលែកប្រព័ន្ធប្រតិបត្តិការជាមួយ server។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> container មិនមែនជា virtual machine ទេ។ virtual machine ធ្វើពុតជាកុំព្យូទ័រទាំងមូល ចំណែក container គ្រាន់តែជាកម្មវិធីមួយដែលត្រូវបានញែកដាច់ប៉ុណ្ណោះ។ ដូច្នេះហើយទើបអាចដាក់បានរាប់សិបនៅលើ server តែមួយ។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · បញ្ហា</span>បន្ទាប់មកហាងក៏ល្បីរហ័ស</h3>
+<p>influencer ម្នាក់បង្ហោះអំពីហាងរបស់អ្នក ហើយអ្នកចូលមើលកើនពី 100 ទៅ 12,000។ server ចាប់ផ្តើមហត់៖ CPU ដែលជា “ខួរក្បាល” ធ្វើការគណនា ឡើងលើសពី 90%។</p>
+<p>សំណើ (request) តម្រៀបជាជួររង់ចាំវេនរបស់ខ្លួន ទំព័រយឺត ហើយខ្លះបោះបង់ពាក់កណ្តាលផ្លូវ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> នេះជារូបរាងនៃការផ្ទុកលើសចំណុះ៖ CPU ជិត 100%, ជួររង់ចាំកើនឡើង, យឺត ហើយចុងក្រោយគឺកំហុស។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · បញ្ហា</span>…ហើយ server ក៏ដាច់</h3>
+<p>ក្រោមសម្ពាធទាំងអស់នោះ disk ពេញ ហើយ server ក៏គាំង។ container ទាំងអស់ដាច់ជាមួយគ្នា ព្រោះវាទាំងអស់ស្ថិតនៅលើម៉ាស៊ីនតែមួយ។ ហាងក៏ដាច់។</p>
+<p>ត្រូវមានអ្នកកត់សម្គាល់ ចូលទៅក្នុង server ដោះលែងទំហំទំនេរ ហើយចាប់ផ្តើមអ្វីៗឡើងវិញតាមលំដាប់ត្រឹមត្រូវ។ ជាធម្មតានៅម៉ោង 3 ទៀបភ្លឺ ពេលទូរស័ព្ទកំពុងរោទ៍។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> នៅពេលដែលផ្នែកតែមួយអាចធ្វើឱ្យប្រព័ន្ធទាំងមូលដាច់ វាហៅថា single point of failure។ ថ្នាំព្យាបាលគឺមានច្បាប់ចម្លងច្រើនជាងមួយនៃអ្វីៗទាំងអស់។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>បី server ជំនួសឱ្យមួយ</h3>
+<p>អ្នកជួល server ពីរទៀត ហើយចែកច្បាប់ចម្លងរបស់ container ទៅលើពួកវា៖ ពីរមានគេហទំព័រនិង API មួយមានមូលដ្ឋានទិន្នន័យនិង queue។</p>
+<p>ឥឡូវបន្ទុកត្រូវបានចែករំលែក (CPU ធ្លាក់មកប្រហែល 45%) ហើយប្រសិនបើ server មួយដាច់ នៅមានផ្សេងទៀតដែលនៅបម្រើអតិថិជន។</p>
+<p class="nt good"><b>គួរដឹង:</b> ការពង្រីកដោយបន្ថែមម៉ាស៊ីន ជំនួសឱ្យការប្តូរទៅម៉ាស៊ីនធំជាង ហៅថា horizontal scaling។ វាជារបៀបដែលប្រព័ន្ធធំៗស្ទើរតែទាំងអស់រីកធំ។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>ម៉ាស៊ីនកាន់តែច្រើន ការងារកាន់តែច្រើន</h3>
+<p>យប់មួយ server-1 ស្លាប់។ ច្បាប់ចម្លងលើ server-2 ទប់ទល់បាន ប៉ុន្តែផ្ទុកលើស ហើយគ្មាននរណាចាប់ផ្តើម container ដែលបាត់ឡើងវិញនៅកន្លែងផ្សេងទេ។</p>
+<p>សំណួរថ្មីៗលេចឡើង៖ container នីមួយៗគួររត់លើ server មួយណា? អ្នកណាចាប់ផ្តើមឡើងវិញនូវអ្វីដែលដាច់? តើធ្វើដូចម្តេចដើម្បីប្តូរកំណែលើម៉ាស៊ីន 3 ដោយមិនធ្វើឱ្យហាងដាច់?</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការធ្វើដោយដៃ ជាមួយ script និងកំណត់ត្រា អាចដំណើរការសម្រាប់ server 3។ ជាមួយ 30 វាក្លាយជាការងារពេញម៉ោង ហើយកំហុសរបស់មនុស្សក៏លេចចូលមក។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>ឧបករណ៍ដឹកនាំសម្រាប់វង់ភ្លេង</h3>
+<p>ក្នុងវង់ភ្លេង តន្ត្រីករម្នាក់ៗចេះលេងឧបករណ៍របស់ខ្លួន ប៉ុន្តែត្រូវមានអ្នកសម្រេចថាអ្នកណាលេងពេលណា។ នោះគឺអ្នកដឹកនាំ (conductor)។</p>
+<p>Kubernetes គឺជា conductor សម្រាប់ container។ វារួមបញ្ចូល server ទៅជាក្រុមតែមួយ ហៅថា cluster ហើយហៅ server នីមួយៗថា node។ ផ្នែកពិសេសមួយ គឺ control plane ធ្វើការសម្រេចចិត្តជំនួសអ្នក។</p>
+<p class="nt good"><b>គួរដឹង:</b> Kubernetes ត្រូវបានបង្កើតដោយ Google ក្នុងឆ្នាំ 2014 ដោយបានបំផុសគំនិតពីប្រព័ន្ធខាងក្នុងមួយឈ្មោះ Borg ហើយបច្ចុប្បន្នវាជា open source។ មនុស្សជាច្រើនសរសេរ k8s៖ លេខ 8 តំណាងឱ្យអក្សរប្រាំបីដែលនៅចន្លោះ k និង s។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>អ្នកប្រាប់ថាអ្វី។ វាដោះស្រាយថាតាមរបៀបណា។</h3>
+<p>ជំនួសឱ្យការបញ្ជាម្តងមួយជំហាន (“ចាប់ផ្តើមនេះនៅទីនេះ បន្ទាប់មកនោះនៅទីនោះ”) អ្នកសរសេរឯកសារមួយពណ៌នាអំពីរបៀបដែលអ្នកចង់ឱ្យអ្វីៗទៅជា៖ “ខ្ញុំចង់បានច្បាប់ចម្លងគេហទំព័រ 2, API 2, មូលដ្ឋានទិន្នន័យ 1”។</p>
+<p>Kubernetes ប្រៀបធៀបបំណងនោះនឹងការពិតជានិច្ច។ ខ្វះច្បាប់ចម្លងមួយ? វាបង្កើតមួយ។ server មួយស្លាប់? វាចាប់ផ្តើមច្បាប់ចម្លងលើមួយផ្សេង។ នេះហៅថា desired state (ស្ថានភាពដែលចង់បាន)។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> គិតដល់ម៉ាស៊ីនត្រជាក់៖ អ្នកជ្រើស 22 °C ហើយវាបើកនិងបិទដោយខ្លួនឯងដើម្បីរក្សាសីតុណ្ហភាពនោះ។ អ្នកប្រកាសស្ថានភាព ហើយ Kubernetes ដេញតាមស្ថានភាពនោះជារៀងរហូត។</p>
+<pre><code>kubectl apply -f shop.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ មុននិងក្រោយ Kubernetes</h3>
+<p>Kubernetes មិនធ្វើឱ្យកូដរបស់អ្នករត់លឿនជាងមុនទេ។ វាដកការងារនៃការមើល ការចាប់ផ្តើម ការផ្លាស់ទី និងការធ្វើបច្ចុប្បន្នភាព container លើម៉ាស៊ីនជាច្រើនចេញពីអ្នក។</p>
+<p class="nt good"><b>គួរដឹង:</b> Kubernetes មានខ្សែកោងនៃការរៀន។ សម្រាប់គេហទំព័រតូចលើ server តែមួយ វាអាចលើសតម្រូវការ។ វាភ្លឺចែងចាំងនៅពេលមាន container ច្រើននិងម៉ាស៊ីនច្រើន។</p>
+<table><thead><tr><th></th><th>គ្មាន orchestrator</th><th>ជាមួយ Kubernetes</th></tr></thead><tbody><tr><td>កន្លែងដែលវារត់</td><td>អ្នកជ្រើស</td><td>cluster ជ្រើស</td></tr><tr><td>ពេលវាស្លាប់</td><td>អ្នកចាប់ផ្តើមវាឡើងវិញ</td><td>ចាប់ផ្តើមឡើងវិញដោយខ្លួនឯង</td></tr><tr><td>ការធ្វើបច្ចុប្បន្នភាព</td><td>ដោយដៃ ជាមួយ downtime</td><td>បណ្តើរៗ គ្មាន downtime</td></tr><tr><td>ការរីកធំ</td><td>ម៉ាស៊ីនម្តងមួយ</td><td>ប្តូរលេខមួយ</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#intro-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/cluster/" rel="next">មេរៀនបន្ទាប់: រចនាសម្ព័ន្ធនៃ cluster</a></nav>
+</main>
+</body>
+</html>

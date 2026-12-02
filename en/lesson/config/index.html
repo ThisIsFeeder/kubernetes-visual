@@ -6,26 +6,26 @@
 <title>ConfigMaps, Secrets and SecurityContext — Kubernetes Visual</title>
 <meta name="description" content="Taking settings and passwords out of the image, and running containers with as little power as possible. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/config/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="ConfigMaps, Secrets and SecurityContext">
 <meta property="og:description" content="Taking settings and passwords out of the image, and running containers with as little power as possible.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ConfigMaps, Secrets and SecurityContext">
 <meta name="twitter:description" content="Taking settings and passwords out of the image, and running containers with as little power as possible.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ConfigMaps, Secrets and SecurityContext","description":"Taking settings and passwords out of the image, and running containers with as little power as possible.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/config/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ConfigMaps, Secrets and SecurityContext","description":"Taking settings and passwords out of the image, and running containers with as little power as possible.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/config/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../km/lesson/config/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>ConfigMaps, Secrets and SecurityContext</h1>
 <p class="lede">Taking settings and passwords out of the image, and running containers with as little power as possible.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>11 steps</span></p>
@@ -60,7 +60,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>A ConfigMap is a Kubernetes object that stores key-value pairs or whole config files, like DB_HOST=db.</p>
 <p>Pods read the ConfigMap when they start. For another environment, just use another ConfigMap with the same name in another namespace; the image stays the same.</p>
 <p class="nt key"><b>Key idea:</b> ConfigMaps are for data that isn’t secret. Limit of 1 MiB per object.</p>
-<pre><code>kubectl create configmap loja-config --from-literal=DB_HOST=db</code></pre></section>
+<pre><code>kubectl create configmap shop-config --from-literal=DB_HOST=db</code></pre></section>
 <section class="st"><h3><span>Step 3 · Concept</span>Two ways to deliver: variable or file</h3>
 <p>As an environment variable: env with valueFrom.configMapKeyRef (one key) or envFrom (every key at once).</p>
 <p>As a file: a configMap volume mounted in a folder, for example /etc/config. Each key becomes a file inside it.</p>
@@ -80,7 +80,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>kubernetes.io/dockerconfigjson holds a private registry login. The pod uses that Secret in imagePullSecrets to be able to pull the image.</p>
 
 <table><thead><tr><th>Type</th><th>How to create</th></tr></thead><tbody><tr><td>Opaque</td><td>create secret generic</td></tr><tr><td>TLS</td><td>create secret tls</td></tr><tr><td>Registry</td><td>create secret docker-registry</td></tr></tbody></table>
-<pre><code>kubectl create secret tls loja-tls --cert=tls.crt --key=tls.key</code></pre></section>
+<pre><code>kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key</code></pre></section>
 <section class="st"><h3><span>Step 7 · Problem</span>A container running as root</h3>
 <p>By default, many images run as root (user 0). If someone breaks into the app through a flaw, they start with maximum power inside the container.</p>
 <p>Combined with other mistakes (a node folder mounted, a privileged container), the attacker can reach the node itself.</p>
@@ -98,7 +98,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>With the label pod-security.kubernetes.io/enforce=restricted, the API server rejects pods that run as root, ask for privileges or don’t drop capabilities.</p>
 
 <table><thead><tr><th>Level</th><th>What it requires</th></tr></thead><tbody><tr><td>privileged</td><td>Nothing, everything allowed</td></tr><tr><td>baseline</td><td>Blocks the most dangerous</td></tr><tr><td>restricted</td><td>Full best practices</td></tr></tbody></table>
-<pre><code>kubectl label ns loja pod-security.kubernetes.io/enforce=restricted</code></pre></section>
+<pre><code>kubectl label ns shop pod-security.kubernetes.io/enforce=restricted</code></pre></section>
 <section class="st"><h3><span>Step 11 · Summary</span>Summary: pod configuration and security</h3>
 <p>The image is the same everywhere; what changes comes from ConfigMaps and Secrets, and the container runs with as little power as possible.</p>
 

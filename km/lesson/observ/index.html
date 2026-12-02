@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ការតាមដាន (Observability) និងការ debug — Kubernetes Visual</title>
+<meta name="description" content="មើលថាកម្មវិធីកំពុងធ្វើអ្វី៖ log, event, metric, ពាក្យបញ្ជាក្នុង pod និងការផ្លាស់ប្តូរ API។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/observ/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ការតាមដាន (Observability) និងការ debug">
+<meta property="og:description" content="មើលថាកម្មវិធីកំពុងធ្វើអ្វី៖ log, event, metric, ពាក្យបញ្ជាក្នុង pod និងការផ្លាស់ប្តូរ API។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ការតាមដាន (Observability) និងការ debug">
+<meta name="twitter:description" content="មើលថាកម្មវិធីកំពុងធ្វើអ្វី៖ log, event, metric, ពាក្យបញ្ជាក្នុង pod និងការផ្លាស់ប្តូរ API។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ការតាមដាន (Observability) និងការ debug","description":"មើលថាកម្មវិធីកំពុងធ្វើអ្វី៖ log, event, metric, ពាក្យបញ្ជាក្នុង pod និងការផ្លាស់ប្តូរ API។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/observ/" hreflang="en">English version</a></p>
+<h1>ការតាមដាន (Observability) និងការ debug</h1>
+<p class="lede">មើលថាកម្មវិធីកំពុងធ្វើអ្វី៖ log, event, metric, ពាក្យបញ្ជាក្នុង pod និងការផ្លាស់ប្តូរ API។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#observ-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>អាន log រួមទាំង container ជាក់លាក់</li><li>ដឹងថា log នៅទីណា និងរបៀបប្រមូលផ្តុំវាមកកណ្តាល</li><li>ប្រើ event និង kubectl top</li><li>debug ដោយ exec, port-forward និង debug</li><li>រៀបចំលទ្ធផលដោយ jsonpath និង custom-columns</li><li>ដោះស្រាយជាមួយ API ដែលលែងគាំទ្រ (deprecated)</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>kubectl logs៖ អ្វីដែលកម្មវិធីបានប្រាប់</h3>
+<p>អ្វីៗទាំងអស់ដែល container សរសេរទៅ standard output (stdout និង stderr) ក្លាយជា log។ kubectl logs api-7d9 បង្ហាញវា; -f តាមដានផ្ទាល់; --tail=50 យកតែចុងបញ្ចប់។</p>
+<p>សម្រាប់ replica ច្រើន៖ kubectl logs -l app=api ឬ kubectl logs deploy/api (ជ្រើស pod មួយពី Deployment)។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> កម្មវិធីក្នុង container គួរសរសេរទៅ stdout មិនមែនទៅ file ទេ។ ដូច្នេះ Kubernetes ចាប់យកវាបានដោយមិនបាច់រៀបចំបន្ថែម។</p>
+<pre><code>kubectl logs -f deploy/api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Pod ដែលមាន container ច្រើនជាងមួយ</h3>
+<p>បើ pod មាន container ច្រើនជាងមួយ kubectl logs នឹងសុំឱ្យអ្នកជ្រើស៖ -c app ឬ -c log។ --all-containers=true បូកបញ្ចូលទាំងអស់។</p>
+<p>Init container ក៏មាន log ដែរ។ បើ pod គាំងនៅ Init សូមអាន log របស់ init container តាមឈ្មោះ។</p>
+
+<pre><code>kubectl logs api-7d9 -c log-shipper</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>Log នៅទីណា</h3>
+<p>នៅលើ node, runtime សរសេរ log ទៅ /var/log/pods ហើយ kubelet បង្វិលវា (rotate)។ ពេល pod ត្រូវបានលុប log ទាំងនោះក៏បាត់ជាមួយដែរ។</p>
+<p>ដើម្បីរក្សាទុក និងស្វែងរកវា agent ដូចជា Fluent Bit ដំណើរការលើគ្រប់ node (ជា DaemonSet) អាន folder នោះ ហើយផ្ញើទៅប្រព័ន្ធកណ្តាលដូចជា Loki ឬ Elasticsearch។</p>
+<p class="nt good"><b>គួរដឹង:</b> kubectl logs បង្ហាញតែអ្វីដែលនៅសល់លើ node ប៉ុណ្ណោះ។ ប្រវត្តិវែងអាស្រ័យលើប្រព័ន្ធកណ្តាល។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>Event៖ ប្រលោមលោកប្រចាំថ្ងៃរបស់ cluster</h3>
+<p>Kubernetes កត់ត្រា event៖ Scheduled, Pulling, Pulled, Started, BackOff, FailedScheduling។ វាបង្ហាញនៅចុងបញ្ចប់នៃ describe និងក្នុង kubectl get events។</p>
+<p>Event ផុតកំណត់បន្ទាប់ពីប្រហែលមួយម៉ោង។ តម្រៀបតាមពេលវេលាដោយ --sort-by=.lastTimestamp ហើយច្រោះដោយ --field-selector។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> Event គឺជាតម្រុយដំបូងនៅពេល log ទទេ ដូចក្នុងករណី ImagePullBackOff និង Pending។</p>
+<pre><code>kubectl get events -A --sort-by=.lastTimestamp</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Metric៖ kubectl top</h3>
+<p>metrics-server ប្រមូល CPU និង memory ពី kubelet នីមួយៗ។ ពេលដំឡើងវាហើយ kubectl top nodes និង kubectl top pods បង្ហាញការប្រើប្រាស់បច្ចុប្បន្ន។</p>
+<p>ប្រើ --sort-by=cpu ឬ memory ដើម្បីរក pod ដែលធ្ងន់បំផុត ហើយ --containers ដើម្បីមើលតាម container។ HPA ប្រើ metric ដូចគ្នានេះ។</p>
+<p class="nt good"><b>គួរដឹង:</b> បើគ្មាន metrics-server, kubectl top ឆ្លើយថា “Metrics API not available”។</p>
+<pre><code>kubectl top pods -A --sort-by=memory</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>ចូលទៅក្នុង pod និងបើកផ្លូវ tunnel</h3>
+<p>kubectl exec -it api-7d9 -- sh បើក terminal នៅក្នុង container។ ល្អសម្រាប់ពិនិត្យ file, អថេរ និងសាកល្បងការតភ្ជាប់។</p>
+<p>kubectl port-forward svc/api 8080:80 បង្កើត tunnel ពីកុំព្យូទ័ររបស់អ្នកទៅ Service។ អ្នកចូលដល់ localhost:8080 ដោយមិនបាច់បើកអ្វីទៅខាងក្រៅឡើយ។</p>
+
+<pre><code>kubectl port-forward svc/api 8080:80</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>kubectl debug៖ ពេល container គ្មាន shell</h3>
+<p>Image តូចៗ (distroless) គ្មាន sh និងគ្មានឧបករណ៍ទេ។ exec មិនជួយទេ។</p>
+<p>kubectl debug បន្ថែម ephemeral container ទៅ pod ដោយប្រើ image ណាក៏បាន (busybox, netshoot) ចែករំលែក process និងបណ្តាញរបស់ container គោលដៅដោយ --target។</p>
+<p class="nt good"><b>គួរដឹង:</b> kubectl debug node/node-1 -it --image=busybox បើក pod ដែលអាចចូលដល់ប្រព័ន្ធរបស់ node នៅក្រោម /host។</p>
+<pre><code>kubectl debug -it api-7d9 --image=busybox --target=api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>លទ្ធផលតាមតម្រូវការ</h3>
+<p>-o wide បង្ហាញ IP និង node; -o yaml បង្ហាញ object ទាំងមូល។ -o jsonpath='{.items[*].metadata.name}' ទាញយកតែអ្វីដែលអ្នកចង់បាន។</p>
+<p>-o custom-columns បង្កើតតារាងដែលមានជួរឈរតាមអ្នកជ្រើស ហើយ --sort-by តម្រៀបតាម field ណាមួយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ការប្រឡងតែងសួរថា “រក្សាទុកបញ្ជី X ទៅ file Y”។ jsonpath និង custom-columns ធ្វើបានលឿន។</p>
+<pre><code>kubectl get pods -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ API ដែលត្រូវបានលុបចោល</h3>
+<p>រាល់ object មាន apiVersion។ កំណែ beta ត្រូវបានជំនួស ហើយបន្ទាប់ពីរយៈពេលព្រមាន ត្រូវបានដកចេញ។ Ingress ក្នុង extensions/v1beta1 លែងមានតាំងពី 1.22; បច្ចុប្បន្នគឺ networking.k8s.io/v1។</p>
+<p>Manifest ចាស់ឈប់ដំណើរការពេល cluster ត្រូវបាន upgrade។ kubectl api-resources និង api-versions បង្ហាញអ្វីដែល cluster ទទួលយក។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> មុនពេល upgrade សូមរក apiVersion ដែលត្រូវបានដកចេញក្នុង manifest និង chart របស់អ្នក។ kubectl ព្រមានពេលអ្នកប្រើ API ដែលលែងគាំទ្រ។</p>
+<pre><code>kubectl api-resources | grep -i ingress</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ ប្រអប់ឧបករណ៍</h3>
+<p>Log ប្រាប់អ្នកថាកម្មវិធីបាននិយាយអ្វី, event ប្រាប់ថា cluster បានធ្វើអ្វី, top ប្រាប់ថាម្នាក់ៗប្រើប្រាស់ប៉ុន្មាន។</p>
+
+<table><thead><tr><th>សំណួរ</th><th>ពាក្យបញ្ជា</th></tr></thead><tbody><tr><td>កម្មវិធីបាននិយាយអ្វី?</td><td>logs (-c, --previous, -f)</td></tr><tr><td>មានអ្វីកើតឡើង?</td><td>get events, describe</td></tr><tr><td>វាប្រើប្រាស់ប៉ុន្មាន?</td><td>top pods/nodes</td></tr><tr><td>ខ្ញុំត្រូវចូលទៅក្នុង</td><td>exec, debug</td></tr><tr><td>ខ្ញុំត្រូវសាកល្បង</td><td>port-forward</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#observ-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/helm/" rel="prev">មេរៀនមុន: Helm និង Kustomize</a><a href="../../../km/lesson/kubeadm/" rel="next">មេរៀនបន្ទាប់: ការដំឡើង និងថែទាំ cluster ដោយ kubeadm</a></nav>
+</main>
+</body>
+</html>

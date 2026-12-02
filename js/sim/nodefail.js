@@ -1,19 +1,19 @@
 /* Kubernetes Visual — js/sim/nodefail.js (S2, usa o motor do ADR-004)
-   Modelo do simulador “quando um node cai”: só estado e regras, sem desenho. Expõe window.K8SSIM_NODEFAIL.
+   Model of the “when a node goes down” simulator: state and rules only, no drawing. Exposes window.K8SSIM_NODEFAIL.
 
-   Regras (mesmas da lição nodefail, padrões da v1.37):
-   - Cada kubelet ligado renova o Lease do seu node a cada `lease` segundos (10 s).
-   - O controlador de ciclo de vida dos nodes marca o node NotReady quando o Lease fica mais de `grace`
-     segundos sem renovação (node-monitor-grace-period, 50 s), põe o taint node.kubernetes.io/unreachable
-     (NoExecute) e marca os pods dele como não prontos, o que os tira do EndpointSlice.
-   - Enquanto o node não é marcado NotReady, os pods dele continuam no EndpointSlice: requisições para eles falham.
-   - Depois de `tol` segundos com o taint (tolerationSeconds padrão, 300 s), os pods são despejados e ficam
-     Terminating: sem o kubelet, ninguém confirma a remoção.
-   - O ReplicaSet não conta pods Terminating e cria outro na hora. O scheduler põe o pod novo no node Ready
-     com menos pods. O kubelet daquele node o deixa pronto depois de `start` segundos (exemplo; depende do app).
-   - O StatefulSet não cria outro db-0 enquanto o antigo existir.
-   - Quando o node volta, o kubelet renova o Lease, o node fica Ready e confirma a remoção dos pods despejados.
-     Nenhum pod muda de node: os que foram recriados continuam onde nasceram. */
+   Rules (same as the nodefail lesson, v1.37 defaults):
+   - Each running kubelet renews its node's Lease every `lease` seconds (10 s).
+   - The node lifecycle controller marks the node NotReady when the Lease goes more than `grace`
+     seconds without renewal (node-monitor-grace-period, 50 s), adds the taint node.kubernetes.io/unreachable
+     (NoExecute) and marks its pods as not ready, which removes them from the EndpointSlice.
+   - Until the node is marked NotReady, its pods stay in the EndpointSlice: requests to them fail.
+   - After `tol` seconds with the taint (default tolerationSeconds, 300 s), the pods are evicted and become
+     Terminating: without the kubelet, nobody confirms the removal.
+   - The ReplicaSet does not count Terminating pods and creates another right away. The scheduler puts the new pod on the Ready node
+     with the fewest pods. That node's kubelet makes it ready after `start` seconds (example; depends on the app).
+   - The StatefulSet does not create another db-0 while the old one exists.
+   - When the node returns, the kubelet renews the Lease, the node becomes Ready and confirms removal of the evicted pods.
+     No pod moves between nodes: the recreated ones stay where they were born. */
 (function (root) {
   'use strict';
   var DEFAULTS = { lease: 10, grace: 50, tol: 300, start: 5, until: 900 };
@@ -33,10 +33,10 @@
     var c = s.cfg, feed = function (k, a) { s.feed.push({ t: t, k: k, a: a || {} }); };
     var load = function (i) { return s.pods.filter(function (p) { return p.node === i && !p.term; }).length; };
 
-    // 1) kubelets renovam o Lease
+    // 1) kubelets renew the Lease
     s.nodes.forEach(function (n) { if (n.up && t - n.beat >= c.lease) n.beat = t; });
 
-    // 2) controlador de ciclo de vida dos nodes
+    // 2) node lifecycle controller
     s.nodes.forEach(function (n, i) {
       if (n.ready && t - n.beat > c.grace) {
         n.ready = false; n.since = t; s.hl.ctrl = t;
@@ -52,7 +52,7 @@
       }
     });
 
-    // 3) despejo depois da tolerância ao taint
+    // 3) eviction after the taint toleration
     s.nodes.forEach(function (n, i) {
       if (!n.ready && t - n.since >= c.tol) s.pods.forEach(function (p) {
         if (p.node === i && !p.term) {
@@ -63,7 +63,7 @@
       });
     });
 
-    // 4) ReplicaSet (3 réplicas, não conta Terminating) e StatefulSet (1 réplica, identidade fixa)
+    // 4) ReplicaSet (3 replicas, doesn't count Terminating) and StatefulSet (1 replica, fixed identity)
     var active = s.pods.filter(function (p) { return p.app === 'api' && !p.term; }).length;
     for (var k = active; k < 3; k++) {
       var name = 'api-' + (++s.seq);
@@ -75,7 +75,7 @@
       feed('createSts', { p: 'db-0' });
     }
 
-    // 5) scheduler: node Ready (sem taint) com menos pods; empate → o de menor número
+    // 5) scheduler: Ready node (no taint) with the fewest pods; tie → the lowest number
     s.pods.forEach(function (p) {
       if (p.node !== null) return;
       var cand = s.nodes.map(function (_, i) { return i; }).filter(function (i) { return s.nodes[i].ready; });
@@ -85,7 +85,7 @@
       feed('sched', { p: p.name, n: s.nodes[p.node].name });
     });
 
-    // 6) kubelet inicia os containers
+    // 6) kubelet starts the containers
     s.pods.forEach(function (p) {
       if (p.phase === 'ContainerCreating' && s.nodes[p.node].up && t - p.sched >= c.start) {
         p.phase = 'Running'; p.ready = s.nodes[p.node].ready;
@@ -107,7 +107,7 @@
     return sim;
   }
 
-  /** Números para o painel: nodes Ready, endpoints prontos, pods Terminating, endpoints que falham. */
+  /** Numbers for the panel: Ready nodes, ready endpoints, Terminating pods, failing endpoints. */
   function stats(s) {
     var api = s.pods.filter(function (p) { return p.app === 'api'; });
     var eps = api.filter(function (p) { return p.ready && !p.term && p.phase === 'Running'; });

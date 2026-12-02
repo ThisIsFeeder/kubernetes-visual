@@ -1,31 +1,31 @@
-// Gera uma página estática por lição e idioma, com título, descrição e Open Graph próprios (ADR-005),
-// e o sitemap com as alternativas de idioma (hreflang). As páginas trazem o texto da lição em HTML
-// e um botão para a versão interativa (#lição-1). Saída versionada no repositório.
+// Generates one static page per lesson and language, each with its own title, description and Open Graph (ADR-005),
+// and the sitemap with the language alternates (hreflang). The pages carry the lesson text as HTML
+// and a button to the interactive version (#lesson-1). Output is versioned in the repository.
 //
-//   node scripts/gen-lesson-pages.mjs          → grava licao/, en/lesson/ e sitemap.xml
-//   node scripts/gen-lesson-pages.mjs --check  → só confere se o que está no disco está atualizado
+//   node scripts/gen-lesson-pages.mjs          → writes km/lesson/, en/lesson/ and sitemap.xml
+//   node scripts/gen-lesson-pages.mjs --check  → only checks that what is on disk is up to date
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { loadSite, ROOT } from '../tests/tools/load.mjs';
 
-export const BASE = 'https://andrentfs.github.io/kubernetes-visual/';
+export const BASE = 'https://thisisfeeder.github.io/kubernetes-visual/';
 const DATE = '2026-11-27';
-const PATH = { pt: id => `licao/${id}/`, en: id => `en/lesson/${id}/` };
-const UP = { pt: '../../', en: '../../../' };
+const PATH = { km: id => `km/lesson/${id}/`, en: id => `en/lesson/${id}/` };
+const UP = { km: '../../../', en: '../../../' };
 const STR = {
-  pt: { htmlLang: 'pt-BR', og: 'pt_BR', ogAlt: 'en_US', open: 'Abrir a lição interativa', course: 'Kubernetes Visual', home: 'Curso', goals: 'Você vai aprender', steps: 'Passo a passo', step: 'Passo', min: 'min', prev: 'Lição anterior', next: 'Próxima lição', other: 'English version', exam: 'Na prova', note: 'Esta é a versão em texto. A lição interativa tem o diagrama animado de cada passo.', key: 'Ideia-chave', good: 'Bom saber', warn: 'Atenção', desc: 'Lição do curso visual e interativo de Kubernetes.' },
-  en: { htmlLang: 'en', og: 'en_US', ogAlt: 'pt_BR', open: 'Open the interactive lesson', course: 'Kubernetes Visual', home: 'Course', goals: 'You will learn', steps: 'Step by step', step: 'Step', min: 'min', prev: 'Previous lesson', next: 'Next lesson', other: 'Versão em português', exam: 'On the exam', note: 'This is the text version. The interactive lesson has the animated diagram for each step.', key: 'Key idea', good: 'Good to know', warn: 'Watch out', desc: 'Lesson from the visual, interactive Kubernetes course.' },
+  km: { htmlLang: 'km', og: 'km_KH', ogAlt: 'en_US', open: 'បើកមេរៀនអន្តរកម្ម', course: 'Kubernetes Visual', home: 'វគ្គសិក្សា', goals: 'អ្នកនឹងរៀន', steps: 'ជាជំហានៗ', step: 'ជំហាន', min: 'នាទី', prev: 'មេរៀនមុន', next: 'មេរៀនបន្ទាប់', other: 'English version', exam: 'ក្នុងការប្រឡង', note: 'នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។', key: 'គំនិតសំខាន់', good: 'គួរដឹង', warn: 'ប្រយ័ត្ន', desc: 'មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។' },
+  en: { htmlLang: 'en', og: 'en_US', ogAlt: 'km_KH', open: 'Open the interactive lesson', course: 'Kubernetes Visual', home: 'Course', goals: 'You will learn', steps: 'Step by step', step: 'Step', min: 'min', prev: 'Previous lesson', next: 'Next lesson', other: 'ខ្មែរ (Khmer)', exam: 'On the exam', note: 'This is the text version. The interactive lesson has the animated diagram for each step.', key: 'Key idea', good: 'Good to know', warn: 'Watch out', desc: 'Lesson from the visual, interactive Kubernetes course.' },
 };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function data() {
-  const w = loadSite(['data/scenes.js', 'i18n/labels.js', 'i18n/pt.js', 'i18n/en.js']);
+  const w = loadSite(['data/scenes.js', 'i18n/labels.js', 'i18n/km.js', 'i18n/en.js']);
   const S = w.buildScenes(new Proxy({}, { get: () => () => [0, 0] }));
   return { order: w.LESSON_ORDER, S, TXT: w.TXT };
 }
 
 function page(lang, id, i, { order, S, TXT }) {
-  const T = TXT[lang], L = T.les[id], sc = S[id], s = STR[lang], other = lang === 'pt' ? 'en' : 'pt';
+  const T = TXT[lang], L = T.les[id], sc = S[id], s = STR[lang], other = lang === 'km' ? 'en' : 'km';
   const url = BASE + PATH[lang](id), altUrl = BASE + PATH[other](id);
   const title = `${L.t} — ${s.course}`;
   const desc = `${L.lede} ${s.desc}`.trim();
@@ -45,7 +45,7 @@ ${['key', 'good', 'warn'].filter(f => st[f]).map(f => `<p class="nt ${f}"><b>${s
 <meta name="author" content="Sovannareach">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="${STR.pt.htmlLang}" href="${BASE + PATH.pt(id)}">
+<link rel="alternate" hreflang="${STR.km.htmlLang}" href="${BASE + PATH.km(id)}">
 <link rel="alternate" hreflang="${STR.en.htmlLang}" href="${BASE + PATH.en(id)}">
 <link rel="alternate" hreflang="x-default" href="${BASE}">
 <meta property="og:type" content="article">
@@ -83,7 +83,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="bc"><a href="${UP[lang]}?lang=${lang}">${s.course}</a> / ${esc(T.mods[sc.mod])} · <a href="${UP[lang]}${PATH[other](id)}" hreflang="${STR[other].htmlLang}">${s.other}</a></p>
 <h1>${esc(L.t)}</h1>
 <p class="lede">${esc(L.lede)}</p>
-<p class="chips"><span>${sc.min} ${s.min}</span><span>${esc(T.lv[sc.lvl])}</span><span>${L.steps.length} ${lang === 'pt' ? 'passos' : 'steps'}</span></p>
+<p class="chips"><span>${sc.min} ${s.min}</span><span>${esc(T.lv[sc.lvl])}</span><span>${L.steps.length} ${lang === 'km' ? 'ជំហាន' : 'steps'}</span></p>
 <a class="cta" href="${app}">▶ ${s.open}</a>
 <p><small>${s.note}</small></p>
 <h2>${s.goals}</h2>
@@ -100,8 +100,8 @@ ${steps}
 
 export function build() {
   const d = data(), out = {};
-  d.order.forEach((id, i) => { for (const lang of ['pt', 'en']) out[PATH[lang](id) + 'index.html'] = page(lang, id, i, d); });
-  const alt = id => ['pt', 'en'].map(l => `    <xhtml:link rel="alternate" hreflang="${STR[l].htmlLang}" href="${BASE + PATH[l](id)}"/>`).join('\n');
+  d.order.forEach((id, i) => { for (const lang of ['km', 'en']) out[PATH[lang](id) + 'index.html'] = page(lang, id, i, d); });
+  const alt = id => ['km', 'en'].map(l => `    <xhtml:link rel="alternate" hreflang="${STR[l].htmlLang}" href="${BASE + PATH[l](id)}"/>`).join('\n');
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
@@ -109,7 +109,7 @@ export function build() {
     <lastmod>${DATE}</lastmod>
     <changefreq>weekly</changefreq>
   </url>
-${d.order.flatMap(id => ['pt', 'en'].map(l => `  <url>
+${d.order.flatMap(id => ['km', 'en'].map(l => `  <url>
     <loc>${BASE + PATH[l](id)}</loc>
     <lastmod>${DATE}</lastmod>
 ${alt(id)}
@@ -123,11 +123,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const files = build(), check = process.argv.includes('--check');
   const stale = Object.entries(files).filter(([p, c]) => !existsSync(resolve(ROOT, p)) || readFileSync(resolve(ROOT, p), 'utf8') !== c).map(([p]) => p);
   if (check) {
-    if (stale.length) { console.error(`✗ ${stale.length} arquivo(s) desatualizado(s). Rode: node scripts/gen-lesson-pages.mjs\n  ${stale.slice(0, 5).join('\n  ')}`); process.exit(1); }
-    console.log(`✓ ${Object.keys(files).length - 1} páginas de lição e sitemap atualizados`);
+    if (stale.length) { console.error(`✗ ${stale.length} file(s) out of date. Run: node scripts/gen-lesson-pages.mjs\n  ${stale.slice(0, 5).join('\n  ')}`); process.exit(1); }
+    console.log(`✓ ${Object.keys(files).length - 1} lesson pages and sitemap up to date`);
   } else {
-    for (const d of ['licao', 'en']) rmSync(resolve(ROOT, d), { recursive: true, force: true });
+    for (const d of ['licao', 'km', 'en']) rmSync(resolve(ROOT, d), { recursive: true, force: true });
     for (const [p, c] of Object.entries(files)) { mkdirSync(dirname(resolve(ROOT, p)), { recursive: true }); writeFileSync(resolve(ROOT, p), c); }
-    console.log(`✓ ${Object.keys(files).length - 1} páginas de lição + sitemap.xml gravados`);
+    console.log(`✓ ${Object.keys(files).length - 1} lesson pages + sitemap.xml written`);
   }
 }

@@ -21,7 +21,7 @@ spec:
     spec:
 ${o.podExtra||''}      containers:
       - name: ${o.name||'api'}
-        image: ${o.image||'loja/api:1.0'}
+        image: ${o.image||'shop/api:1.0'}
         ports:
         - containerPort: ${o.port||8080}
 ${o.ctrExtra||''}        resources:
@@ -34,7 +34,7 @@ ${o.ctrExtra||''}        resources:
 const PROBES=`        startupProbe:
           httpGet: {path: /healthz, port: 8080}
           periodSeconds: 10
-          failureThreshold: 30      # até 5 min para subir
+          failureThreshold: 30      # up to 5 min to start
         readinessProbe:
           httpGet: {path: /ready, port: 8080}
           periodSeconds: 5
@@ -53,7 +53,7 @@ metadata:
 spec:
   containers:
   - name: api
-    image: loja/api:1.0
+    image: shop/api:1.0
     ports:
     - containerPort: 8080
   - name: log                 # sidecar
@@ -74,14 +74,14 @@ spec:
 'ingress.yaml':`apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: loja
+  name: shop
 spec:
   ingressClassName: nginx
   tls:
-  - hosts: [loja.com]
-    secretName: loja-tls
+  - hosts: [shop.com]
+    secretName: shop-tls
   rules:
-  - host: loja.com
+  - host: shop.com
     http:
       paths:
       - path: /
@@ -95,7 +95,7 @@ spec:
 'configmap.yaml':`apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: loja-config
+  name: shop-config
 data:
   DB_HOST: db
   LOG_LEVEL: info`,
@@ -105,12 +105,12 @@ metadata:
   name: db-cred
 type: Opaque
 data:
-  username: bG9qYQ==      # "loja"  (base64, não é criptografia)
+  username: c2hvcA==      # "shop"  (base64, not encryption)
   password: czNuaDQ=      # "s3nh4"`,
 'pv.yaml':`apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: pv-dados
+  name: pv-data
 spec:
   capacity:
     storage: 10Gi
@@ -118,11 +118,11 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: manual
   hostPath:
-    path: /mnt/dados`,
+    path: /mnt/data`,
 'pvc.yaml':`apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: dados
+  name: data
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: standard
@@ -163,7 +163,7 @@ kind: StatefulSet
 metadata:
   name: db
 spec:
-  serviceName: db            # Service headless
+  serviceName: db            # headless Service
   replicas: 3
   selector:
     matchLabels: {app: db}
@@ -188,7 +188,7 @@ spec:
 'job.yaml':`apiVersion: batch/v1
 kind: Job
 metadata:
-  name: relatorio
+  name: report
 spec:
   completions: 3
   parallelism: 2
@@ -197,7 +197,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-      - name: relatorio
+      - name: report
         image: busybox:1.36
         command: ["sh", "-c", "echo ok"]`,
 'cronjob.yaml':`apiVersion: batch/v1
@@ -205,7 +205,7 @@ kind: CronJob
 metadata:
   name: backup
 spec:
-  schedule: "0 3 * * *"       # todo dia às 3h
+  schedule: "0 3 * * *"       # every day at 3 am
   jobTemplate:
     spec:
       template:
@@ -219,15 +219,15 @@ spec:
 kind: NetworkPolicy
 metadata:
   name: deny-all
-  namespace: dados
+  namespace: data
 spec:
-  podSelector: {}            # todos os pods do namespace
+  podSelector: {}            # every pod in the namespace
   policyTypes: [Ingress]`,
-'allow-loja.yaml':`apiVersion: networking.k8s.io/v1
+'allow-shop.yaml':`apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: allow-loja
-  namespace: dados
+  name: allow-shop
+  namespace: data
 spec:
   podSelector:
     matchLabels: {app: db}
@@ -236,7 +236,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: loja
+          kubernetes.io/metadata.name: shop
     ports:
     - protocol: TCP
       port: 5432`,
@@ -244,7 +244,7 @@ spec:
 kind: NetworkPolicy
 metadata:
   name: allow-dns-db
-  namespace: loja
+  namespace: shop
 spec:
   podSelector: {}
   policyTypes: [Egress]
@@ -259,7 +259,7 @@ spec:
     - {protocol: TCP, port: 53}
   - to:
     - namespaceSelector:
-        matchLabels: {kubernetes.io/metadata.name: dados}
+        matchLabels: {kubernetes.io/metadata.name: data}
     ports:
     - {protocol: TCP, port: 5432}`,
 'service-nodeport.yaml':`apiVersion: v1
@@ -279,7 +279,7 @@ kind: Service
 metadata:
   name: db
 spec:
-  clusterIP: None             # headless: DNS devolve o IP de cada pod
+  clusterIP: None             # headless: DNS returns each pod IP
   selector:
     app: db
   ports:
@@ -290,8 +290,8 @@ metadata:
   name: api
 spec:
   parentRefs:
-  - name: loja                # o Gateway
-  hostnames: ["loja.com"]
+  - name: shop                # the Gateway
+  hostnames: ["shop.com"]
   rules:
   - matches:
     - path: {type: PathPrefix, value: /api}
@@ -306,7 +306,7 @@ const LS={
  storage:['pv.yaml','pvc.yaml','storageclass.yaml','deployment.yaml'],
  service:['deployment.yaml','service.yaml','ingress.yaml'],
  network:['service.yaml','service-nodeport.yaml','service-headless.yaml','httproute.yaml'],
- netpol:['deny-all.yaml','allow-loja.yaml','allow-dns-db.yaml'],
+ netpol:['deny-all.yaml','allow-shop.yaml','allow-dns-db.yaml'],
  probes:['deployment.yaml','service.yaml'],
  nodefail:['deployment.yaml','statefulset.yaml'],
  trouble:['deployment.yaml','service.yaml'],
@@ -318,7 +318,7 @@ const FILEV={
         runAsUser: 1000
 `,ctrExtra:`        envFrom:
         - configMapRef:
-            name: loja-config
+            name: shop-config
         env:
         - name: DB_PASSWORD
           valueFrom:
@@ -331,14 +331,14 @@ const FILEV={
           capabilities:
             drop: [ALL]
             add: [NET_BIND_SERVICE]
-`}).replace(/(\n            memory: 512Mi)$/,'$1\n      volumes:\n      - name: config\n        configMap:\n          name: loja-config')},
+`}).replace(/(\n            memory: 512Mi)$/,'$1\n      volumes:\n      - name: config\n        configMap:\n          name: shop-config')},
  storage:{'deployment.yaml':DEP({name:'db',replicas:1,image:'postgres:16',port:5432,ctrExtra:`        volumeMounts:
         - name: data
           mountPath: /var/lib/postgresql/data
-`}).replace(/(\n            memory: 512Mi)$/,'$1\n      volumes:\n      - name: data\n        persistentVolumeClaim:\n          claimName: dados')},
+`}).replace(/(\n            memory: 512Mi)$/,'$1\n      volumes:\n      - name: data\n        persistentVolumeClaim:\n          claimName: data')},
  service:{'deployment.yaml':DEP({})},
  probes:{'deployment.yaml':DEP({ctrExtra:PROBES})},
- nodefail:{'deployment.yaml':DEP({podExtra:`      # padrão adicionado pelo Kubernetes em todo pod:
+ nodefail:{'deployment.yaml':DEP({podExtra:`      # default added by Kubernetes to every pod:
       tolerations:
       - key: node.kubernetes.io/unreachable
         operator: Exists
@@ -367,7 +367,7 @@ spec:
   - metadata:
       name: data
     spec:
-      accessModes: [ReadWriteOnce]   # um node por vez
+      accessModes: [ReadWriteOnce]   # one node at a time
       resources:
         requests:
           storage: 1Gi`},
@@ -377,12 +377,12 @@ metadata:
   name: web
 spec:
   selector:
-    app: wbe                  # repare no nome do label
+    app: wbe                  # look closely at the label
   ports:
   - port: 80
     targetPort: 80`},
 };
-const CMT_EN=[['# até 5 min para subir','# up to 5 min to start'],['(base64, não é criptografia)','(base64, not encryption)'],['# todo dia às 3h','# every day at 3 am'],['# todos os pods do namespace','# every pod in the namespace'],['# Service headless','# headless Service'],['# headless: DNS devolve o IP de cada pod','# headless: DNS returns each pod IP'],['# o Gateway','# the Gateway'],['# padrão adicionado pelo Kubernetes em todo pod:','# default added by Kubernetes to every pod:'],['# um node por vez','# one node at a time'],['# repare no nome do label','# look closely at the label']];
+const CMT_KM=[['# up to 5 min to start','# រហូតដល់ 5 នាទីដើម្បីចាប់ផ្តើម'],['(base64, not encryption)','(base64 មិនមែនជាការអ៊ិនគ្រីបទេ)'],['# every day at 3 am','# រាល់ថ្ងៃនៅម៉ោង 3 ព្រឹក'],['# every pod in the namespace','# រាល់ pod ទាំងអស់ក្នុង namespace'],['# headless Service','# headless Service'],['# headless: DNS returns each pod IP','# headless៖ DNS ត្រឡប់ IP របស់ pod នីមួយៗ'],['# the Gateway','# Gateway'],['# default added by Kubernetes to every pod:','# លំនាំដើមដែល Kubernetes បន្ថែមទៅរាល់ pod៖'],['# one node at a time','# ម្តងមួយ node'],['# look closely at the label','# សូមមើលឈ្មោះ label ឱ្យបានដិតដល់']];
 const D=window.K8STERM_DATA=window.K8STERM_DATA||{};
-Object.assign(D,{FILES,LS,FILEV,CMT_EN});
+Object.assign(D,{FILES,LS,FILEV,CMT_KM});
 })();

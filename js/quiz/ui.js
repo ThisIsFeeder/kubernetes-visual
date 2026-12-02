@@ -1,11 +1,11 @@
 /* Kubernetes Visual — js/quiz/ui.js
-   Simulados KCNA e KCSA (#quiz, #quiz/kcna, #quiz/kcsa). Carregado sob demanda pela aba “Simulados”,
-   junto com data/quiz/*.js. Desenha dentro de #cert (mesma área das páginas das provas).
-   Script clássico: usa $, esc, U_, LANG, CT e setView de content.js/ui.js.
+   KCNA and KCSA mock exams (#quiz, #quiz/kcna, #quiz/kcsa). Loaded on demand by the “Simulados” tab,
+   together with data/quiz/*.js. Draws inside #cert (same area as the exam pages).
+   Classic script: uses $, esc, U_, LANG, CT and setView from content.js/ui.js.
 
-   Formato da prova real (docs.linuxfoundation.org): 60 questões de múltipla escolha, 90 min, 75% para passar.
-   Este simulado tem 30 questões (metade), 45 min e a mesma nota de corte, com as questões distribuídas
-   pelos pesos oficiais de cada domínio. Ordem das questões e das alternativas muda a cada tentativa. */
+   Real exam format (docs.linuxfoundation.org): 60 multiple-choice questions, 90 min, 75% to pass.
+   This mock exam has 30 questions (half), 45 min and the same passing score, with questions distributed
+   by the official weight of each domain. Question and option order changes on every attempt. */
 (function () {
   const REAL = { n: 60, min: 90, pass: 75, src: 'https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc' };
   const PASS = 75, KEY = id => 'k8s-quiz-' + id, BEST = 'k8s-quiz-best';
@@ -32,7 +32,7 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const C = () => $('#cert');
 
-  /** Nova tentativa: ordem das questões e das alternativas embaralhada; tempo conta a partir de agora. */
+  /** New attempt: questions and options shuffled; the timer starts now. */
   function start(id) {
     const Q = DB()[id];
     A = { id, order: shuffle(Q.q.map((_, i) => i)), opts: Q.q.map(q => shuffle(q.en.o.map((_, i) => i))), ans: {}, mark: {}, i: 0, t0: Date.now(), end: Date.now() + Q.minutes * 60000, done: false };
@@ -53,7 +53,7 @@
     clearInterval(timer); confirming = false; render();
   }
 
-  /* ---------- telas ---------- */
+  /* ---------- screens ---------- */
   function landing() {
     const best = load(BEST) || {};
     C().innerHTML = `<section class="qz"><header class="qzh"><h1>${esc(U_('qzT'))}</h1><p class="lede">${esc(U_('qzLede'))}</p></header>

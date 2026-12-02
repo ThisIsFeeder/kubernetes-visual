@@ -1,4 +1,4 @@
-// Carrega os scripts do site (que definem globais em window) num contexto isolado do Node.
+// Loads the site's scripts (which define globals on window) in an isolated Node context.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import vm from 'node:vm';

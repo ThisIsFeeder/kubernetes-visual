@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoscaling — Kubernetes Visual</title>
+<meta name="description" content="Black Friday មកដល់ហើយ។ របៀបដែល cluster រីកធំដោយខ្លួនឯងនៅម៉ោងកំពូល ហើយរួមតូចវិញពេលយប់។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/scaling/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Autoscaling">
+<meta property="og:description" content="Black Friday មកដល់ហើយ។ របៀបដែល cluster រីកធំដោយខ្លួនឯងនៅម៉ោងកំពូល ហើយរួមតូចវិញពេលយប់។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Autoscaling">
+<meta name="twitter:description" content="Black Friday មកដល់ហើយ។ របៀបដែល cluster រីកធំដោយខ្លួនឯងនៅម៉ោងកំពូល ហើយរួមតូចវិញពេលយប់។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Autoscaling","description":"Black Friday មកដល់ហើយ។ របៀបដែល cluster រីកធំដោយខ្លួនឯងនៅម៉ោងកំពូល ហើយរួមតូចវិញពេលយប់។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/scaling/" hreflang="en">English version</a></p>
+<h1>Autoscaling</h1>
+<p class="lede">Black Friday មកដល់ហើយ។ របៀបដែល cluster រីកធំដោយខ្លួនឯងនៅម៉ោងកំពូល ហើយរួមតូចវិញពេលយប់។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#scaling-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ញែក vertical ពី horizontal scaling</li><li>យល់ពី request របស់ CPU និងអង្គចងចាំ</li><li>ពង្រីក pod ដោយស្វ័យប្រវត្តិជាមួយ HPA</li><li>ពង្រីកម៉ាស៊ីនជាមួយ Cluster Autoscaler</li><li>ដឹងពីដែនកំណត់នៃ autoscaling</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ថ្ងៃអង្គារដ៏ស្ងាត់</h3>
+<p>មនុស្សមួយពាន់នាក់កំពុងរកមើលហាង។ API pod ពីរទប់ទល់បានយ៉ាងងាយ ដោយ CPU ប្រហែល 30%៖ នៅសល់ទំហំច្រើន។</p>
+<p>សូមកត់សម្គាល់ HPA នៅខាងឆ្វេង។ វានឹងជាវីរបុរសនៃមេរៀននេះ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>Black Friday មកដល់</h3>
+<p>ចរាចរកើនឡើងប្រាំដង។ អាក្រក់ជាងនេះ៖ មនុស្សជាច្រើនកំពុងទូទាត់ ហើយរាល់ការទូទាត់គឺជាសំណើធ្ងន់ (ការ៉េតូចៗក្នុងដ្យាក្រាម)។</p>
+<p>CPU លើ pod ទាំងពីរលើសពី 90% ទំព័រយឺត ហើយសំណើខ្លះចាប់ផ្តើមបរាជ័យ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> pod ដែលមាន CPU 95% មិនដួលភ្លាមម្តងទេ។ ដំបូងវាយឺតជាងមុន បន្ទាប់មកទើបមានកំហុស timeout។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ការដោះដូរ</span>ជម្រើសទី 1៖ pod ធំជាង</h3>
+<p>អ្នកអាចផ្តល់ CPU ច្រើនជាងដល់ pod នីមួយៗ ពី 2 ទៅ 4។ នោះគឺជា vertical scaling៖ ធ្វើឱ្យផ្នែកនីមួយៗធំជាង។</p>
+<p>ប៉ុន្តែដើម្បីប្តូរទំហំ pod ត្រូវតែបង្កើតឡើងវិញ។ ក្នុងអំឡុងពេលប្តូរ មាន pod តិចជាងមួយកំពុងបម្រើ ហើយមួយទៀតកាន់តែលិចជ្រៅ។ ហើយមានពិដាន៖ pod មិនអាចធំជាង node ដែលវារស់នៅទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> vertical scaling មានដែនកំណត់ និងបណ្តាលឱ្យមានការរំខាន។ វាសម្រាប់ការកែសម្រួល មិនមែនសម្រាប់ម៉ោងកំពូលទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>ជម្រើសទី 2៖ pod ច្រើនជាង</h3>
+<p>ជំនួសឱ្យ pod ធំជាង គឺ pod ច្រើនជាងដែលមានទំហំដូចគ្នា។ អ្នកប្តូរចំនួន replica ពី 2 ទៅ 4 ហើយ Service ចែកចរាចរក្នុងចំណោមពួកវាទាំងអស់។</p>
+<p>CPU ធ្លាក់មកប្រហែល 50%។ នោះគឺជា horizontal scaling ហើយវាគ្មានពិដានរឹងទេ៖ អ្នកអាចបន្តបន្ថែម។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> scale out ដំណើរការបាន ព្រោះ API pod ដូចគ្នាបេះបិទ ហើយមិនរក្សាទិន្នន័យផ្ទាល់ខ្លួនទេ។ មួយណាក៏អាចបម្រើអតិថិជនណាក៏បាន។</p>
+<pre><code>kubectl scale deployment api --replicas=4</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Request៖ ការកក់តុ</h3>
+<p>pod នីមួយៗប្រកាសថាវាត្រូវការប៉ុន្មានដើម្បីធ្វើការ ឧទាហរណ៍ពាក់កណ្តាល CPU និងអង្គចងចាំ 256 MB។ នោះហៅថា request។</p>
+<p>scheduler ប្រើលេខនោះដូចការកក់តុភោជនីយដ្ឋាន៖ វាដាក់ pod លើ node ដែលនៅមានកន្លែងកក់ប៉ុណ្ណោះ។ បើគ្មាន request វានឹងបំពេញ node លើសដោយមិនដឹងខ្លួន។</p>
+<p class="nt good"><b>គួរដឹង:</b> ក៏មាន limit ដែរ៖ ចំនួនច្រើនបំផុតដែល pod អាចប្រើ។ បើលើសដែនកំណត់អង្គចងចាំ pod ត្រូវបានសម្លាប់ (OOMKilled នោះពីមេរៀន pod)។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>HPA៖ អ្នកបើកយន្តហោះស្វ័យប្រវត្តិ</h3>
+<p>ការប្តូរចំនួន replica ដោយដៃដំណើរការបាន ប៉ុន្តែគ្មាននរណាភ្ញាក់ចាំមើលក្រាហ្វិកទេ។ Horizontal Pod Autoscaler (HPA) ធ្វើជំនួសអ្នក។</p>
+<p>រាល់ 15 វិនាទី វាពិនិត្យ CPU មធ្យម ហើយប្រៀបធៀបនឹងគោលដៅ ក្នុងករណីនេះ 70%។ លើសគោលដៅ វាបន្ថែម replica ទាបជាងច្រើន វាដកចេញ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> គណិតវិទ្យាសាមញ្ញ៖ replicas = បច្ចុប្បន្ន × ការប្រើ ÷ គោលដៅ។ ជាមួយ pod 4 នៅ 95% និងគោលដៅ 70%៖ 4 × 95 ÷ 70 = 5.4 បង្គត់ឡើងទៅ pod 6។</p>
+<pre><code>kubectl autoscale deployment api --cpu-percent=70 --min=2 --max=10</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · បញ្ហា</span>អស់កន្លែង</h3>
+<p>ចរាចរឡើងម្តងទៀត ហើយ HPA សុំ pod ទីប្រាំពីរ។ ប៉ុន្តែ node ទាំងពីរពេញ៖ ការកក់ (request) បានយកទំហំទាំងអស់រួចហើយ រួមទាំងកម្មវិធីផ្សេងទៀតនៅក្នុងពណ៌ប្រផេះ។</p>
+<p>pod ថ្មីស្ថិតក្នុងស្ថានភាព Pending៖ វាមានក្នុងសៀវភៅកត់ ប៉ុន្តែ scheduler រកកន្លែងឱ្យវាមិនឃើញទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> pod ដែល Pending គឺជាសញ្ញាថាខ្វះម៉ាស៊ីន មិនមែនថាកម្មវិធីខូចទេ។</p>
+<pre><code>kubectl get pods --field-selector=status.phase=Pending</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>cluster ទទួលបានម៉ាស៊ីនថ្មី</h3>
+<p>Cluster Autoscaler ឃើញ pod ដែល Pending ហើយសុំម៉ាស៊ីនថ្មីពីអ្នកផ្តល់សេវា cloud (នៅលើ AWS Karpenter ដើរតួនាទីដូចគ្នា)។</p>
+<p>មួយឬពីរនាទីក្រោយ node-3 ចូលរួម cluster ហើយ pod ដែលរង់ចាំទីបំផុតរត់លើវា។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> HPA បង្កើត pod ចំណែក Cluster Autoscaler បង្កើតម៉ាស៊ីន។ នីមួយៗត្រូវការមួយទៀតដើម្បីឱ្យម៉ោងកំពូលសមនឹង។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>ពេលយប់៖ ដល់ពេលរួមតូច</h3>
+<p>នៅម៉ោង 4 ទៀបភ្លឺស្ទើរតែគ្មាននរណាទិញឥវ៉ាន់ទេ។ ដោយ CPU ទាប HPA ដក replica ចេញបន្តិចម្តងៗ រហូតដល់អប្បបរមា 2។ វារង់ចាំប្រហែល 5 នាទីមុនរួមតូច ដើម្បីជៀសវាងឡើងចុះ។</p>
+<p>node-3 នៅទទេ ហើយ Cluster Autoscaler ប្រគល់វាត្រឡប់ទៅ cloud។ អ្នកបង់ប្រាក់សម្រាប់ម៉ោងកំពូលតែក្នុងរយៈពេលដែលវាមាន។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 10 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ ការពង្រីកមិនកើតឡើងភ្លាមៗទេ</h3>
+<p>flash sale ចាប់ផ្តើមនៅម៉ោង 8 យប់ពិតប្រាកដ។ HPA ឆ្លើយតបក្នុងរយៈពេលប៉ុន្មានវិនាទី ហើយសុំ pod ប៉ុន្តែពួកវាមិនសមទេ។ node ថ្មីចំណាយពេល 1 ទៅ 2 នាទីដើម្បីចាប់ផ្តើម ហើយនៅតែត្រូវទាញ image។</p>
+<p>ក្នុងពេលនោះ pod ដែលមានស្រាប់ត្រដាបត្រដួស ហើយអតិថិជនខ្លះឃើញកំហុស។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ប្រសិនបើអ្នកដឹងថាម៉ោងកំពូលនឹងមក (ការបើកដំណើរការ យុទ្ធនាការទូរទស្សន៍) សូមបង្កើន replica អប្បបរមាជាមុន។ Autoscaling ឆ្លើយតប វាមិនទាយទុកទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ បីរបៀបនៃការពង្រីក</h3>
+<p>គូដែលទូទៅបំផុតគឺ HPA បូក Cluster Autoscaler៖ pod រីកមុន ហើយម៉ាស៊ីនតាមក្រោយ។</p>
+<p class="nt good"><b>គួរដឹង:</b> ច្បាប់ទូទៅ៖ កំណត់ request ឱ្យប្រាកដនិយម replica អប្បបរមា 2 និងគោលដៅ CPU រវាង 60% និង 70%។</p>
+<table><thead><tr><th>ឧបករណ៍</th><th>ផ្លាស់ប្តូរអ្វី</th><th>ពេលណាប្រើ</th></tr></thead><tbody><tr><td>HPA</td><td>ចំនួន pod</td><td>ចរាចរដែលឡើងនិងចុះ</td></tr><tr><td>Cluster Autoscaler</td><td>ចំនួន node</td><td>pod ដែលគ្មានកន្លែង (Pending)</td></tr><tr><td>VPA</td><td>ទំហំរបស់ pod នីមួយៗ</td><td>កែសម្រួល request និង limit</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#scaling-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/netpol/" rel="prev">មេរៀនមុន: NetworkPolicy</a><a href="../../../km/lesson/sched/" rel="next">មេរៀនបន្ទាប់: Scheduling៖ resources, affinity និង taints</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>រចនាសម្ព័ន្ធនៃ cluster — Kubernetes Visual</title>
+<meta name="description" content="តើអ្នកណាសម្រេចថាអ្វីៗរត់នៅទីណា? ដំណើរកម្សាន្តដែលមានអ្នកណែនាំ ទៅកាន់ផ្ទះបាយនិងការិយាល័យខាងមុខរបស់ cluster។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/cluster/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="រចនាសម្ព័ន្ធនៃ cluster">
+<meta property="og:description" content="តើអ្នកណាសម្រេចថាអ្វីៗរត់នៅទីណា? ដំណើរកម្សាន្តដែលមានអ្នកណែនាំ ទៅកាន់ផ្ទះបាយនិងការិយាល័យខាងមុខរបស់ cluster។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="រចនាសម្ព័ន្ធនៃ cluster">
+<meta name="twitter:description" content="តើអ្នកណាសម្រេចថាអ្វីៗរត់នៅទីណា? ដំណើរកម្សាន្តដែលមានអ្នកណែនាំ ទៅកាន់ផ្ទះបាយនិងការិយាល័យខាងមុខរបស់ cluster។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"រចនាសម្ព័ន្ធនៃ cluster","description":"តើអ្នកណាសម្រេចថាអ្វីៗរត់នៅទីណា? ដំណើរកម្សាន្តដែលមានអ្នកណែនាំ ទៅកាន់ផ្ទះបាយនិងការិយាល័យខាងមុខរបស់ cluster។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"កម្រិតដំបូង","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / មូលដ្ឋានគ្រឹះ · <a href="../../../en/lesson/cluster/" hreflang="en">English version</a></p>
+<h1>រចនាសម្ព័ន្ធនៃ cluster</h1>
+<p class="lede">តើអ្នកណាសម្រេចថាអ្វីៗរត់នៅទីណា? ដំណើរកម្សាន្តដែលមានអ្នកណែនាំ ទៅកាន់ផ្ទះបាយនិងការិយាល័យខាងមុខរបស់ cluster។</p>
+<p class="chips"><span>10 នាទី</span><span>កម្រិតដំបូង</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#cluster-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ដឹងថា cluster និង node ជាអ្វី</li><li>ញែក control plane ចេញពី node</li><li>ស្គាល់ API server, etcd, scheduler និង controller</li><li>ដឹងថាអ្វីរត់នៅក្នុង node នីមួយៗ</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · គំនិតគោល</span>cluster គឺជាក្រុមម៉ាស៊ីន</h3>
+<p>cluster គឺជាក្រុមកុំព្យូទ័រដែលធ្វើការដូចជាមួយ។ កុំព្យូទ័រនីមួយៗក្នុងក្រុមគឺជា node។</p>
+<p>container របស់អ្នករត់នៅក្នុង pod (មេរៀនបន្ទាប់ពន្យល់លម្អិត) ហើយ pod ត្រូវបានចែកចាយទៅលើ node ទាំងអស់។ អ្នកមិនចាំបាច់ខ្វល់ថាម៉ាស៊ីនមួយណាមានអ្វីទេ៖ cluster ថែរក្សាការនោះ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អ្នកលែងនិយាយជាមួយ server ម្តងមួយៗទៀតហើយ។ អ្នកនិយាយជាមួយ cluster ហើយវាចែកការងារ។</p>
+<pre><code>kubectl get nodes</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>ការិយាល័យខាងមុខ និងផ្ទះបាយ</h3>
+<p>គិតដល់ភោជនីយដ្ឋាន។ ក្នុងផ្ទះបាយ ចុងភៅរៀបចំម្ហូប។ នៅការិយាល័យខាងមុខ មានអ្នកទទួលការកុម្ម៉ង់ កត់ទុកអ្វីៗទាំងអស់ ហើយសម្រេចថាអ្នកណាធ្វើអ្វី។</p>
+<p>cluster ដំណើរការតាមរបៀបដូចគ្នា៖ node គឺជាផ្ទះបាយ ជាកន្លែងដែលកម្មវិធីរត់ពិតប្រាកដ។ control plane គឺជាការិយាល័យខាងមុខ៖ វាមិនចម្អិនអ្វីទេ វាគ្រាន់តែធ្វើការសម្រេចចិត្ត។</p>
+<p class="nt good"><b>គួរដឹង:</b> ជាមួយសេវាកម្ម cloud ដូចជា EKS (Amazon), GKE (Google) និង AKS (Microsoft) អ្នកផ្តល់សេវាគ្រប់គ្រងការិយាល័យខាងមុខជំនួសអ្នក។ អ្នកឃើញ និងបង់ប្រាក់តែសម្រាប់ node ប៉ុណ្ណោះ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>API server៖ បញ្ជរទទួលការកុម្ម៉ង់</h3>
+<p>រាល់សំណើ (request) ទៅ cluster ឆ្លងកាត់បញ្ជរតែមួយ៖ API server។ នៅពេលអ្នកវាយពាក្យបញ្ជាក្នុង kubectl ដែលជាឧបករណ៍ command-line របស់ Kubernetes វាផ្ញើសំណើទៅបញ្ជរនោះ។</p>
+<p>សមាសភាគផ្សេងទៀតក៏មិននិយាយជាមួយគ្នាដោយផ្ទាល់ដែរ៖ ពួកវាទាំងអស់អាននិងសរសេរតាមរយៈបញ្ជរ។ តាមរបៀបនោះ មានប្រភពពិតតែមួយ និងកន្លែងតែមួយសម្រាប់ពិនិត្យសិទ្ធិ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> kubectl គឺជាម៉ឺនុយដែលអ្នកកុម្ម៉ង់ពី។ API server គឺជាបញ្ជរដែលទទួលការកុម្ម៉ង់ ពិនិត្យថាអ្នកមានសិទ្ធិ ហើយកត់ទុក។</p>
+<pre><code>kubectl get pods</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>etcd៖ សៀវភៅកត់ត្រារបស់ការិយាល័យខាងមុខ</h3>
+<p>អ្វីៗដែលបញ្ជរទទួលយក ត្រូវបានកត់ក្នុងសៀវភៅមួយហៅថា etcd៖ កម្មវិធីអ្វីខ្លះមាន ច្បាប់ចម្លងប៉ុន្មានសម្រាប់នីមួយៗ និងការកំណត់អ្វីខ្លះ។ វាជាការចងចាំរបស់ cluster។</p>
+<p>ដើម្បីកុំឱ្យបាត់កំណត់ត្រា etcd រក្សាច្បាប់ចម្លងលើម៉ាស៊ីន 3 ឬ 5 ហើយបញ្ជាក់ការសរសេរតែនៅពេលដែលភាគច្រើនយល់ព្រមគ្នា។ នេះហៅថា consensus។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ប្រសិនបើ etcd បាត់ដោយគ្មាន backup នោះ cluster នឹងភ្លេចអ្វីៗទាំងអស់ដែលគួររត់។ ការ backup វាគឺចាំបាច់សម្រាប់អ្នកដែលរត់ control plane ដោយខ្លួនឯង។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Scheduler៖ អ្នកចាត់វេនការងារ</h3>
+<p>pod ថ្មីមួយបានមកដល់ ហើយគ្មាននរណាប្រាប់ថាវាគួររត់នៅឯណាទេ។ scheduler ជាអ្នកសម្រេច។</p>
+<p>វាធ្វើការជាពីរជុំ។ ដំបូងវាដកចេញនូវ node ដែលមិនសមស្រប៖ គ្មានអង្គចងចាំទំនេរ ខ្វះផ្នែករឹង ឬត្រូវបានហាមឃាត់ដោយច្បាប់ណាមួយ។ បន្ទាប់មកវាដាក់ពិន្ទុ node ដែលនៅសល់ ហើយជ្រើសរើសមួយល្អបំផុត ដូចជាអ្នកគ្រប់គ្រងប្រគល់ការងារឱ្យចុងភៅដែលរវល់តិចជាងគេ។</p>
+<p class="nt good"><b>គួរដឹង:</b> scheduler គ្រាន់តែសម្រេច ហើយកត់ទុកការសម្រេចនោះ។ node ដែលត្រូវបានជ្រើសរើស គឺជាអ្នកចាប់ផ្តើម pod ពិតប្រាកដ។</p>
+<pre><code>kubectl get pods -o wide</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>Controller៖ អធិការដែលមិនដែលដេក</h3>
+<p>controller គឺជាក្រុមអធិការតូចៗ។ ម្នាក់ៗមើលរបស់មួយប្រភេទ ហើយប្រៀបធៀបអ្វីដែលគួរមាន ជាមួយអ្វីដែលមានពិតប្រាកដ។</p>
+<p>ប្រសិនបើសៀវភៅកត់ថា “ខ្ញុំចង់បាន API pod 4” ហើយមានតែ 2 អធិការបង្កើតបន្ថែម 2 ទៀត។ ប្រសិនបើមាន 5 វានឹងលុប 1។ រង្វិលជុំនៃការមើល ការប្រៀបធៀប និងការជួសជុលនេះហៅថា reconciliation។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ចង់បានខុសពីជាក់ស្តែង៖ controller ធ្វើសកម្មភាព។ ចង់បានស្មើនឹងជាក់ស្តែង៖ គ្មានអ្វីកើតឡើងទេ។ រង្វិលជុំនេះរត់គ្រប់ពេល ជារៀងរហូត។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>kubelet៖ អ្នកត្រួតពិនិត្យលើម៉ាស៊ីននីមួយៗ</h3>
+<p>node ទាំងអស់មានអ្នកត្រួតពិនិត្យមួយហៅថា kubelet។ វាសួរ API server ថា pod ណាខ្លះគួររត់លើម៉ាស៊ីនរបស់វា ហើយធានាថាវាកំពុងដំណើរការ។</p>
+<p>វាក៏ធ្វើការត្រួតពិនិត្យសុខភាពដែរ៖ រាល់ពេលមួយ វា “ចាក់” container នីមួយៗដើម្បីមើលថាវានៅរស់ និងឆ្លើយតបឬអត់។ ប្រសិនបើមួយមិនឆ្លើយ វាចាប់ផ្តើមវាឡើងវិញ។</p>
+<p class="nt good"><b>គួរដឹង:</b> រង្វង់ពណ៌បៃតងក្នុងដ្យាក្រាមគឺជាការត្រួតពិនិត្យសុខភាព៖ សំណួរតូចៗ “តើអ្នកសុខសប្បាយទេ?”។</p>
+<pre><code>kubectl describe node node-1</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>Container runtime៖ អ្នកចាប់ផ្តើម container</h3>
+<p>ដើម្បីចាប់ផ្តើម container node ត្រូវការ image ដែលជារូបមន្ត។ វាទាញយក image ពី registry ដែលជាឃ្លាំង image ដូចជា Docker Hub ឬរបស់ក្រុមហ៊ុនអ្នកផ្ទាល់។</p>
+<p>ការងារធ្ងន់នៃការទាញយក និងការរត់ត្រូវបានធ្វើដោយ container runtime ជាទូទៅគឺ containerd។ kubelet គ្រាន់តែបញ្ជា។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការទាញ image ធំអាចចំណាយពេលរាប់សិបវិនាទី។ image តូចៗធ្វើឱ្យ cluster ឆ្លើយតបលឿនជាង។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>pod នីមួយៗមានអាសយដ្ឋានផ្ទាល់ខ្លួន</h3>
+<p>pod នីមួយៗទទួលបានអាសយដ្ឋាន IP ផ្ទាល់ខ្លួន ដូចជាលេខទូរស័ព្ទខាងក្នុង។ pod មួយអាចហៅមួយទៀតនៅលើ node ណាក៏បាន ដោយមិនចាំបាច់ដឹងថាវានៅលើម៉ាស៊ីនមួយណាទេ។</p>
+<p>បណ្តាញរបស់ cluster សាងសង់បំពង់នោះ ដោយមានជំនួយពី kube-proxy លើ node នីមួយៗ។ សម្រាប់អ្នក វាមើលទៅដូចជា pod ទាំងអស់នៅក្នុងបន្ទប់តែមួយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អាសយដ្ឋានរបស់ pod ផ្លាស់ប្តូរនៅពេល pod ត្រូវបានបង្កើតឡើងវិញ។ ក្នុងមេរៀន Service អ្នកនឹងឃើញថាឈ្មោះថេរដោះស្រាយបញ្ហានោះយ៉ាងដូចម្តេច។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ ចុះបើការិយាល័យខាងមុខដាច់ដំណើរការ?</h3>
+<p>API server បានឈប់។ ចម្លែកណាស់ ហាងនៅតែដំណើរការ៖ pod ដែលកំពុងរត់ស្រាប់នៅតែបម្រើបាន ព្រោះ node មិនត្រូវការការិយាល័យខាងមុខដើម្បីធ្វើការទេ។</p>
+<p>ប៉ុន្តែគ្មាននរណាអាចផ្លាស់ប្តូរអ្វីបានទេ៖ អ្នកមិនអាចធ្វើបច្ចុប្បន្នភាព ពង្រីក (scale) ឬស្តារ pod ដែលស្លាប់បានទេ។ នោះហើយជាមូលហេតុដែលក្នុង production control plane រត់ជាច្បាប់ចម្លង 3។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការដាច់ដំណើរការរបស់ control plane មិនធ្វើឱ្យកម្មវិធីដាច់ភ្លាមៗទេ ប៉ុន្តែវាទុក cluster ដោយគ្មាននរណាជួសជុលបញ្ហា។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ អ្នកណាធ្វើអ្វី</h3>
+<p>ការិយាល័យខាងមុខសម្រេច ផ្ទះបាយអនុវត្ត ហើយរាល់ការសន្ទនាឆ្លងកាត់បញ្ជរ។</p>
+<p class="nt good"><b>គួរដឹង:</b> ប្រសិនបើអ្នកប្រើ Kubernetes ដែលមានអ្នកគ្រប់គ្រងឱ្យ (managed) អ្នកនឹងកម្រប៉ះ control plane។ ប៉ុន្តែការដឹងថាអ្នកណាធ្វើអ្វីជួយច្រើនពេលស្វែងរកបញ្ហា។</p>
+<table><thead><tr><th>ផ្នែក</th><th>ស្ថិតនៅក្នុង</th><th>ធ្វើអ្វី</th></tr></thead><tbody><tr><td>API server</td><td>Control plane</td><td>ទទួលនិងពិនិត្យរាល់សំណើ</td></tr><tr><td>etcd</td><td>Control plane</td><td>ផ្ទុកស្ថានភាពរបស់ cluster</td></tr><tr><td>scheduler</td><td>Control plane</td><td>ជ្រើស node សម្រាប់ pod នីមួយៗ</td></tr><tr><td>controller</td><td>Control plane</td><td>កែតម្រូវ desired ឱ្យត្រូវនឹង actual</td></tr><tr><td>kubelet</td><td>រាល់ node</td><td>ចាប់ផ្តើមនិងតាមដាន pod</td></tr><tr><td>runtime</td><td>រាល់ node</td><td>ទាញ image រត់ container</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#cluster-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/intro/" rel="prev">មេរៀនមុន: ហេតុអ្វីបានជា Kubernetes?</a><a href="../../../km/lesson/images/" rel="next">មេរៀនបន្ទាប់: Container image</a></nav>
+</main>
+</body>
+</html>

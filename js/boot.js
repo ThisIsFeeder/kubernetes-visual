@@ -1,17 +1,17 @@
 /* Kubernetes Visual — js/boot.js (ADR-003)
-   Carrega só os textos do idioma em uso e, depois deles, a aplicação, nesta ordem.
-   Scripts clássicos inseridos com async=false executam na ordem de inserção, também em file://.
-   O outro idioma é baixado só quando o usuário troca (window.K8S_loadLang). */
+   Loads only the texts of the language in use and, after them, the application, in this order.
+   Classic scripts inserted with async=false run in insertion order, also on file://.
+   The other language is downloaded only when the user switches (window.K8S_loadLang). */
 (function(){
   var l,q=/[?&]lang=(en|km)\b/.exec(location.search);
-  if(q){l=q[1];try{localStorage.setItem('k8s-lang',l)}catch(e){}}  // vindo de uma página estática de lição (ADR-005)
+  if(q){l=q[1];try{localStorage.setItem('k8s-lang',l)}catch(e){}}  // coming from a static lesson page (ADR-005)
   else try{l=localStorage.getItem('k8s-lang')}catch(e){}
   if(l!=='en'&&l!=='km')l=(navigator.language||'en').toLowerCase().indexOf('km')===0?'km':'en';
   window.K8S_LANG=l;
-  try{if(localStorage.getItem('k8s-side')==='0')document.body.classList.add('sidecol')}catch(e){}  // menu lateral recolhido
+  try{if(localStorage.getItem('k8s-side')==='0')document.body.classList.add('sidecol')}catch(e){}  // side menu collapsed
   function add(src,cb){var s=document.createElement('script');s.src=src;s.async=false;if(cb){s.onload=cb;s.onerror=cb}document.head.appendChild(s)}
   ['i18n/'+l+'.js','js/content.js','js/renderer.js','js/ui.js'].forEach(function(src){add(src)});
-  /** Carrega scripts sob demanda, em ordem, e chama cb depois do último (ex.: o simulador). */
+  /** Loads scripts on demand, in order, and calls cb after the last one (e.g. the simulator). */
   var loaded={};
   window.K8S_load=function(list,cb){
     list=list.filter(function(s){return !loaded[s]});

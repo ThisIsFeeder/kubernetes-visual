@@ -6,7 +6,7 @@ A lesson is **four pieces**, all keyed by the same id (e.g. `quotas`):
 |---|---|---|
 | Order and module | `data/scenes.js` → `window.LESSON_ORDER` | Where the lesson appears in the course |
 | Scenes | `data/scenes.js` → `quotas:{min,lvl,mod,steps:[…]}` | One diagram per step, language-neutral |
-| Texts | `i18n/pt.js` and `i18n/en.js` → `les.quotas` and `cap.quotas` | Title, steps, captions, exam box |
+| Texts | `i18n/km.js` and `i18n/en.js` → `les.quotas` and `cap.quotas` | Title, steps, captions, exam box |
 | Diagram labels (if new) | `i18n/labels.js` → `TXT.pt.lbl` and `TXT.en.lbl` | Short words used inside diagrams via `tl('key')`; always loaded ([ADR-003](../adr/ADR-003-lazy-language.md)) |
 | Certification mapping (optional) | `data/certs.js` | Which CKA/CKAD/CKS competencies the lesson covers |
 
@@ -14,19 +14,19 @@ A lesson is **four pieces**, all keyed by the same id (e.g. `quotas`):
 
 ```js
 quotas:{min:10,lvl:'int',mod:2,steps:[
-  {k:'contexto', s:()=>({e:[...cp(['api']),...nodes(),pod('a0',0,1),pod('a1',1,1)], f:[['a0','api',1,'req']]})},
-  {k:'problema', cmd:'kubectl describe quota', s:()=>({e:[/* … */]})},
+  {k:'context', s:()=>({e:[...cp(['api']),...nodes(),pod('a0',0,1),pod('a1',1,1)], f:[['a0','api',1,'req']]})},
+  {k:'problem', cmd:'kubectl describe quota', s:()=>({e:[/* … */]})},
   // one object per step
 ]},
 ```
 
 - `lvl` is `beg`, `int` or `adv`; `mod` is the module index (0–5, names in `TXT.<lang>.mods`).
-- `k` is the step kind: `contexto`, `conceito`, `problema`, `solucao`, `tradeoff` or `resumo`. It sets the badge colour.
+- `k` is the step kind: `context`, `concept`, `problem`, `solution`, `tradeoff` or `summary`. It sets the badge colour.
 - `cmd` (optional) is shown in the step panel with Copy (and ▶ if the lesson has the terminal).
 - `s()` returns the scene: `e` holds the entities, `f` the animated flows `[from, to, speed, kind]` and `l` the static lines `[from, to, 'd']`.
 - See the [animation guide](ANIMATIONS.md) for helpers, positions and states.
 
-## 2. Texts (`i18n/pt.js` **and** `i18n/en.js`)
+## 2. Texts (`i18n/km.js` **and** `i18n/en.js`)
 
 ```js
 quotas:{t:'Title',lede:'One-sentence summary.',ml:['Metric 1','Metric 2','Metric 3','Metric 4'],
@@ -50,7 +50,7 @@ Add the lesson id to `LESSONS` in `js/term/lessons.js`. The engine derives pods,
 
 ## 4. Static pages
 
-Every lesson also has a text page per language (`licao/<id>/`, `en/lesson/<id>/`) with its own title and Open Graph, and the sitemap lists them ([ADR-005](../adr/ADR-005-lesson-pages.md)). After adding or changing a lesson:
+Every lesson also has a text page per language (`km/lesson/<id>/`, `en/lesson/<id>/`) with its own title and Open Graph, and the sitemap lists them ([ADR-005](../adr/ADR-005-lesson-pages.md)). After adding or changing a lesson:
 
 ```bash
 make pages    # or: node scripts/gen-lesson-pages.mjs

@@ -1,5 +1,5 @@
-# Kubernetes Visual — imagem para rodar o site localmente.
-# O site é estático e não tem etapa de build: a imagem só serve os arquivos com nginx.
+# Kubernetes Visual — image to run the site locally.
+# The site is static and has no build step: the image only serves the files with nginx.
 FROM nginx:1.27-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html robots.txt sitemap.xml /usr/share/nginx/html/

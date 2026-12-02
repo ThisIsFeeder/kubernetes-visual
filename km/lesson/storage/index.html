@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storage៖ volumes, PV, PVC និង StorageClass — Kubernetes Visual</title>
+<meta name="description" content="Containers ភ្លេចអ្វីៗទាំងអស់ពេលចាប់ផ្តើមឡើងវិញ។ របៀបរក្សាទិន្នន័យឱ្យនៅរស់បន្ទាប់ពី pods ការចាប់ផ្តើមឡើងវិញ និងការប្តូរម៉ាស៊ីន។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/storage/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Storage៖ volumes, PV, PVC និង StorageClass">
+<meta property="og:description" content="Containers ភ្លេចអ្វីៗទាំងអស់ពេលចាប់ផ្តើមឡើងវិញ។ របៀបរក្សាទិន្នន័យឱ្យនៅរស់បន្ទាប់ពី pods ការចាប់ផ្តើមឡើងវិញ និងការប្តូរម៉ាស៊ីន។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Storage៖ volumes, PV, PVC និង StorageClass">
+<meta name="twitter:description" content="Containers ភ្លេចអ្វីៗទាំងអស់ពេលចាប់ផ្តើមឡើងវិញ។ របៀបរក្សាទិន្នន័យឱ្យនៅរស់បន្ទាប់ពី pods ការចាប់ផ្តើមឡើងវិញ និងការប្តូរម៉ាស៊ីន។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Storage៖ volumes, PV, PVC និង StorageClass","description":"Containers ភ្លេចអ្វីៗទាំងអស់ពេលចាប់ផ្តើមឡើងវិញ។ របៀបរក្សាទិន្នន័យឱ្យនៅរស់បន្ទាប់ពី pods ការចាប់ផ្តើមឡើងវិញ និងការប្តូរម៉ាស៊ីន។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/storage/" hreflang="en">English version</a></p>
+<h1>Storage៖ volumes, PV, PVC និង StorageClass</h1>
+<p class="lede">Containers ភ្លេចអ្វីៗទាំងអស់ពេលចាប់ផ្តើមឡើងវិញ។ របៀបរក្សាទិន្នន័យឱ្យនៅរស់បន្ទាប់ពី pods ការចាប់ផ្តើមឡើងវិញ និងការប្តូរម៉ាស៊ីន។</p>
+<p class="chips"><span>13 នាទី</span><span>កម្រិតមធ្យម</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#storage-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពីមូលហេតុដែលថាសរបស់ container ជាបណ្តោះអាសន្ន</li><li>ស្គាល់ emptyDir និង hostPath</li><li>ញែក PersistentVolume ចេញពី PersistentVolumeClaim</li><li>ស្គាល់ access modes</li><li>ប្រើ StorageClass ដើម្បីបង្កើតថាសដោយស្វ័យប្រវត្តិ</li><li>ប្រយ័ត្នចំពោះ reclaim policy</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បញ្ហា</span>database បាត់អ្វីៗទាំងអស់</h3>
+<p>pod របស់ database រក្សាទិន្នន័យក្នុង container របស់ខ្លួនផ្ទាល់។ pod បានស្លាប់ ថ្មីមួយបានកើតឡើង ហើយ database ចាប់ផ្តើមទទេ។</p>
+<p>ប្រព័ន្ធឯកសាររបស់ container មានអាយុតែប៉ុណ្ណាដែល container មាន។ វាដូចជាសរសេរលើក្តារឆ្នូតដែលត្រូវលុបគ្រប់ពេលចាប់ផ្តើមឡើងវិញ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> កុំរក្សាទិន្នន័យសំខាន់លើថាសរបស់ container។ វាអាចបោះចោលបាន ដូច pod ដែរ។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>emptyDir និង hostPath៖ volumes សាមញ្ញ</h3>
+<p>emptyDir volume កើតមកទទេជាមួយ pod ហើយមានអាយុតែប៉ុណ្ណាដែល pod មាន។ វាសម្រាប់ cache ឬសម្រាប់ containers ពីរក្នុង pod តែមួយចែករំលែក file។ វារស់បន្ទាប់ពី container ចាប់ផ្តើមឡើងវិញ ប៉ុន្តែមិនរស់ពេល pod ស្លាប់ទេ។</p>
+<p>hostPath volume ប្រើថតនៅលើ node ផ្ទាល់ ដូចជា /data។ ទិន្នន័យនៅលើម៉ាស៊ីន ទោះ pod ស្លាប់ក៏ដោយ។</p>
+<p class="nt good"><b>គួរដឹង:</b> emptyDir អាចនៅក្នុងអង្គចងចាំផង (medium: Memory) មានប្រយោជន៍សម្រាប់ file បណ្តោះអាសន្នលឿន។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · បញ្ហា</span>បញ្ហារបស់ hostPath</h3>
+<p>pod របស់ database ត្រូវបាន schedule ឡើងវិញទៅ node-2។ ទិន្នន័យនៅតែនៅក្នុងថត /data របស់ node-1 ហើយ pod ថ្មីចាប់ផ្តើមទទេម្តងទៀត។</p>
+<p>លើសពីនេះ ការចូលប្រើថតរបស់ node គឺជាហានិភ័យសុវត្ថិភាព។ hostPath សម្រាប់ករណីប្រព័ន្ធ (ឧទាហរណ៍ log agents) មិនមែនសម្រាប់ទិន្នន័យកម្មវិធីទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ទិន្នន័យកម្មវិធីត្រូវការថាសដែលតាមដាន pod ទៅគ្រប់ទីកន្លែង។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>PersistentVolume៖ ថាសសម្រាប់ cluster</h3>
+<p>PersistentVolume (PV) តំណាងឱ្យទំហំផ្ទុកពិតប្រាកដមួយ៖ ថាស cloud ថត NFS storage volume។ វាមានដោយខ្លួនឯង នៅក្រៅ pod ណាមួយ។</p>
+<p>PV មិនមែនជារបស់ namespace ណាមួយទេ។ វាមានទំហំ (ដូចជា 10Gi), access modes និង reclaim policy។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> PV គឺជាផ្នែករបស់ cluster admin៖ “ថាសនេះមាន ហើយអាចប្រើបាន”។</p>
+<pre><code>kubectl get pv</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>PersistentVolumeClaim៖ សំណើរបស់កម្មវិធី</h3>
+<p>កម្មវិធីមិនជ្រើសរើសថាសជាក់លាក់ទេ។ វាធ្វើសំណើ គឺ PersistentVolumeClaim (PVC)៖ “ខ្ញុំចង់បាន 5Gi សម្រាប់ node មួយក្នុងពេលតែមួយ”។</p>
+<p>Kubernetes ស្វែងរក PV ទំនេរដែលបំពេញសំណើ ហើយភ្ជាប់ទាំងពីរ។ ចាប់ពីពេលនោះ ទាំងពីរមានស្ថានភាព Bound៖ PV នោះជារបស់ PVC នោះតែប៉ុណ្ណោះ។</p>
+<p class="nt good"><b>គួរដឹង:</b> PVC នៅក្នុង namespace ជាមួយកម្មវិធី។ PV នៅក្នុង cluster។ ការញែកពួកវាអនុញ្ញាតឱ្យក្រុមកម្មវិធីស្នើសុំថាសដោយមិនចាំបាច់ដឹងព័ត៌មានលម្អិតនៃហេដ្ឋារចនាសម្ព័ន្ធ។</p>
+<pre><code>kubectl get pvc</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>pod ប្រើ PVC</h3>
+<p>ក្នុង pod, volume ចង្អុលទៅ PVC៖ persistentVolumeClaim.claimName: data, mount នៅ /var/lib/postgresql/data។</p>
+<p>ប្រសិនបើ pod ស្លាប់ ហើយមួយទៀតកើតមក ទោះនៅ node ផ្សេងក៏ដោយ វា mount PVC ដដែល ហើយរកឃើញទិន្នន័យនៅទីនោះ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Pod → PVC → PV → ថាសពិត។ pod ស្គាល់តែ PVC ប៉ុណ្ណោះ។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Access modes</h3>
+<p>ថាស cloud ធម្មតាអាច mount បានដោយ node តែមួយក្នុងពេលតែមួយ៖ ReadWriteOnce (RWO)។ ប្រសិនបើ pod ទីពីរនៅ node ផ្សេងព្យាយាមប្រើវា វាត្រូវរង់ចាំ។</p>
+<p>សម្រាប់ nodes ច្រើនក្នុងពេលតែមួយ អ្នកត្រូវការ network storage ដែលគាំទ្រ ដូចជា NFS ជាមួយ ReadWriteMany (RWX)។</p>
+
+<table><thead><tr><th>Mode</th><th>ពាក្យកាត់</th><th>អ្នកណា mount</th></tr></thead><tbody><tr><td>ReadWriteOnce</td><td>RWO</td><td>1 node អាននិងសរសេរ</td></tr><tr><td>ReadOnlyMany</td><td>ROX</td><td>nodes ច្រើន អានតែប៉ុណ្ណោះ</td></tr><tr><td>ReadWriteMany</td><td>RWX</td><td>nodes ច្រើន អាននិងសរសេរ</td></tr><tr><td>ReadWriteOncePod</td><td>RWOP</td><td>1 pod តែប៉ុណ្ណោះ</td></tr></tbody></table></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>StorageClass៖ ថាសតាមតម្រូវការ</h3>
+<p>ការបង្កើត PVs ដោយដៃមិនអាចពង្រីកបានទេ។ StorageClass ពិពណ៌នាប្រភេទថាសមួយ (ឧទាហរណ៍ cloud SSD) និង provisioner មួយ ជាធម្មតាជា CSI driver ដែលដឹងពីរបៀបបង្កើតវា។</p>
+<p>ពេល PVC ស្នើសុំ storageClassName: rapido, provisioner បង្កើតថាស និង PV ដោយស្វ័យប្រវត្តិ។ នោះហៅថា dynamic provisioning។</p>
+<p class="nt good"><b>គួរដឹង:</b> StorageClass មួយអាចជាលំនាំដើមរបស់ cluster។ PVCs ដែលគ្មាន storageClassName ប្រើលំនាំដើម។</p>
+<pre><code>kubectl get storageclass</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>WaitForFirstConsumer៖ បង្កើតថាសនៅកន្លែងត្រឹមត្រូវ</h3>
+<p>ថាស cloud នៅក្នុង zone មួយ។ ប្រសិនបើថាសកើតនៅ zone A ហើយ pod ទៅ zone B នោះ pod មិនអាច mount វាបានទេ។</p>
+<p>ជាមួយ volumeBindingMode: WaitForFirstConsumer, PVC នៅស្ថានភាព Pending រហូតដល់ pod មួយប្រើវា។ បន្ទាប់មក scheduler ជ្រើសរើស node មុន ហើយថាសត្រូវបានបង្កើតនៅ zone របស់ node នោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> PVC ដែល Pending ជាមួយការកំណត់នេះគឺធម្មតារហូតដល់មាន pod។ កុំច្រលំថាជាកំហុស។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ លុប PVC តើលុបទិន្នន័យដែរឬទេ?</h3>
+<p>reclaim policy របស់ PV ជាអ្នកសម្រេច។ ជាមួយ Delete ដែលជាលំនាំដើមសម្រាប់ dynamic provisioning ការលុប PVC លុប PV និងថាសពិត។ ទិន្នន័យបាត់ទៅហើយ។</p>
+<p>ជាមួយ Retain, PV ទៅស្ថានភាព Released ហើយថាសនៅដដែល។ admin ទាញយកទិន្នន័យវិញ ឬសម្អាតដោយដៃ មុនពេលប្រើឡើងវិញ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> សម្រាប់ទិន្នន័យសំខាន់ ប្រើ Retain លើ StorageClass ឬផ្លាស់ប្តូរ PV ដែលមានស្រាប់ដោយ kubectl patch មុនការសម្អាតណាមួយ។</p>
+<pre><code>kubectl patch pv pv-data -p '{&quot;spec&quot;:{&quot;persistentVolumeReclaimPolicy&quot;:&quot;Retain&quot;}}'</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · គំនិតគោល</span>ការពង្រីក volume</h3>
+<p>database ធំឡើង។ ប្រសិនបើ StorageClass មាន allowVolumeExpansion: true គ្រាន់តែកែ PVC ហើយប្តូរ 10Gi ទៅ 20Gi។</p>
+<p>driver ពង្រីកថាស។ ការបង្រួមមិនអាចទៅរួចទេ៖ វាអាចពង្រីកបានតែប៉ុណ្ណោះ។</p>
+
+<pre><code>kubectl edit pvc data</code></pre></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ ផ្លូវរបស់ទិន្នន័យ</h3>
+<p>pod ស្នើសុំទៅ PVC, PVC ភ្ជាប់ទៅ PV ហើយ PV ចង្អុលទៅថាសពិត ដែលបង្កើតដោយដៃ ឬដោយ StorageClass។</p>
+
+<table><thead><tr><th>ផ្នែក</th><th>អ្នកណាបង្កើត</th><th>វិសាលភាព</th></tr></thead><tbody><tr><td>PV</td><td>Admin ឬ provisioner</td><td>Cluster</td></tr><tr><td>PVC</td><td>ក្រុមកម្មវិធី</td><td>Namespace</td></tr><tr><td>StorageClass</td><td>Admin</td><td>Cluster</td></tr><tr><td>emptyDir</td><td>ជាមួយ pod</td><td>Pod</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#storage-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/config/" rel="prev">មេរៀនមុន: ConfigMaps, Secrets និង SecurityContext</a><a href="../../../km/lesson/service/" rel="next">មេរៀនបន្ទាប់: Service និង Ingress</a></nav>
+</main>
+</body>
+</html>

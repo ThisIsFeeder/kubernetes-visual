@@ -6,26 +6,26 @@
 <title>Why Kubernetes? — Kubernetes Visual</title>
 <meta name="description" content="From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/intro/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Why Kubernetes?">
 <meta property="og:description" content="From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Why Kubernetes?">
 <meta name="twitter:description" content="From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Why Kubernetes?","description":"From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Why Kubernetes?","description":"From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../licao/intro/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../km/lesson/intro/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>Why Kubernetes?</h1>
 <p class="lede">From a store on a single server to a cluster that looks after itself: the story of why Kubernetes exists.</p>
 <p class="chips"><span>9 min</span><span>Beginner</span><span>11 steps</span></p>
@@ -62,9 +62,9 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt warn"><b>Watch out:</b> Installing programs straight onto the server creates a mess that is hard to repeat: every machine ends up slightly different from the next.</p></section>
 <section class="st"><h3><span>Step 3 · Solution</span>Container: the app’s lunchbox</h3>
 <p>The fix is to pack the store together with everything it needs, like a lunchbox that already comes with the food and the fork. That package is called a container.</p>
-<p>First you build an image: the frozen recipe for the lunchbox (here, loja/app:1.0). Then any server can “heat up” that image and run a container identical to the one you tested.</p>
+<p>First you build an image: the frozen recipe for the lunchbox (here, shop/app:1.0). Then any server can “heat up” that image and run a container identical to the one you tested.</p>
 <p class="nt good"><b>Good to know:</b> The name comes from shipping containers: the port doesn’t need to know what’s inside, only how to stack the box. The server doesn’t need to know what’s inside the container either.</p>
-<pre><code>docker run -d -p 80:8080 loja/app:1.0</code></pre></section>
+<pre><code>docker run -d -p 80:8080 shop/app:1.0</code></pre></section>
 <section class="st"><h3><span>Step 4 · Concept</span>Several containers on one server</h3>
 <p>With containers, you split the store into parts: the website (web), the API that does the calculations, the database (db) and a queue that sends emails without slowing everything else down.</p>
 <p>Each container is isolated: it has its own files and doesn’t fight with its neighbours. And it’s light: it starts in seconds, because it shares the operating system with the server.</p>
@@ -93,7 +93,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Instead of giving step-by-step orders (“start this here, then that there”), you write a file describing how you want things to be: “I want 2 copies of the website, 2 of the API, 1 database”.</p>
 <p>Kubernetes constantly compares that wish with reality. A copy is missing? It creates one. A server died? It starts the copies on another. This is called the desired state.</p>
 <p class="nt key"><b>Key idea:</b> Think of an air conditioner: you pick 22 °C and it turns itself on and off to keep that temperature. You declare the state; Kubernetes chases that state forever.</p>
-<pre><code>kubectl apply -f loja.yaml</code></pre></section>
+<pre><code>kubectl apply -f shop.yaml</code></pre></section>
 <section class="st"><h3><span>Step 11 · Summary</span>Summary: before and after Kubernetes</h3>
 <p>Kubernetes doesn’t make your code faster. It takes away the job of watching, starting, moving and updating containers across many machines.</p>
 <p class="nt good"><b>Good to know:</b> Kubernetes has a learning curve. For a small site on a single server it can be overkill. It shines when there are many containers and many machines.</p>

@@ -6,26 +6,26 @@
 <title>Service and Ingress — Kubernetes Visual</title>
 <meta name="description" content="Pods change address all the time. How does the website find the API, and how does the internet find the store? Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/service/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Service and Ingress">
 <meta property="og:description" content="Pods change address all the time. How does the website find the API, and how does the internet find the store?">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Service and Ingress">
 <meta name="twitter:description" content="Pods change address all the time. How does the website find the API, and how does the internet find the store?">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Service and Ingress","description":"Pods change address all the time. How does the website find the API, and how does the internet find the store?","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/service/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Service and Ingress","description":"Pods change address all the time. How does the website find the API, and how does the internet find the store?","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/service/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../km/lesson/service/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>Service and Ingress</h1>
 <p class="lede">Pods change address all the time. How does the website find the API, and how does the internet find the store?</p>
 <p class="chips"><span>11 min</span><span>Beginner</span><span>11 steps</span></p>
@@ -92,7 +92,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt good"><b>Good to know:</b> Kubernetes is replacing Ingress with the Gateway API, which is more modern and flexible. The idea is the same: a front door with rules.</p>
 <pre><code>kubectl get ingress</code></pre></section>
 <section class="st"><h3><span>Step 10 · Concept</span>One address, many destinations</h3>
-<p>The front desk reads each visitor’s address and decides where to send them: loja.com/ goes to the web Service (the pages); loja.com/api goes to the api Service (the data).</p>
+<p>The front desk reads each visitor’s address and decides where to send them: shop.com/ goes to the web Service (the pages); shop.com/api goes to the api Service (the data).</p>
 <p>It also handles the padlock in the browser: the HTTPS certificate that keeps the connection encrypted.</p>
 <p class="nt key"><b>Key idea:</b> A single public address serves the whole site. To add a new area, you just add a new rule to the Ingress.</p></section>
 <section class="st"><h3><span>Step 11 · Summary</span>Summary: ways to expose an app</h3>

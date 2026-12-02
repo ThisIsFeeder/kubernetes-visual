@@ -13,7 +13,7 @@ index.html ─┬─ css/app.css
             ├─ js/term/engine.js   ┘
             ├─ js/geometry.js      isometric projection, colours, icons, scene helpers
             └─ js/boot.js          picks the language, then loads in order (ADR-003):
-                 ├─ i18n/pt.js or en.js   UI texts, lessons, captions (only the active language)
+                 ├─ i18n/en.js or km.js   UI texts, lessons, captions (only the active language)
                  ├─ js/content.js         active language, builds the lesson list L
                  ├─ js/renderer.js        paint(): diff-based SVG rendering, links, packets, camera, anti-overlap
                  └─ js/ui.js            routing (#lesson-step, #cka, #ckad, #cks), panels, “On the exam” box (CKA/CKAD/CKS tabs), search, progress, theme, terminal wiring
@@ -41,4 +41,4 @@ Classic scripts share top-level declarations, so **the order of `<script>` tags 
 
 ## Quality gates
 
-`make test`: unit tests (`tests/unit`), PT/EN parity (`tests/tools/i18n-parity.mjs`), end-to-end (`tests/e2e`: every step in both languages without console errors or overlapping links, terminal, views, layout). CI runs the same container (`.github/workflows/test.yml`).
+`make test`: unit tests (`tests/unit`), KM/EN parity (`tests/tools/i18n-parity.mjs`), end-to-end (`tests/e2e`: every step in both languages without console errors or overlapping links, terminal, views, layout). CI runs the same container (`.github/workflows/test.yml`).

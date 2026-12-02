@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Container image — Kubernetes Visual</title>
+<meta name="description" content="របៀបដែល image ត្រូវបានបង្កើតជាស្រទាប់ (layer) បោះពុម្ពផ្សាយ និងរក្សាឱ្យតូច និងមានសុវត្ថិភាព។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Container image">
+<meta property="og:description" content="របៀបដែល image ត្រូវបានបង្កើតជាស្រទាប់ (layer) បោះពុម្ពផ្សាយ និងរក្សាឱ្យតូច និងមានសុវត្ថិភាព។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Container image">
+<meta name="twitter:description" content="របៀបដែល image ត្រូវបានបង្កើតជាស្រទាប់ (layer) បោះពុម្ពផ្សាយ និងរក្សាឱ្យតូច និងមានសុវត្ថិភាព។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Container image","description":"របៀបដែល image ត្រូវបានបង្កើតជាស្រទាប់ (layer) បោះពុម្ពផ្សាយ និងរក្សាឱ្យតូច និងមានសុវត្ថិភាព។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"កម្រិតដំបូង","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / មូលដ្ឋានគ្រឹះ · <a href="../../../en/lesson/images/" hreflang="en">English version</a></p>
+<h1>Container image</h1>
+<p class="lede">របៀបដែល image ត្រូវបានបង្កើតជាស្រទាប់ (layer) បោះពុម្ពផ្សាយ និងរក្សាឱ្យតូច និងមានសុវត្ថិភាព។</p>
+<p class="chips"><span>10 នាទី</span><span>កម្រិតដំបូង</span><span>9 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#images-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>អាន Dockerfile</li><li>យល់ពី layer និង cache</li><li>បោះពុម្ព image ទៅ registry</li><li>ធ្វើ multi-stage build</li><li>ប្រើ tag ប្រកបដោយទំនួលខុសត្រូវ</li><li>ធ្វើឱ្យ image មានសុវត្ថិភាពជាងមុន</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>image គឺជាជង់នៃ layer</h3>
+<p>image មិនមែនជាឯកសារតែមួយទេ គឺជាជង់នៃ layer ដាក់ត្រួតលើគ្នា។ រាល់ instruction នីមួយៗក្នុង Dockerfile បង្កើត layer មួយ។</p>
+<p>layer ដំបូងគឺ base (ដូចជា node:22 ដែលមាន Node.js រួចជាស្រេច) បន្ទាប់មកទើបមកដល់ឯកសារ និងពាក្យបញ្ជារបស់អ្នក។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Dockerfile តាមបន្ទាត់នីមួយៗ</h3>
+<p>FROM ជ្រើសរើស base image។ WORKDIR កំណត់ថតធ្វើការ។ COPY នាំឯកសារពីកុំព្យូទ័ររបស់អ្នកចូល។ RUN ប្រតិបត្តិពាក្យបញ្ជាមួយអំឡុងពេល build ដូចជាការដំឡើង dependency។</p>
+<p>CMD (ឬ ENTRYPOINT) បញ្ជាក់ថាត្រូវរត់អ្វីនៅពេល container ចាប់ផ្តើម។ docker build -t shop/api:1.0 . ដាក់អ្វីៗទាំងអស់ចូលជា image មួយដែលមានឈ្មោះ និង tag។</p>
+<p class="nt good"><b>គួរដឹង:</b> ឧបករណ៍ដូចជា podman និង buildah ប្រើ Dockerfile ដូចគ្នា ដោយមិនចាំបាច់មាន Docker។</p>
+<pre><code>docker build -t shop/api:1.0 .</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>Cache៖ ធ្វើឡើងវិញតែអ្វីដែលបានផ្លាស់ប្តូរ</h3>
+<p>នៅពេល build ឡើងវិញ layer ដែលមិនផ្លាស់ប្តូរមកពី cache។ ប្រសិនបើមានតែកូដប៉ុណ្ណោះដែលផ្លាស់ប្តូរ មានតែ layer ចុងក្រោយ (COPY . .) ទេដែលត្រូវធ្វើឡើងវិញ៖ build ចំណាយពេលតែប៉ុន្មានវិនាទី។</p>
+<p>នោះហើយជាមូលហេតុដែលលំដាប់មានសារៈសំខាន់៖ អ្វីដែលកម្រផ្លាស់ប្តូរ (dependency) ដាក់នៅខាងលើ អ្វីដែលផ្លាស់ប្តូរជានិច្ច (កូដ) ដាក់ចុងក្រោយ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 4 · បញ្ហា</span>លំដាប់ខុស build យឺត</h3>
+<p>ប្រសិនបើ COPY . . មកមុន RUN npm ci រាល់ការផ្លាស់ប្តូរកូដនឹងធ្វើឱ្យ cache មិនត្រឹមត្រូវពីចំណុចនោះចុះក្រោម។ dependency ត្រូវបានទាញយកម្តងទៀតរាល់ពេល build។</p>
+<p>ចម្លងតែ package.json មុនសិន ដំឡើង រួចទើបចម្លងផ្នែកដែលនៅសល់។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> layer ដែលបានផ្លាស់ប្តូរធ្វើឱ្យ layer ទាំងអស់ដែលនៅពីក្រោយវាមិនត្រឹមត្រូវ។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · ដំណោះស្រាយ</span>ការបោះពុម្ពទៅ registry</h3>
+<p>docker push ផ្ញើ image ទៅ registry (Docker Hub, GHCR, ECR, Harbor)។ Node របស់ cluster ទាញយកពីទីនោះនៅពេល pod ត្រូវការ។</p>
+<p>ឈ្មោះពេញលេញរួមមាន registry៖ registry.shop.com/api:1.0។ ប្រសិនបើគ្មានអាសយដ្ឋាន លំនាំដើមគឺ Docker Hub។</p>
+
+<pre><code>docker push registry.shop.com/api:1.0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>Multi-stage៖ build ធំ ដឹកជញ្ជូនតូច</h3>
+<p>ការ compile ត្រូវការឧបករណ៍ធ្ងន់ ប៉ុន្តែការរត់មិនត្រូវការទេ។ Dockerfile ប្រភេទ multi-stage មាន FROM ច្រើន៖ stage ដំបូង compile ហើយ stage ចុងក្រោយចម្លងតែលទ្ធផល (COPY --from=build)។</p>
+<p>image ចុងក្រោយមានទំហំតែដប់ជាងរាប់ MB ជំនួសឱ្យរាប់រយ៖ វាទាញយកលឿនជាង ហើយផ្តល់ឱ្យអ្នកវាយប្រហារនូវអ្វីតិចជាងដើម្បីវាយប្រហារ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 7 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ គ្រោះថ្នាក់នៃ latest</h3>
+<p>latest គ្រាន់តែជាឈ្មោះប៉ុណ្ណោះ វាមិនមានន័យថា “ថ្មីបំផុត” ទេ ហើយវាអាចចង្អុលទៅអ្វីផ្សេងៗគ្នាក្នុងពេលវេលាផ្សេងៗគ្នា។ Node ពីរអាចរត់កំណែផ្សេងគ្នាក្រោម tag ដូចគ្នា។</p>
+<p>ប្រើ tag ដែលមានកំណែ (api:1.4.2) ឬដើម្បីឱ្យប្រាកដ ប្រើ digest (api@sha256:…) ដែលកំណត់អត្តសញ្ញាណមាតិកាជាក់លាក់។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> imagePullPolicy Always ទាញយកគ្រប់ពេល៖ IfNotPresent ប្រើអ្វីដែលមានស្រាប់នៅលើ node។ ជាមួយ latest លំនាំដើមគឺ Always។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>image ដែលមានសុវត្ថិភាពជាងមុន</h3>
+<p>ចាប់ផ្តើមពី base តូចបំផុត (alpine, distroless)។ បន្ថែម USER ជាមួយអ្នកប្រើប្រាស់ដែលគ្មានសិទ្ធិពិសេស ដើម្បីកុំឱ្យ container រត់ជា root។</p>
+<p>ស្កេន image ជាមួយឧបករណ៍ដូចជា Trivy មុនពេលបោះពុម្ព ហើយ build ឡើងវិញនៅពេល base មានការជួសជុល។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 9 · សង្ខេប</span>សង្ខេប៖ image ល្អ</h3>
+<p>តូច ភ្ជាប់នឹងកំណែជាក់លាក់ គ្មាន root និងមាន layer តាមលំដាប់ត្រឹមត្រូវ។</p>
+
+<table><thead><tr><th>ការអនុវត្ត</th><th>ហេតុអ្វី</th></tr></thead><tbody><tr><td>Multi-stage</td><td>image ចុងក្រោយតូច</td></tr><tr><td>លំដាប់ layer</td><td>cache លឿន</td></tr><tr><td>Tag មានកំណែ</td><td>deploy ព្យាករណ៍បាន</td></tr><tr><td>USER មិនមែន root</td><td>ហានិភ័យតិចជាង</td></tr><tr><td>base តូចបំផុត</td><td>ចំណុចខ្សោយដែលស្គាល់តិចជាង</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#images-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/cluster/" rel="prev">មេរៀនមុន: រចនាសម្ព័ន្ធនៃ cluster</a><a href="../../../km/lesson/pods/" rel="next">មេរៀនបន្ទាប់: Pod និង Deployment</a></nav>
+</main>
+</body>
+</html>

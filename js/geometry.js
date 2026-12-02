@@ -1,7 +1,7 @@
 /* Kubernetes Visual — js/geometry.js
-   Geometria isométrica, cores, ícones e helpers de cena (compartilhados com scenes.js).
-   Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
-   que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
+   Isometric geometry, colors, icons and scene helpers (shared with scenes.js).
+   Classic script (not a module): top-level declarations are shared across the js/*.js files,
+   which must be loaded in this order: geometry → content → renderer → ui. */
 const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
 /* ---------- isometric geometry ---------- */
 const U=27,UX=U*.866,UY=U*.5,P=(x,y)=>[(x-y)*UX,(x+y)*UY];
@@ -88,4 +88,4 @@ const cp=(hi=[],c=at(16.9,-16))=>[{id:'cp',t:'slab',x:c[0]-5.3,y:c[1]-5.3,w:10.6
 const users=(n=9,cx=at(28,-20)[0],cy=at(28,-20)[1],lb)=>({id:'u',t:'slab',x:cx-2,y:cy-2,w:4,d:4,th:10,c:'paper',people:Math.min(n,9),lb:lb||tl('users')});
 const kub=b=>blk('kc',...at(3,-10),'orange','kubectl',{s:2.3,h:36,ic:'term',b:b?[b]:null});
 const SV=(b,x=at(16.9,-6.1)[0],y=at(16.9,-6.1)[1],m)=>blk('sv',x,y,'orange','Service',{ic:'svc',b:b?[b]:null,m});
-const ING=(x=at(16.9,-18)[0],y=at(16.9,-18)[1])=>blk('ing',x,y,'yellow','Ingress',{ic:'globe',b:['loja.com']});
+const ING=(x=at(16.9,-18)[0],y=at(16.9,-18)[1])=>blk('ing',x,y,'yellow','Ingress',{ic:'globe',b:['shop.com']});

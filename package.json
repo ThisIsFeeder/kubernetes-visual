@@ -1,7 +1,7 @@
 {
   "name": "kubernetes-visual",
   "private": true,
-  "description": "Curso visual e interativo de Kubernetes (PT-BR / EN) — site estático, sem build.",
+  "description": "Visual, interactive Kubernetes course (English / Khmer) — static site, no build step.",
   "type": "module",
   "scripts": {
     "serve": "node tests/tools/serve.mjs",

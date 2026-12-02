@@ -1,51 +1,51 @@
-# ADR-001 — Desenvolvimento orientado a Docker, produção estática sem build
+# ADR-001 — Docker-driven development, static production with no build
 
-- **Status:** aceito e implementado (aprovado pelo autor e publicado em 27/11/2026)
-- **Data:** 27/11/2026
-- **Contexto do plano:** `docs/IMPLEMENTATION_PLAN.md`, Fase 1
+- **Status:** accepted and implemented (approved by the author and published on 11/27/2026)
+- **Date:** 11/27/2026
+- **Plan context:** `docs/IMPLEMENTATION_PLAN.md`, Phase 1
 
-## Contexto
+## Context
 
-O Kubernetes Visual é um site estático: HTML + JavaScript, sem etapa de build, publicado pelo GitHub Pages a partir da raiz da branch `main`. Até agora, as verificações (percorrer os passos, checar sobreposição no diagrama, rodar o terminal) eram scripts avulsos, dependentes do que estava instalado na máquina de quem rodava.
+Kubernetes Visual is a static site: HTML + JavaScript, with no build step, published by GitHub Pages from the root of the `main` branch. Until now, the checks (walking through the steps, checking for overlap in the diagram, running the terminal) were standalone scripts that depended on whatever was installed on the machine of whoever ran them.
 
-O plano prevê testes unitários, E2E, acessibilidade, regressão visual, validação de manifestos e Lighthouse. Cada uma dessas ferramentas pede uma versão de Node, de navegador e de bibliotecas de sistema. Sem padronizar isso, o resultado muda de máquina para máquina e entre a máquina local e o CI.
+The plan calls for unit tests, E2E, accessibility, visual regression, manifest validation, and Lighthouse. Each of these tools needs a specific version of Node, of the browser, and of system libraries. Without standardizing this, the result changes from machine to machine and between the local machine and CI.
 
-## Decisão
+## Decision
 
-1. **Todo o desenvolvimento roda em containers.** Para servir o site, testar e (futuramente) medir, a única dependência na máquina é o Docker. Os comandos ficam no `Makefile`:
+1. **All development runs in containers.** To serve the site, test, and (in the future) measure, the only dependency on the machine is Docker. The commands live in the `Makefile`:
 
-   | Comando | O que faz | Container |
+   | Command | What it does | Container |
    |---|---|---|
-   | `make up` | Serve a pasta em http://localhost:8082, sem cache: edite e recarregue | `site` (`nginx:1.27-alpine`) |
-   | `make test` | Testes unitários (`node:test`) + paridade PT/EN + E2E (Playwright/Chromium) | `dev` |
-   | `make test-unit` / `test-i18n` / `test-e2e` | Cada suíte separada | `dev` |
-   | `make shell` | Terminal dentro do ambiente de desenvolvimento | `dev` |
-   | `make serve` | Site servido pelo container de dev em http://localhost:4173 | `dev` |
-   | `make preview` | Imagem fechada, igual ao que vai publicado, em http://localhost:8081 | `preview` |
+   | `make up` | Serves the folder at http://localhost:8082, uncached: edit and reload | `site` (`nginx:1.27-alpine`) |
+   | `make test` | Unit tests (`node:test`) + PT/EN parity + E2E (Playwright/Chromium) | `dev` |
+   | `make test-unit` / `test-i18n` / `test-e2e` | Each suite separately | `dev` |
+   | `make shell` | Terminal inside the development environment | `dev` |
+   | `make serve` | Site served by the dev container at http://localhost:4173 | `dev` |
+   | `make preview` | Sealed image, identical to what gets published, at http://localhost:8081 | `preview` |
 
-2. **A imagem de desenvolvimento** (`docker/Dockerfile.dev`) parte da imagem oficial `mcr.microsoft.com/playwright:v1.63.0-noble`, que já tem Node.js, Chromium e as dependências de sistema. A versão é fixa e precisa ser igual à do `@playwright/test` no `package.json`. As dependências entram com `npm ci`, a partir do `package-lock.json`.
-3. **Produção continua estática e sem build.** O GitHub Pages segue servindo a raiz da `main`. As ferramentas de desenvolvimento (`package.json`, `tests/`, `docker/`, `Makefile`) não são carregadas pelo site.
-4. **O CI usa a mesma imagem** (`.github/workflows/test.yml` roda `docker compose ... run dev npm test`), então o resultado local é o mesmo do CI.
-5. **Os testes são herméticos:** requisições externas (ex.: Google Fonts) recebem resposta vazia, e o resultado não depende de rede.
+2. **The development image** (`docker/Dockerfile.dev`) starts from the official `mcr.microsoft.com/playwright:v1.63.0-noble` image, which already has Node.js, Chromium, and the system dependencies. The version is pinned and must match that of `@playwright/test` in `package.json`. Dependencies are installed with `npm ci`, from `package-lock.json`.
+3. **Production remains static and build-free.** GitHub Pages keeps serving the root of `main`. The development tooling (`package.json`, `tests/`, `docker/`, `Makefile`) is not loaded by the site.
+4. **CI uses the same image** (`.github/workflows/test.yml` runs `docker compose ... run dev npm test`), so the local result is the same as CI.
+5. **The tests are hermetic:** external requests (e.g. Google Fonts) get an empty response, and the result does not depend on the network.
 
-## Consequências
+## Consequences
 
-**Positivas**
-- O ambiente é reprodutível: a mesma versão de Node, Chromium e dependências em qualquer máquina e no CI.
-- Um contribuidor novo só precisa de Docker e de `make test`.
-- Ferramentas futuras (axe, Lighthouse CI, kubeconform, lychee) entram na imagem `dev`, sem instalar nada no host.
-- A imagem `preview` reproduz o servidor estático e devolve 404 para arquivos inexistentes, como o Pages.
+**Positive**
+- The environment is reproducible: the same version of Node, Chromium, and dependencies on any machine and in CI.
+- A new contributor only needs Docker and `make test`.
+- Future tools (axe, Lighthouse CI, kubeconform, lychee) go into the `dev` image, with nothing to install on the host.
+- The `preview` image reproduces the static server and returns 404 for nonexistent files, like Pages.
 
-**Negativas / custos**
-- Exige Docker instalado (Docker Desktop no macOS/Windows).
-- Primeiro `make test`: baixa a imagem do Playwright (cerca de 1–2 GB).
-- Subir a versão do Playwright exige mudar dois lugares (o `package.json` e o `ARG` do `Dockerfile.dev`). Um teste pode checar isso no futuro.
+**Negative / costs**
+- Requires Docker to be installed (Docker Desktop on macOS/Windows).
+- First `make test`: downloads the Playwright image (about 1–2 GB).
+- Bumping the Playwright version requires changing two places (`package.json` and the `ARG` in `Dockerfile.dev`). A test could check this in the future.
 
-**Neutras**
-- `npm test` continua funcionando fora do Docker, para quem preferir, mas o caminho oficial é o container.
+**Neutral**
+- `npm test` still works outside Docker, for anyone who prefers it, but the official path is the container.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Rodar tudo no host** (Node + `npx playwright install`): mais simples no começo, mas não é reprodutível. Rejeitada.
-- **Dev Containers (VS Code):** ótima experiência, mas presa a um editor. Pode ser adicionada depois, reaproveitando o mesmo `Dockerfile.dev`.
-- **Build com bundler (Vite etc.) dentro do Docker:** mudaria o processo de publicação. Rejeitada por ora (ver ADR-002 no plano).
+- **Run everything on the host** (Node + `npx playwright install`): simpler at first, but not reproducible. Rejected.
+- **Dev Containers (VS Code):** a great experience, but tied to one editor. It can be added later, reusing the same `Dockerfile.dev`.
+- **Build with a bundler (Vite, etc.) inside Docker:** would change the publishing process. Rejected for now (see ADR-002 in the plan).

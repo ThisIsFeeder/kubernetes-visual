@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ការដំឡើង និងថែទាំ cluster ដោយ kubeadm — Kubernetes Visual</title>
+<meta name="description" content="ពីសូន្យទៅ cluster ដែលដំណើរការ៖ ការរៀបចំម៉ាស៊ីន, kubeadm init និង join, upgrade, ការបម្រុង etcd, high availability និង certificate។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/kubeadm/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ការដំឡើង និងថែទាំ cluster ដោយ kubeadm">
+<meta property="og:description" content="ពីសូន្យទៅ cluster ដែលដំណើរការ៖ ការរៀបចំម៉ាស៊ីន, kubeadm init និង join, upgrade, ការបម្រុង etcd, high availability និង certificate។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ការដំឡើង និងថែទាំ cluster ដោយ kubeadm">
+<meta name="twitter:description" content="ពីសូន្យទៅ cluster ដែលដំណើរការ៖ ការរៀបចំម៉ាស៊ីន, kubeadm init និង join, upgrade, ការបម្រុង etcd, high availability និង certificate។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ការដំឡើង និងថែទាំ cluster ដោយ kubeadm","description":"ពីសូន្យទៅ cluster ដែលដំណើរការ៖ ការរៀបចំម៉ាស៊ីន, kubeadm init និង join, upgrade, ការបម្រុង etcd, high availability និង certificate។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការគ្រប់គ្រង cluster · <a href="../../../en/lesson/kubeadm/" hreflang="en">English version</a></p>
+<h1>ការដំឡើង និងថែទាំ cluster ដោយ kubeadm</h1>
+<p class="lede">ពីសូន្យទៅ cluster ដែលដំណើរការ៖ ការរៀបចំម៉ាស៊ីន, kubeadm init និង join, upgrade, ការបម្រុង etcd, high availability និង certificate។</p>
+<p class="chips"><span>15 នាទី</span><span>កម្រិតមធ្យម</span><span>13 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#kubeadm-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>រៀបចំ node សម្រាប់ Kubernetes</li><li>បង្កើត cluster ដោយ kubeadm init និង join</li><li>ប្រើ kubeconfig និង context</li><li>upgrade cluster ម្តងមួយកំណែ</li><li>បម្រុងទុក និងស្ដារ etcd</li><li>យល់ដឹងអំពី HA និង certificate</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ការរៀបចំម៉ាស៊ីន</h3>
+<p>មុន Kubernetes ម៉ាស៊ីននីមួយៗត្រូវការ container runtime (containerd), កញ្ចប់ kubeadm, kubelet និង kubectl និងការកែតម្រូវ Linux ខ្លះៗ។</p>
+<p>ការកែតម្រូវបុរាណ៖ បិទ swap, load module overlay និង br_netfilter ហើយកំណត់ net.ipv4.ip_forward=1។ kubelet បន្តដំណើរការ រង់ចាំបញ្ជា។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> កំណែ kubeadm, kubelet និង control plane ត្រូវតែត្រូវគ្នា។ ដំឡើង minor version ដូចគ្នាទាំងបី។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · ដំណោះស្រាយ</span>kubeadm init៖ control plane កកើតឡើង</h3>
+<p>នៅលើ node ដំបូង kubeadm init បង្កើតអ្វីៗទាំងអស់៖ certificate ក្នុង /etc/kubernetes/pki, static pod manifest (etcd, API server, scheduler, controller-manager) និង file admin.conf។</p>
+<p>នៅចុងបញ្ចប់វាបោះពុម្ពពាក្យបញ្ជាពីរ៖ របៀបចម្លង admin.conf ទៅ ~/.kube/config និង kubeadm join ដែល worker នឹងប្រើ។</p>
+<p class="nt good"><b>គួរដឹង:</b> --pod-network-cidr កំណត់ជួរ IP របស់ pod។ វាត្រូវតែត្រូវនឹង network plugin ដែលអ្នកនឹងដំឡើង។</p>
+<pre><code>kubeadm init --pod-network-cidr=10.244.0.0/16</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · បញ្ហា</span>Node NotReady ហើយ CoreDNS គាំង</h3>
+<p>ភ្លាមៗបន្ទាប់ពី init, node បង្ហាញ NotReady ហើយ pod CoreDNS នៅ Pending។ នេះមិនមែនជាកំហុសទេ៖ network plugin (CNI) បាត់។</p>
+<p>Kubernetes មិនមានបណ្តាញផ្ទាល់ខ្លួនមកជាមួយទេ។ បើគ្មាន CNI, pod មិនទទួលបាន IP ហើយ node មិនត្រូវបានចាត់ទុកថាត្រៀមខ្លួនទេ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>ការដំឡើង network plugin</h3>
+<p>អ្នក apply CNI ដូចជា Calico, Cilium ឬ Flannel ជាធម្មតាដោយ kubectl apply តែមួយ។ វារត់ pod មួយលើគ្រប់ node។</p>
+<p>ពេលបណ្តាញរួចរាល់ node ក្លាយជា Ready ហើយ CoreDNS ចាប់ផ្តើម។</p>
+
+<pre><code>kubectl apply -f calico.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · ដំណោះស្រាយ</span>kubeadm join៖ worker មកដល់</h3>
+<p>នៅលើ worker នីមួយៗ ពាក្យបញ្ជា kubeadm join ជាមួយអាសយដ្ឋាន API server, token និង hash របស់ certificate នាំ node ចូលទៅក្នុង cluster។</p>
+<p>Token ផុតកំណត់ក្នុង 24 ម៉ោង។ ដើម្បីបង្កើតពាក្យបញ្ជាពេញលេញមួយទៀត៖ kubeadm token create --print-join-command។</p>
+
+<pre><code>kubeadm token create --print-join-command</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>kubeconfig និង context</h3>
+<p>File ~/.kube/config មានបញ្ជីបី៖ clusters (អាសយដ្ឋាន), users (ព័ត៌មានសម្គាល់) និង contexts (user ណាលើ cluster និង namespace ណា)។</p>
+<p>kubectl config get-contexts រាយវា, use-context ប្តូរ ហើយ set-context --current --namespace=app ប្តូរ namespace លំនាំដើម។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុងការប្រឡង កិច្ចការនីមួយៗចាប់ផ្តើមដោយពាក្យបញ្ជា use-context។ ការរំលងវាគឺជាកំហុសញឹកញាប់បំផុត។</p>
+<pre><code>kubectl config use-context prod</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Upgrade៖ ម្តងមួយ minor version</h3>
+<p>អ្នកមិនអាចរំលងកំណែបានទេ៖ ពី 1.35 ទៅ 1.36 បន្ទាប់មក 1.37។ control plane មុន បន្ទាប់មក worker។</p>
+<p>នៅលើ control plane៖ upgrade កញ្ចប់ kubeadm, រត់ kubeadm upgrade plan ដើម្បីមើលជម្រើស និង kubeadm upgrade apply v1.36.0។</p>
+
+<pre><code>kubeadm upgrade plan</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>Upgrade worker ម្តងមួយ</h3>
+<p>សម្រាប់ worker នីមួយៗ៖ kubectl drain ដើម្បីផ្លាស់ pod ចេញ, upgrade កញ្ចប់ kubeadm, រត់ kubeadm upgrade node, upgrade kubelet និង kubectl, systemctl daemon-reload និង restart kubelet។</p>
+<p>ចុងក្រោយ kubectl uncordon ដាក់ node ត្រឡប់ទៅធ្វើការវិញ។ នៅលើ control plane ក៏ដូចគ្នាសម្រាប់ kubelet របស់វា៖ drain, upgrade, restart, uncordon។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> លំដាប់ដែលលេចឡើងក្នុងការប្រឡង៖ drain → kubeadm → kubeadm upgrade → kubelet/kubectl → restart → uncordon។</p>
+<pre><code>kubeadm upgrade apply v1.36.0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>ការបម្រុងទុក etcd</h3>
+<p>etcd ផ្ទុកទាំង cluster។ snapshot រក្សាទុកអ្វីៗទាំងអស់ទៅក្នុង file មួយ៖ etcdctl snapshot save /opt/backup.db។</p>
+<p>etcdctl ត្រូវការអាសយដ្ឋាន និង certificate៖ --endpoints=https://127.0.0.1:2379, --cacert, --cert និង --key ដែលនៅក្នុង /etc/kubernetes/pki/etcd។ manifest របស់ etcd បង្ហាញផ្លូវទាំងនោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើគ្មាន certificate ទាំងបី etcdctl បរាជ័យដោយកំហុសការតភ្ជាប់។ ចម្លងផ្លូវពី /etc/kubernetes/manifests/etcd.yaml។</p>
+<pre><code>ETCDCTL_API=3 etcdctl snapshot save /opt/backup.db</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · ដំណោះស្រាយ</span>ការស្ដារ etcd</h3>
+<p>etcdctl snapshot restore បង្កើត data folder ថ្មីពី file ដោយ --data-dir /var/lib/etcd-restore។</p>
+<p>បន្ទាប់មកកែ manifest របស់ etcd ដើម្បីឱ្យ volume hostPath របស់វាចង្អុលទៅ folder ថ្មី។ kubelet ចាប់ផ្តើម etcd ឡើងវិញជាមួយទិន្នន័យដែលបានស្ដារ។</p>
+<p class="nt good"><b>គួរដឹង:</b> ក្នុងកំណែថ្មីៗ ការស្ដារក៏អាចធ្វើដោយ etcdutl បានដែរ។ គំនិតដូចគ្នា៖ folder ថ្មី ហើយឱ្យ manifest ចង្អុលទៅវា។</p>
+<pre><code>etcdctl snapshot restore /opt/backup.db --data-dir /var/lib/etcd-restore</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · គំនិតគោល</span>Control plane ដែលមាន high availability</h3>
+<p>ជាមួយ control plane តែមួយ ការបាត់ម៉ាស៊ីននោះធ្វើឱ្យ cluster គ្មានអ្នកគ្រប់គ្រង។ Production ប្រើ 3 (ឬ 5) control plane នៅពីក្រោយ load balancer លើ port 6443។</p>
+<p>etcd អាចជា stacked (មួយលើ control plane នីមួយៗ) ឬ external នៅលើម៉ាស៊ីនផ្ទាល់ខ្លួន។ តែងតែជាចំនួនសេស ដោយសារ consensus។</p>
+<p class="nt good"><b>គួរដឹង:</b> ជាមួយ kubeadm៖ init ដោយ --control-plane-endpoint ចង្អុលទៅ load balancer ហើយ join --control-plane លើអ្នកផ្សេងទៀត។</p></section>
+<section class="st"><h3><span>ជំហាន 12 · គំនិតគោល</span>Certificate របស់ cluster</h3>
+<p>kubeadm បង្កើត certificate ដែលមានសុពលភាព 1 ឆ្នាំ។ kubeadm certs check-expiration បង្ហាញកាលបរិច្ឆេទ ហើយ kubeadm certs renew all ធ្វើឱ្យថ្មី; upgrade ក៏ធ្វើឱ្យថ្មីដែរ។</p>
+<p>ដើម្បីផ្តល់សិទ្ធិចូលប្រើដល់បុគ្គលម្នាក់ គេបង្កើត key និង CertificateSigningRequest; admin អនុម័តវាដោយ kubectl certificate approve។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> certificate ផុតកំណត់កាត់ផ្តាច់ការចូលប្រើ cluster ទាំងអស់ក្នុងពេលតែមួយ។ តាមដានកាលបរិច្ឆេទ។</p>
+<pre><code>kubeadm certs check-expiration</code></pre></section>
+<section class="st"><h3><span>ជំហាន 13 · សង្ខេប</span>សង្ខេប៖ វដ្តជីវិតរបស់ cluster</h3>
+<p>រៀបចំ, init, CNI, join; បន្ទាប់មកថែទាំ៖ upgrade ម្តងមួយកំណែ, បម្រុង etcd និងរក្សា certificate ឱ្យទាន់សម័យ។</p>
+
+<table><thead><tr><th>កិច្ចការ</th><th>ពាក្យបញ្ជា</th></tr></thead><tbody><tr><td>បង្កើត</td><td>kubeadm init</td></tr><tr><td>បន្ថែម node</td><td>kubeadm join</td></tr><tr><td>Upgrade</td><td>kubeadm upgrade plan/apply/node</td></tr><tr><td>បម្រុងទុក</td><td>etcdctl snapshot save</td></tr><tr><td>ស្ដារ</td><td>etcdctl snapshot restore</td></tr><tr><td>Certificate</td><td>kubeadm certs check-expiration</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#kubeadm-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/observ/" rel="prev">មេរៀនមុន: ការតាមដាន (Observability) និងការ debug</a><a href="../../../km/lesson/trouble/" rel="next">មេរៀនបន្ទាប់: ការដោះស្រាយបញ្ហា Cluster</a></nav>
+</main>
+</body>
+</html>

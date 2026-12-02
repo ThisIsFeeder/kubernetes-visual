@@ -1,332 +1,332 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/intro/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/intro/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/intro/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/intro/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/intro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/intro/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/cluster/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/cluster/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/cluster/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/cluster/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/cluster/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/cluster/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/cluster/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/cluster/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/cluster/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/cluster/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/images/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/images/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/images/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/images/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/pods/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/pods/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/pods/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/pods/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/pods/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/pods/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/pods/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/pods/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/pods/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/workloads/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/workloads/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/workloads/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/config/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/config/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/config/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/config/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/storage/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/storage/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/storage/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/storage/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/storage/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/storage/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/service/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/service/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/service/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/service/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/network/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/network/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/network/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/network/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/network/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/network/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/network/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/network/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/network/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/netpol/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/netpol/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/netpol/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/escala/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/escala/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/escala/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/scaling/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/escala/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/scaling/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/escala/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/escala/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/scaling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/scaling/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/sched/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sched/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sched/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/sched/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/sched/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/sched/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sched/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sched/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/sched/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/rollout/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rollout/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rollout/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rollout/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/rollout/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rollout/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rollout/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rollout/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rollout/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/probes/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/probes/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/probes/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/probes/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/probes/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/probes/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/probes/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/probes/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/probes/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/nodefail/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/nodefail/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/nodefail/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/nodefail/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/nodefail/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/nodefail/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/nodefail/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/nodefail/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/nodefail/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/helm/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/helm/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/helm/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/helm/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/helm/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/helm/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/helm/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/helm/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/helm/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/observ/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/observ/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/observ/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/observ/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/observ/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/observ/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/observ/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/observ/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/observ/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/observ/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/kubeadm/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/kubeadm/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/kubeadm/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/kubeadm/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/kubeadm/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/kubeadm/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/kubeadm/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/kubeadm/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/kubeadm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/kubeadm/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/trouble/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/trouble/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/trouble/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/trouble/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/trouble/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/trouble/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/trouble/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/extend/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/extend/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/extend/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/rbac/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rbac/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rbac/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rbac/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/rbac/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rbac/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rbac/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rbac/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rbac/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/tudo/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/review/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/tudo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/tudo/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/review/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/review/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/tudo/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/review/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/tudo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/tudo/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/review/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/review/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/hardening/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/hardening/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/hardening/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/hardening/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/hardening/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/hardening/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/hardening/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/hardening/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/hardening/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/sistema/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sistema/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sistema/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/system/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/sistema/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/system/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sistema/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sistema/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/system/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/isolamento/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/isolation/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/isolation/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/isolation/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/supply/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/supply/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/supply/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/supply/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/supply/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/supply/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/supply/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/supply/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/supply/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/licao/runtime/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/runtime/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/runtime/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/runtime/"/>
   </url>
   <url>
-    <loc>https://andrentfs.github.io/kubernetes-visual/en/lesson/runtime/</loc>
+    <loc>https://thisisfeeder.github.io/kubernetes-visual/en/lesson/runtime/</loc>
     <lastmod>2026-11-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/runtime/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/runtime/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/runtime/"/>
   </url>
 </urlset>

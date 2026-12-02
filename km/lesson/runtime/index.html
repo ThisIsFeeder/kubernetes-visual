@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម — Kubernetes Visual</title>
+<meta name="description" content="ទោះបីការពារគ្រប់យ៉ាងក៏ដោយ ក៏អាចមានអ្វីមួយរអិលចូលបាន។ ការរកឃើញឥរិយាបថចម្លែក ការស៊ើបអង្កេតការវាយប្រហារ ការធ្វើឱ្យ container មិនអាចកែប្រែបាន និងការកត់ត្រាថាអ្នកណាធ្វើអ្វី។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/runtime/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម">
+<meta property="og:description" content="ទោះបីការពារគ្រប់យ៉ាងក៏ដោយ ក៏អាចមានអ្វីមួយរអិលចូលបាន។ ការរកឃើញឥរិយាបថចម្លែក ការស៊ើបអង្កេតការវាយប្រហារ ការធ្វើឱ្យ container មិនអាចកែប្រែបាន និងការកត់ត្រាថាអ្នកណាធ្វើអ្វី។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម">
+<meta name="twitter:description" content="ទោះបីការពារគ្រប់យ៉ាងក៏ដោយ ក៏អាចមានអ្វីមួយរអិលចូលបាន។ ការរកឃើញឥរិយាបថចម្លែក ការស៊ើបអង្កេតការវាយប្រហារ ការធ្វើឱ្យ container មិនអាចកែប្រែបាន និងការកត់ត្រាថាអ្នកណាធ្វើអ្វី។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម","description":"ទោះបីការពារគ្រប់យ៉ាងក៏ដោយ ក៏អាចមានអ្វីមួយរអិលចូលបាន។ ការរកឃើញឥរិយាបថចម្លែក ការស៊ើបអង្កេតការវាយប្រហារ ការធ្វើឱ្យ container មិនអាចកែប្រែបាន និងការកត់ត្រាថាអ្នកណាធ្វើអ្វី។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/runtime/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតខ្ពស់","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាពកម្រិតខ្ពស់ (CKS) · <a href="../../../en/lesson/runtime/" hreflang="en">English version</a></p>
+<h1>Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម</h1>
+<p class="lede">ទោះបីការពារគ្រប់យ៉ាងក៏ដោយ ក៏អាចមានអ្វីមួយរអិលចូលបាន។ ការរកឃើញឥរិយាបថចម្លែក ការស៊ើបអង្កេតការវាយប្រហារ ការធ្វើឱ្យ container មិនអាចកែប្រែបាន និងការកត់ត្រាថាអ្នកណាធ្វើអ្វី។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតខ្ពស់</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#runtime-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>រកឃើញឥរិយាបថចម្លែកដោយ Falco</li><li>ស្គាល់ការគំរាមកំហែងក្នុងគ្រប់ស្រទាប់</li><li>ស៊ើបអង្កេតដំណាក់កាលនៃការវាយប្រហារ</li><li>ធ្វើឱ្យ container មិនអាចកែប្រែបាន (immutable)</li><li>រៀបចំ និងអាន audit log</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>មានអ្នកបើក shell ក្នុង pod</h3>
+<p>អ្នកវាយប្រហារអាច kubectl exec ចូល pod api ហើយបើក shell។ ពីទីនោះពួកគេអាចអាន token របស់ ServiceAccount ទាញយកឧបករណ៍ និងស្វែងរកគោលដៅផ្សេងទៀត។</p>
+<p>គ្មាន firewall ណាមើលឃើញទេ៖ វាគ្រាន់តែជា process ថ្មីមួយក្នុង container ដែលកំពុងរត់ស្រាប់។</p>
+
+<pre><code>kubectl exec -it api -- sh</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Falco៖ ឃ្លាំមើលការហៅទៅ kernel</h3>
+<p>Falco រត់លើគ្រប់ node (ជាទូទៅជា DaemonSet) ហើយឃ្លាំមើល syscall របស់ container ទាំងអស់ដោយ eBPF។</p>
+<p>ច្បាប់ជា YAML៖ condition ពណ៌នាព្រឹត្តិការណ៍ output ជាសារ និង priority ជាកម្រិតធ្ងន់ធ្ងរ។ ច្បាប់ផ្ទាល់ខ្លួនរបស់អ្នកដាក់ក្នុង /etc/falco/falco_rules.local.yaml (ឬថត rules.d) ដោយមិនប៉ះពាល់ច្បាប់លំនាំដើម។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>ការជូនដំណឹង និងការឆ្លើយតប</h3>
+<p>ច្បាប់លំនាំដើម “Terminal shell in container” ដំណើរការ ហើយបង្ហាញ container, ពាក្យបញ្ជា និងព័ត៌មានលម្អិតរបស់ pod។ អាន alert ក្នុង log របស់ Falco៖ journalctl -u falco ឬ kubectl logs លើ pod Falco។</p>
+<p>ដោយមាន container ID, crictl ps --id &lt;id&gt; និង crictl inspect នាំទៅដល់ pod។ កិច្ចការប្រឡងច្រើនតែសុំឱ្យញែក ឬលុប pod ហើយសរសេរចម្លើយទៅឯកសារ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការផ្លាស់ប្តូរ output របស់ច្បាប់ (ឧទាហរណ៍ បន្ថែម %k8s.pod.name) គឺជាកិច្ចការទូទៅ។ ចាប់ផ្តើម Falco ឡើងវិញបន្ទាប់ពីកែ។</p>
+<pre><code>journalctl -u falco --since &quot;10 min ago&quot;</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>ការគំរាមកំហែងក្នុងគ្រប់ស្រទាប់</h3>
+<p>កម្មវិធីសិក្សាតម្រូវឱ្យអ្នករកឃើញការគំរាមកំហែងលើហេដ្ឋារចនាសម្ព័ន្ធ កម្មវិធី បណ្តាញ ទិន្នន័យ អ្នកប្រើប្រាស់ និង workload។ នីមួយៗទុកដានខុសគ្នា។</p>
+
+<table><thead><tr><th>ទីតាំង</th><th>សញ្ញាធម្មតា</th></tr></thead><tbody><tr><td>Workload</td><td>CPU ខ្ពស់ដោយគ្មានមូលហេតុ (miner)</td></tr><tr><td>បណ្តាញ</td><td>ការតភ្ជាប់ចេញដែលមិនរំពឹងទុក</td></tr><tr><td>ទិន្នន័យ</td><td>ការអាន /etc/shadow ឬ token</td></tr><tr><td>អ្នកប្រើប្រាស់</td><td>exec និង get secrets មិនធម្មតា (audit log)</td></tr><tr><td>ហេដ្ឋារចនាសម្ព័ន្ធ</td><td>Pod privileged ឬ hostPath /</td></tr></tbody></table></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>ការស៊ើបអង្កេតដំណាក់កាលនៃការវាយប្រហារ</h3>
+<p>ការវាយប្រហារដើរតាមដំណាក់កាល៖ initial access, execution, persistence, privilege escalation, lateral movement និងការលួចទិន្នន័យ។ MITRE ATT&amp;CK និង threat matrix របស់ Microsoft សម្រាប់ Kubernetes រៀបចំដំណាក់កាលទាំងនេះ។</p>
+<p>ដើម្បីសាងសង់ឡើងវិញនូវអ្វីដែលបានកើតឡើង ត្រូវប្រៀបធៀប Falco alert, log របស់ container និង audit log របស់ API server។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> រក្សាភស្តុតាងមុនលុប pod៖ log, describe និង alert។ ពេល pod បាត់ container ក៏បាត់ដែរ។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>Container ដែលមិនអាចកែប្រែបាន (immutable)</h3>
+<p>container immutable មិនអាចផ្លាស់ប្តូរបានបន្ទាប់ពីចាប់ផ្តើម៖ readOnlyRootFilesystem: true ហើយ emptyDir តែនៅកន្លែងដែលកម្មវិធីត្រូវសរសេរ (ដូចជា /tmp)។</p>
+<p>បញ្ចូលគ្នាជាមួយ runAsNonRoot, allowPrivilegeEscalation: false និង image ដែលគ្មាន shell។ អ្នកវាយប្រហារអាចចូលបាន ប៉ុន្តែមិនអាចសរសេរឧបករណ៍ ឬផ្លាស់ប្តូរកម្មវិធីបានទេ។</p>
+
+<pre><code>kubectl get pod api -o jsonpath='{.spec.containers[*].securityContext}'</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Audit log៖ អ្នកណាធ្វើអ្វី</h3>
+<p>API server អាចកត់ត្រារាល់សំណើ៖ អ្នកណាស្នើ សម្រាប់អ្វី នៅពេលណា និងមានលទ្ធផលអ្វី។ audit Policy កំណត់កម្រិតសម្រាប់ករណីនីមួយៗ៖ None, Metadata, Request ឬ RequestResponse។</p>
+<p>ច្បាប់ត្រូវបានអានតាមលំដាប់ ហើយច្បាប់ដែលត្រូវគ្នាមុនគេឈ្នះ។ សម្រាប់ Secrets ប្រើ Metadata៖ ការកត់ត្រា body នឹងសរសេរពាក្យសម្ងាត់ទៅក្នុង log។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>ការបើកសវនកម្ម</h3>
+<p>នៅលើ kube-apiserver៖ --audit-policy-file=/etc/kubernetes/audit/policy.yaml និង --audit-log-path=/var/log/kubernetes/audit/audit.log បូក --audit-log-maxage, --audit-log-maxbackup និង --audit-log-maxsize សម្រាប់ការបង្វិល log។</p>
+<p>static pod ត្រូវតែមើលឃើញ path ទាំងនោះ៖ បន្ថែម hostPath volume និង volumeMount សម្រាប់ policy និងថត log។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ភ្លេច volume? API server នឹងមិនចាប់ផ្តើមទេ។ ពិនិត្យដោយ crictl ps -a និង log ក្នុង /var/log/pods។</p>
+<pre><code>grep audit /etc/kubernetes/manifests/kube-apiserver.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · បញ្ហា</span>ការស្វែងរកអ្នកដែលធ្វើ</h3>
+<p>Secret មួយត្រូវបានលុប។ ជួរនីមួយៗនៃ audit.log ជា JSON៖ ស្វែងរក verb delete ជាមួយ resource secrets ហើយអាន user.username, sourceIPs និង requestReceivedTimestamp។</p>
+<p>ក្នុងករណីនេះគឺ ServiceAccount ci-bot ដែលមានសិទ្ធិច្រើនជាងតម្រូវការ។ ការជួសជុលស្ថិតនៅក្នុង RBAC។</p>
+
+<pre><code>grep '&quot;resource&quot;:&quot;secrets&quot;' /var/log/kubernetes/audit/audit.log | grep '&quot;verb&quot;:&quot;delete&quot;'</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ រកឃើញ រារាំង និងកត់ត្រា</h3>
+<p>ការការពារមិនដែលពេញលេញទេ។ ត្រូវប្រាកដថាអ្នកអាចមើលឃើញអ្វីដែលកើតឡើងក្នុង container និងអ្នកណាបានប៉ះ API។</p>
+
+<table><thead><tr><th>គោលដៅ</th><th>ឧបករណ៍</th></tr></thead><tbody><tr><td>ឥរិយាបថ</td><td>Falco (syscalls)</td></tr><tr><td>ការស៊ើបអង្កេត</td><td>alert + log + audit log</td></tr><tr><td>Immutability</td><td>readOnlyRootFilesystem, image គ្មាន shell</td></tr><tr><td>ដានលើ API</td><td>audit log (Policy + flag)</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#runtime-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/supply/" rel="prev">មេរៀនមុន: Supply chain៖ image, SBOM និងហត្ថលេខា</a></nav>
+</main>
+</body>
+</html>

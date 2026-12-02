@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup — Kubernetes Visual</title>
+<meta name="description" content="របៀបដែល Kubernetes ដឹងថាកម្មវិធីត្រៀមរួច នៅរស់ ឬគ្រាន់តែចាប់ផ្តើមយឺត។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/probes/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup">
+<meta property="og:description" content="របៀបដែល Kubernetes ដឹងថាកម្មវិធីត្រៀមរួច នៅរស់ ឬគ្រាន់តែចាប់ផ្តើមយឺត។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup">
+<meta name="twitter:description" content="របៀបដែល Kubernetes ដឹងថាកម្មវិធីត្រៀមរួច នៅរស់ ឬគ្រាន់តែចាប់ផ្តើមយឺត។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup","description":"របៀបដែល Kubernetes ដឹងថាកម្មវិធីត្រៀមរួច នៅរស់ ឬគ្រាន់តែចាប់ផ្តើមយឺត។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/probes/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/probes/" hreflang="en">English version</a></p>
+<h1>ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup</h1>
+<p class="lede">របៀបដែល Kubernetes ដឹងថាកម្មវិធីត្រៀមរួច នៅរស់ ឬគ្រាន់តែចាប់ផ្តើមយឺត។</p>
+<p class="chips"><span>11 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#probes-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>បែងចែកការកំពុងរត់ ពីការមានសុខភាពល្អ</li><li>ប្រើ readiness ដើម្បីគ្រប់គ្រង traffic</li><li>ប្រើ liveness ដើម្បីចាប់ផ្តើមឡើងវិញនូវអ្វីដែលគាំង</li><li>ការពារកម្មវិធីយឺតដោយ startup probe</li><li>ជៀសវាង probe ដែលធ្វើឱ្យអ្វីៗទាំងអស់ដួល</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>កំពុងរត់ មិនមែនមានន័យថាមានសុខភាពល្អទេ</h3>
+<p>API Pod ពីរកំពុងបម្រើហាង។ សម្រាប់ Kubernetes container “ល្អ” ដរាបណា process របស់វាកំពុងរត់។</p>
+<p>ប៉ុន្តែ process អាចកំពុងរត់ ហើយនៅតែបម្រើមិនបាន៖ នៅកំពុងផ្ទុក គ្មានការតភ្ជាប់មូលដ្ឋានទិន្នន័យ ឬគាំង។ cluster ខ្លួនឯងមិនអាចដឹងទេ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Kubernetes ដឹងតែអ្វីដែលអ្នកបង្រៀនវា។ Probe គឺជាសំណួរដែលអ្នកបង្រៀន kubelet ឱ្យសួរ។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>traffic មកដល់ឆាប់ពេក</h3>
+<p>Pod ថ្មីទើបតែចាប់ផ្តើម។ វាត្រូវការប្រហែល 20 វិនាទីដើម្បីអានការកំណត់ និងបើកការតភ្ជាប់មូលដ្ឋានទិន្នន័យ។</p>
+<p>ប៉ុន្តែភ្លាមៗដែល container ឡើង Service ចាប់ផ្តើមបញ្ជូនអតិថិជនទៅវា។ អ្នកណាដែលធ្លាក់មកលើ Pod នោះក្នុង 20 វិនាទីទាំងនោះ ទទួលបានកំហុស។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើគ្មាន readiness probe ទេ “container កំពុងរត់” ត្រូវបានរាប់ជា “ត្រៀមរួចបម្រើ” ទៅហើយ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>Probe៖ សំណួរដែលសួរម្តងហើយម្តងទៀត</h3>
+<p>Probe គឺជាការត្រួតពិនិត្យដែល kubelet រត់លើ container នីមួយៗ រាល់ពេលមួយៗ (រៀងរាល់ 10 វិនាទីតាមលំនាំដើម)។</p>
+<p>វាមានបួនប្រភេទ៖ ការហៅ HTTP (ដូចជា GET /healthz ដែលត្រូវតែឆ្លើយជាមួយកូដចន្លោះ 200 ដល់ 399) ការតភ្ជាប់ TCP ទៅ port ពាក្យបញ្ជាដែលរត់ក្នុង container ឬការហៅ gRPC។</p>
+<p class="nt good"><b>គួរដឹង:</b> ការកំណត់ដែលប្រើច្រើនបំផុត៖ initialDelaySeconds (រង់ចាំយូរប៉ុណ្ណាមុនការត្រួតពិនិត្យដំបូង) periodSeconds (ញឹកញាប់ប៉ុណ្ណា) timeoutSeconds (រង់ចាំចម្លើយយូរប៉ុណ្ណា) និង failureThreshold (បរាជ័យជាប់គ្នាប៉ុន្មានដងរាប់ជា “បរាជ័យ” លំនាំដើម 3)។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>Readiness៖ “តើអ្នកអាចទទួលអតិថិជនបានទេ?”</h3>
+<p>readiness probe ឆ្លើយសំណួរតែមួយ៖ តើ Pod នេះអាចទទួល traffic បានហើយឬនៅ?</p>
+<p>ខណៈចម្លើយជា “មិនទាន់” Pod នៅក្រៅ endpoint របស់ Service។ វានៅតែរត់ គ្រាន់តែមិនទទួលអតិថិជន។ គ្មានអ្វីត្រូវបានចាប់ផ្តើមឡើងវិញទេ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Readiness គ្រប់គ្រង traffic មិនមែនជីវិតរបស់ Pod ទេ។ បរាជ័យ៖ ចេញពី Service។ ជាប់៖ ចូល Service។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · ដំណោះស្រាយ</span>ជាប់ probe ចូលរួមក្នុង Service</h3>
+<p>បន្ទាប់ពី 20 វិនាទី /healthz របស់ Pod ថ្មីឆ្លើយ 200។ kubelet សម្គាល់ Pod ថា Ready ហើយ Service ចាប់ផ្តើមបញ្ជូនអតិថិជនមកវា។</p>
+<p>Readiness នៅតែរត់បន្តទៀត។ បើ Pod បាត់មូលដ្ឋានទិន្នន័យនៅពាក់កណ្តាលថ្ងៃ វាចេញពីបញ្ជីម្តងទៀតរហូតដល់ជាសះស្បើយ ដូចដែលអ្នកបានឃើញក្នុងមេរៀន Service។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 6 · បញ្ហា</span>Pod ដែលគាំងជាអចិន្ត្រៃយ៍</h3>
+<p>bug មួយធ្វើឱ្យ Pod មួយធ្លាក់ចូល deadlock៖ ពីរផ្នែកនៃកម្មវិធីរង់ចាំគ្នាជារៀងរហូត។ process នៅរស់ ប៉ុន្តែវាមិនឆ្លើយអ្វីទៀតទេ។</p>
+<p>Readiness ដក Pod ចេញពី Service ដែលការពារអតិថិជន។ ប៉ុន្តែវានៅទីនោះ ទំនេរ ប្រើ memory និងកន្លែង replica ហើយមិនត្រឡប់មកវិញដោយខ្លួនឯងទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> Readiness មិនចាប់ផ្តើមអ្វីឡើងវិញទេ។ Pod ដែលគាំងដែលមានតែ readiness នៅក្រៅសេវាជារៀងរហូត។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>Liveness៖ “តើអ្នកនៅរស់ទេ?”</h3>
+<p>liveness probe សួរអ្វីផ្សេង៖ តើ container នេះនៅធ្វើការឬទេ? បើបរាជ័យ 3 ដងជាប់គ្នា kubelet សម្លាប់ container ហើយចាប់ផ្តើមវាម្តងទៀត ក្នុង Pod តែមួយ។</p>
+<p>ពីរបីវិនាទីក្រោយមក Pod ដែលចាប់ផ្តើមឡើងវិញជាប់ readiness ហើយចូល Service វិញ។ ជួរ RESTARTS ក្នុង kubectl get pods បង្ហាញថារឿងនេះកើតឡើងប៉ុន្មានដង។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Liveness ចាប់ផ្តើម container ឡើងវិញ។ ប្រើវាសម្រាប់ស្ថានភាពដែលកម្មវិធីចេញមិនរួចដោយខ្លួនឯង ដូចជា deadlock។</p>
+<pre><code>kubectl get pods -w</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>កម្មវិធីយឺតដែលចាប់ផ្តើមមិនបាន</h3>
+<p>សេវារបាយការណ៍ Java មួយចំណាយ 90 វិនាទីដើម្បីចាប់ផ្តើម។ liveness របស់វាចាប់ផ្តើមត្រួតពិនិត្យនៅ 10 វិនាទី បរាជ័យ 3 ដង ហើយ kubelet ចាប់ផ្តើម container ឡើងវិញមុនវាបញ្ចប់ការផ្ទុក។</p>
+<p>នេះកើតឡើងម្តងហើយម្តងទៀតរហូត។ Pod ចុងក្រោយនៅក្នុង CrashLoopBackOff៖ Kubernetes រង់ចាំយូរជាងមុនរវាងការព្យាយាម (10 s, 20 s, 40 s… រហូតដល់ 5 នាទី)។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> CrashLoopBackOff គឺជារោគសញ្ញា មិនមែនមូលហេតុទេ។ kubectl describe pod និង kubectl logs --previous បង្ហាញអ្វីដែលបានកើតឡើងមុនការចាប់ផ្តើមឡើងវិញនីមួយៗ។</p>
+<pre><code>kubectl describe pod reports</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>Startup probe៖ ការអត់ធ្មត់នៅបន្ទាត់ចាប់ផ្តើម</h3>
+<p>startup probe ដោះស្រាយបញ្ហានេះ។ រហូតដល់វាជាប់ liveness និង readiness ត្រូវបានបិទ។</p>
+<p>ជាមួយ failureThreshold: 30 និង periodSeconds: 10 កម្មវិធីមានរហូតដល់ 300 វិនាទីដើម្បីចាប់ផ្តើម។ ពេល startup ជាប់ វាចេញទៅម្ខាង ហើយពីរផ្សេងទៀតទទួលបន្ត។</p>
+<p class="nt good"><b>គួរដឹង:</b> តាមរបៀបនេះអ្នកទទួលបាន liveness លឿន និងតឹងរ៉ឹងសម្រាប់ការប្រើប្រចាំថ្ងៃ ដោយមិនសម្លាប់កម្មវិធីខណៈវានៅកំពុងចាប់ផ្តើម។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ probe ដែលធ្វើឱ្យអ្វីៗទាំងអស់ដួល</h3>
+<p>មានអ្នកម្នាក់ធ្វើឱ្យ liveness របស់ API ពិនិត្យមូលដ្ឋានទិន្នន័យផងដែរ។ ស្តាប់ទៅដូចប្រុងប្រយ័ត្ន ប៉ុន្តែមូលដ្ឋានទិន្នន័យដាច់មួយនាទី ហើយ liveness ទាំងអស់បរាជ័យក្នុងពេលតែមួយ។</p>
+<p>លទ្ធផល៖ kubelet ចាប់ផ្តើម API Pod ទាំងអស់ឡើងវិញជាមួយគ្នា។ ពេលមូលដ្ឋានទិន្នន័យត្រឡប់មកវិញ API ទាំងមូលនៅកំពុងចាប់ផ្តើម ហើយហាងដាច់យូរជាងមូលដ្ឋានទិន្នន័យខ្លួនឯងទៅទៀត។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> Liveness គួរត្រួតពិនិត្យតែ process ខ្លួនវាប៉ុណ្ណោះ។ ភាពពឹងផ្អែកខាងក្រៅ (មូលដ្ឋានទិន្នន័យ API ផ្សេងទៀត) ស្ថិតក្នុង readiness ឬមិនត្រូវដាក់ទាល់តែសោះ។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ សំណួរបី ប្រតិកម្មបី</h3>
+<p>ប្រើទាំងបីជាមួយគ្នា៖ startup សម្រាប់កម្មវិធីយឺត readiness ជានិច្ច liveness ដោយប្រុងប្រយ័ត្ន។</p>
+<p class="nt good"><b>គួរដឹង:</b> Probe ចេញក្នុងការប្រឡងច្រើន៖ ចាំ httpGet, tcpSocket និង exec ឱ្យចេះ ហើយប្រើ kubectl explain pod.spec.containers.livenessProbe ពេលភ្លេច field។</p>
+<table><thead><tr><th>Probe</th><th>សំណួរ</th><th>បើវាបរាជ័យ…</th></tr></thead><tbody><tr><td>startup</td><td>ចាប់ផ្តើមរួចហើយឬនៅ?</td><td>ចាប់ផ្តើមឡើងវិញ៖ ទប់ពីរផ្សេងទៀត</td></tr><tr><td>readiness</td><td>អាចទទួលអតិថិជនបានទេ?</td><td>ចេញពី Service</td></tr><tr><td>liveness</td><td>នៅរស់ទេ?</td><td>ចាប់ផ្តើម container ឡើងវិញ</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#probes-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/rollout/" rel="prev">មេរៀនមុន: ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់</a><a href="../../../km/lesson/nodefail/" rel="next">មេរៀនបន្ទាប់: ពេល node ដាច់</a></nav>
+</main>
+</body>
+</html>

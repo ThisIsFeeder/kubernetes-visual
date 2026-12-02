@@ -6,26 +6,26 @@
 <title>Container images — Kubernetes Visual</title>
 <meta name="description" content="How an image is built in layers, published, and kept small and safe. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/images/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/images/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Container images">
 <meta property="og:description" content="How an image is built in layers, published, and kept small and safe.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Container images">
 <meta name="twitter:description" content="How an image is built in layers, published, and kept small and safe.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Container images","description":"How an image is built in layers, published, and kept small and safe.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/images/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Container images","description":"How an image is built in layers, published, and kept small and safe.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/images/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../licao/images/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../km/lesson/images/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>Container images</h1>
 <p class="lede">How an image is built in layers, published, and kept small and safe.</p>
 <p class="chips"><span>10 min</span><span>Beginner</span><span>9 steps</span></p>
@@ -58,9 +58,9 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </section>
 <section class="st"><h3><span>Step 2 · Concept</span>The Dockerfile, line by line</h3>
 <p>FROM picks the base image. WORKDIR sets the working folder. COPY brings files from your computer. RUN executes a command during the build, like installing dependencies.</p>
-<p>CMD (or ENTRYPOINT) says what to run when the container starts. docker build -t loja/api:1.0 . puts it all into an image with a name and tag.</p>
+<p>CMD (or ENTRYPOINT) says what to run when the container starts. docker build -t shop/api:1.0 . puts it all into an image with a name and tag.</p>
 <p class="nt good"><b>Good to know:</b> Tools like podman and buildah use the same Dockerfile, without needing Docker.</p>
-<pre><code>docker build -t loja/api:1.0 .</code></pre></section>
+<pre><code>docker build -t shop/api:1.0 .</code></pre></section>
 <section class="st"><h3><span>Step 3 · Concept</span>Cache: only redo what changed</h3>
 <p>On rebuild, unchanged layers come from the cache. If only the code changed, only the last layer (COPY . .) is redone: the build takes seconds.</p>
 <p>That’s why order matters: what rarely changes (dependencies) goes on top; what always changes (code), last.</p>
@@ -71,9 +71,9 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt warn"><b>Watch out:</b> A changed layer invalidates every layer after it.</p></section>
 <section class="st"><h3><span>Step 5 · Solution</span>Publishing to the registry</h3>
 <p>docker push sends the image to a registry (Docker Hub, GHCR, ECR, Harbor). Cluster nodes pull from there when a pod needs it.</p>
-<p>The full name includes the registry: registry.loja.com/api:1.0. Without an address, the default is Docker Hub.</p>
+<p>The full name includes the registry: registry.shop.com/api:1.0. Without an address, the default is Docker Hub.</p>
 
-<pre><code>docker push registry.loja.com/api:1.0</code></pre></section>
+<pre><code>docker push registry.shop.com/api:1.0</code></pre></section>
 <section class="st"><h3><span>Step 6 · Concept</span>Multi-stage: build big, ship small</h3>
 <p>Compiling needs heavy tools; running doesn’t. A multi-stage Dockerfile has several FROMs: the first stage compiles, the last copies only the result (COPY --from=build).</p>
 <p>The final image is tens of MB instead of hundreds: it pulls faster and gives an attacker less to work with.</p>

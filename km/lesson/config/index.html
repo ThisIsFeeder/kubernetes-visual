@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConfigMaps, Secrets និង SecurityContext — Kubernetes Visual</title>
+<meta name="description" content="ដកការកំណត់ និងពាក្យសម្ងាត់ចេញពី image ហើយដំណើរការ container ដោយមានសិទ្ធិតិចបំផុត។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/config/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ConfigMaps, Secrets និង SecurityContext">
+<meta property="og:description" content="ដកការកំណត់ និងពាក្យសម្ងាត់ចេញពី image ហើយដំណើរការ container ដោយមានសិទ្ធិតិចបំផុត។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ConfigMaps, Secrets និង SecurityContext">
+<meta name="twitter:description" content="ដកការកំណត់ និងពាក្យសម្ងាត់ចេញពី image ហើយដំណើរការ container ដោយមានសិទ្ធិតិចបំផុត។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ConfigMaps, Secrets និង SecurityContext","description":"ដកការកំណត់ និងពាក្យសម្ងាត់ចេញពី image ហើយដំណើរការ container ដោយមានសិទ្ធិតិចបំផុត។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/config/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/config/" hreflang="en">English version</a></p>
+<h1>ConfigMaps, Secrets និង SecurityContext</h1>
+<p class="lede">ដកការកំណត់ និងពាក្យសម្ងាត់ចេញពី image ហើយដំណើរការ container ដោយមានសិទ្ធិតិចបំផុត។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#config-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>បំបែកការកំណត់ចេញពី image ដោយប្រើ ConfigMap</li><li>ជ្រើសរើសរវាង environment variable និង file</li><li>រក្សាពាក្យសម្ងាត់នៅក្នុង Secrets</li><li>ដំណើរការ container ដោយគ្មាន root</li><li>ទប់ស្កាត់ pod មិនសុវត្ថិភាពដោយប្រើ Pod Security</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បញ្ហា</span>ការកំណត់ជាប់នៅក្នុង image</h3>
+<p>អាសយដ្ឋាន database ត្រូវបានសរសេរដោយផ្ទាល់ក្នុងកូដ API៖ DB_HOST=prod-db។ ដើម្បីដំណើរការ API ដូចគ្នានៅ staging ក្រុមការងារត្រូវ build image មួយទៀត។</p>
+<p>មាន image មួយសម្រាប់ម្ដងៗក្នុងមួយបរិស្ថានគឺយឺត និងមានហានិភ័យ៖ image ដែលអ្នកបានសាកល្បង មិនមែនជា image ដែលទៅ production ទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ច្បាប់សម្រាប់កម្មវិធីទំនើប៖ image ដូចគ្នានៅគ្រប់ទីកន្លែង មានតែការកំណត់ប៉ុណ្ណោះដែលផ្លាស់ប្តូរ។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · ដំណោះស្រាយ</span>ConfigMap៖ ការកំណត់នៅក្រៅ image</h3>
+<p>ConfigMap គឺជា object របស់ Kubernetes ដែលផ្ទុកគូ key-value ឬឯកសារ config ទាំងមូល ដូចជា DB_HOST=db។</p>
+<p>Pods អាន ConfigMap ពេលវាចាប់ផ្តើម។ សម្រាប់បរិស្ថានផ្សេង គ្រាន់តែប្រើ ConfigMap ផ្សេងដែលមានឈ្មោះដូចគ្នានៅ namespace ផ្សេង ហើយ image នៅដដែល។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ConfigMaps គឺសម្រាប់ទិន្នន័យដែលមិនសម្ងាត់។ កំណត់ត្រឹម 1 MiB ក្នុងមួយ object។</p>
+<pre><code>kubectl create configmap shop-config --from-literal=DB_HOST=db</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>វិធីពីរដើម្បីបញ្ជូន៖ variable ឬ file</h3>
+<p>ជា environment variable៖ env ជាមួយ valueFrom.configMapKeyRef (មួយ key) ឬ envFrom (គ្រប់ key ក្នុងពេលតែមួយ)។</p>
+<p>ជា file៖ configMap volume ដែល mount ក្នុងថតមួយ ឧទាហរណ៍ /etc/config។ រាល់ key ក្លាយជា file មួយនៅក្នុងនោះ។</p>
+<p class="nt good"><b>គួរដឹង:</b> ប្រើ env សម្រាប់តម្លៃខ្លីៗ (port, URL) និងប្រើ volume សម្រាប់ file ទាំងមូល (nginx.conf, application.yaml)។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ តើអ្នកណាឃើញការផ្លាស់ប្តូរ?</h3>
+<p>អ្នកបានផ្លាស់ប្តូរ ConfigMap។ pod ដែលទទួលវាជា volume ឃើញ file ថ្មីក្នុងរយៈពេលប្រហែលមួយនាទី ដោយខ្លួនឯង។</p>
+<p>pod ដែលទទួលវាជា environment variable រក្សាតម្លៃចាស់៖ variable ត្រូវបានអានតែពេល container ចាប់ផ្តើមប៉ុណ្ណោះ។ វាត្រូវការចាប់ផ្តើមឡើងវិញ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការ mount ដែលប្រើ subPath ក៏មិនធ្វើបច្ចុប្បន្នភាពដោយខ្លួនឯងដែរ។ ពេលមិនប្រាកដ ប្រើ kubectl rollout restart។</p>
+<pre><code>kubectl rollout restart deployment/api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · ដំណោះស្រាយ</span>Secret៖ សម្រាប់ពាក្យសម្ងាត់ និង key</h3>
+<p>ពាក្យសម្ងាត់ token និងវិញ្ញាបនបត្រ ត្រូវដាក់ក្នុង Secret។ វាដំណើរការស្ទើរតែដូច ConfigMap៖ env ឬ volume។</p>
+<p>ភាពខុសគ្នាស្ថិតនៅក្នុងការគ្រប់គ្រង៖ RBAC អាចកំណត់ថាអ្នកណាអាន Secrets បាន, kubelet រក្សា Secret volumes ក្នុងអង្គចងចាំ (tmpfs) នៅលើ node ហើយវាអាចអ៊ិនគ្រីបក្នុង etcd។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> តាមលំនាំដើម តម្លៃគ្រាន់តែជា base64។ echo … | base64 -d បង្ហាញពាក្យសម្ងាត់។ វាមិនមែនជាការអ៊ិនគ្រីបទេ។</p>
+<pre><code>kubectl create secret generic db-cred --from-literal=password=s3nh4</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>ប្រភេទនៃ Secret</h3>
+<p>Opaque គឺជាប្រភេទទូទៅ សម្រាប់ key-value ណាមួយ។ kubernetes.io/tls ផ្ទុកវិញ្ញាបនបត្រ និង key (ប្រើដោយ Ingress សម្រាប់ HTTPS)។</p>
+<p>kubernetes.io/dockerconfigjson ផ្ទុកការចូលគណនី private registry។ pod ប្រើ Secret នោះក្នុង imagePullSecrets ដើម្បីអាចទាញ image បាន។</p>
+
+<table><thead><tr><th>ប្រភេទ</th><th>របៀបបង្កើត</th></tr></thead><tbody><tr><td>Opaque</td><td>create secret generic</td></tr><tr><td>TLS</td><td>create secret tls</td></tr><tr><td>Registry</td><td>create secret docker-registry</td></tr></tbody></table>
+<pre><code>kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · បញ្ហា</span>container ដែលដំណើរការជា root</h3>
+<p>តាមលំនាំដើម image ជាច្រើនដំណើរការជា root (user 0)។ ប្រសិនបើនរណាម្នាក់ជ្រៀតចូលកម្មវិធីតាមរយៈចំណុចខ្សោយ ពួកគេចាប់ផ្តើមដោយមានសិទ្ធិអតិបរមានៅក្នុង container។</p>
+<p>បូករួមជាមួយកំហុសផ្សេងទៀត (ថត node ដែល mount, container ដែលមាន privileged) អ្នកវាយប្រហារអាចចូលដល់ node ផ្ទាល់។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> root ក្នុង container គឺខ្វះជំហានមួយតិចទៀត រវាងចំណុចខ្សោយរបស់កម្មវិធី និងការគ្រប់គ្រងម៉ាស៊ីន។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>SecurityContext៖ ដំណើរការដោយមានសិទ្ធិតិចជាង</h3>
+<p>securityContext កំណត់របៀបដែល container ដំណើរការ។ runAsNonRoot: true បដិសេធមិនចាប់ផ្តើមជា root; runAsUser: 1000 ជ្រើសរើស user។</p>
+<p>readOnlyRootFilesystem: true ទប់ស្កាត់ការសរសេរលើថាសរបស់ container ហើយ allowPrivilegeEscalation: false បញ្ឈប់វាមិនឱ្យទទួលបានសិទ្ធិច្រើនជាងមុនក្រោយចាប់ផ្តើម។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> securityContext អាចដាក់លើ pod (អនុវត្តចំពោះគ្រប់ container) ឬលើ container នីមួយៗ (ត្រួតលើរបស់ pod)។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>Capabilities៖ សិទ្ធិម្តងមួយៗ</h3>
+<p>ក្នុង Linux សិទ្ធិរបស់ root ត្រូវបានបំបែកជា capabilities៖ បើក port ក្រោម 1024 ប្តូរបណ្តាញ ប្តូរម្ចាស់ file…</p>
+<p>វិធីសុវត្ថិភាពបំផុតគឺ capabilities.drop: [&quot;ALL&quot;] ហើយបន្ថែមត្រឡប់មកវិញតែអ្វីដែលចាំបាច់ ដូចជា add: [&quot;NET_BIND_SERVICE&quot;] ដើម្បីស្តាប់លើ port 80។</p>
+<p class="nt good"><b>គួរដឹង:</b> privileged: true បើកគ្រប់ capability និងស្ទើរតែអ្វីៗទាំងអស់នៅលើ node។ ជៀសវាងវា លើកលែងតែ agent ប្រព័ន្ធជាក់លាក់ខ្លាំង។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>Pod Security៖ អ្នកយាមទ្វារនៃ namespace</h3>
+<p>ដើម្បីកុំឱ្យពឹងផ្អែកលើក្រុមនីមួយៗចាំ securityContext, Pod Security admission controller អនុវត្តច្បាប់តាម namespace។</p>
+<p>ជាមួយ label pod-security.kubernetes.io/enforce=restricted, API server បដិសេធ pods ដែលដំណើរការជា root ស្នើសុំសិទ្ធិពិសេស ឬមិន drop capabilities។</p>
+
+<table><thead><tr><th>កម្រិត</th><th>អ្វីដែលត្រូវការ</th></tr></thead><tbody><tr><td>privileged</td><td>គ្មានអ្វីទេ អនុញ្ញាតទាំងអស់</td></tr><tr><td>baseline</td><td>ទប់ស្កាត់ចំណុចគ្រោះថ្នាក់បំផុត</td></tr><tr><td>restricted</td><td>អនុវត្តតាមការអនុវត្តល្អបំផុតទាំងស្រុង</td></tr></tbody></table>
+<pre><code>kubectl label ns shop pod-security.kubernetes.io/enforce=restricted</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ ការកំណត់រចនាសម្ព័ន្ធ និងសុវត្ថិភាពរបស់ pod</h3>
+<p>image ដូចគ្នានៅគ្រប់ទីកន្លែង អ្វីដែលផ្លាស់ប្តូរមកពី ConfigMaps និង Secrets ហើយ container ដំណើរការដោយមានសិទ្ធិតិចបំផុត។</p>
+
+<table><thead><tr><th>ធនធាន</th><th>សម្រាប់អ្វី</th></tr></thead><tbody><tr><td>ConfigMap</td><td>ការកំណត់ធម្មតា</td></tr><tr><td>Secret</td><td>ពាក្យសម្ងាត់ token វិញ្ញាបនបត្រ</td></tr><tr><td>securityContext</td><td>User សិទ្ធិ ថាស</td></tr><tr><td>Pod Security</td><td>ច្បាប់តាម namespace</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#config-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/workloads/" rel="prev">មេរៀនមុន: Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត</a><a href="../../../km/lesson/storage/" rel="next">មេរៀនបន្ទាប់: Storage៖ volumes, PV, PVC និង StorageClass</a></nav>
+</main>
+</body>
+</html>

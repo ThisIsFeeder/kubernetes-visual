@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pod និង Deployment — Kubernetes Visual</title>
+<meta name="description" content="ផ្នែកតូចបំផុតនៃ Kubernetes ហេតុអ្វីវាអាចបោះចោលបាន និងរបៀបដែល cluster រក្សាច្បាប់ចម្លងឱ្យនៅរស់។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/pods/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Pod និង Deployment">
+<meta property="og:description" content="ផ្នែកតូចបំផុតនៃ Kubernetes ហេតុអ្វីវាអាចបោះចោលបាន និងរបៀបដែល cluster រក្សាច្បាប់ចម្លងឱ្យនៅរស់។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pod និង Deployment">
+<meta name="twitter:description" content="ផ្នែកតូចបំផុតនៃ Kubernetes ហេតុអ្វីវាអាចបោះចោលបាន និងរបៀបដែល cluster រក្សាច្បាប់ចម្លងឱ្យនៅរស់។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pod និង Deployment","description":"ផ្នែកតូចបំផុតនៃ Kubernetes ហេតុអ្វីវាអាចបោះចោលបាន និងរបៀបដែល cluster រក្សាច្បាប់ចម្លងឱ្យនៅរស់។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/pods/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"កម្រិតដំបូង","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/pods/" hreflang="en">English version</a></p>
+<h1>Pod និង Deployment</h1>
+<p class="lede">ផ្នែកតូចបំផុតនៃ Kubernetes ហេតុអ្វីវាអាចបោះចោលបាន និងរបៀបដែល cluster រក្សាច្បាប់ចម្លងឱ្យនៅរស់។</p>
+<p class="chips"><span>11 នាទី</span><span>កម្រិតដំបូង</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#pods-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ដឹងថា pod ជាអ្វី</li><li>ដឹងថាពេលណាគួរដាក់ container ក្នុង pod តែមួយ</li><li>យល់ពីមូលហេតុដែល pod អាចបោះចោលបាន</li><li>ប្រើ Deployment ដើម្បីរក្សាច្បាប់ចម្លងឱ្យនៅរស់</li><li>មើល cluster ស្តារឡើងវិញពីម៉ាស៊ីនដែលបាត់</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · គំនិតគោល</span>Pod៖ ផ្នែកតូចបំផុតរបស់ Kubernetes</h3>
+<p>Kubernetes មិនរត់ container ទទេទេ។ វាហ៊ុំព័ទ្ធ container ក្នុង pod ដែលមានអាសយដ្ឋាន IP ផ្ទាល់ខ្លួន ហើយជាឯកតាដែល cluster ចាប់ផ្តើម ផ្លាស់ទី និងបញ្ឈប់។</p>
+<p>pod ប្រៀបដូចជាសំបកសណ្តែក៖ សំបកតូចមួយដែលមានគ្រាប់សណ្តែកមួយឬច្រើននៅខាងក្នុង។ ភាគច្រើន pod មាន container តែមួយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> container គឺជាកម្មវិធីដែលវេចខ្ចប់រួច។ pod គឺជាផ្ទះល្វែងដែលវារស់នៅក្នុង cluster ដោយមានអាសយដ្ឋាននិងធនធានផ្ទាល់ខ្លួន។</p>
+<pre><code>kubectl run api --image=shop/api:1.0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Container ពីរ pod តែមួយ</h3>
+<p>ពេលខ្លះ container ពីរត្រូវរស់នៅជាប់គ្នា។ ឧទាហរណ៍៖ API សរសេរ log ទៅឯកសារ ហើយ container ទីពីរអានឯកសារនោះ រួចផ្ញើ log ទៅប្រព័ន្ធតាមដាន។</p>
+<p>container នៅក្នុង pod តែមួយចែករំលែកអាសយដ្ឋាន (ពួកវានិយាយគ្នាតាម localhost) ហើយអាចចែករំលែកថតមួយ ហៅថា volume។ អ្នកជំនួយនោះហៅថា sidecar ដូចរទេះតូចដែលភ្ជាប់នឹងម៉ូតូ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>ពេលណាដាក់ជាក្រុម ពេលណាបំបែក</h3>
+<p>ច្បាប់ទូទៅ៖ ដាក់ container ពីរក្នុង pod តែមួយ លុះត្រាតែពួកវាត្រូវកើត ធំ និងស្លាប់ជាមួយគ្នា។</p>
+<p>គេហទំព័រនិងមូលដ្ឋានទិន្នន័យមិនដូច្នោះទេ។ គេហទំព័រត្រូវការច្បាប់ចម្លង 3 ពេលមានអ្នកចូលច្រើន ចំណែកមូលដ្ឋានទិន្នន័យត្រូវការតែមួយ។ ប្រសិនបើពួកវាចែក pod គ្នា រាល់ច្បាប់ចម្លងគេហទំព័រនឹងអូសមូលដ្ឋានទិន្នន័យមកជាមួយ។ ដូច្នេះពួកវារស់នៅក្នុង pod ផ្សេងគ្នា។</p>
+<p class="nt good"><b>គួរដឹង:</b> ពេលមានសង្ស័យ សូមបំបែក។ pod ដាច់ដោយឡែករីកធំ ធ្វើបច្ចុប្បន្នភាព និងបរាជ័យដោយឯករាជ្យ។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · បញ្ហា</span>pod អាចបោះចោលបាន</h3>
+<p>node បានចាប់ផ្តើមឡើងវិញដើម្បីធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ ហើយ API pod ក៏ស្លាប់ជាមួយ។ វាមិនត្រឡប់មកវិញដោយខ្លួនឯងទេ៖ pod ដែលបង្កើតដោយដៃគ្មាននរណាថែរក្សាទេ។</p>
+<p>Kubernetes មិនព្យាយាមជួសជុល pod ដែលស្លាប់ទេ។ វាចូលចិត្តបោះវាចោល ហើយបង្កើតមួយថ្មី។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> កុំទុកទិន្នន័យសំខាន់ៗតែក្នុង pod ប៉ុណ្ណោះ។ ពេល pod បាត់ អ្វីៗនៅខាងក្នុងក៏បាត់ជាមួយ។</p>
+<pre><code>kubectl get pods</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>ហ្វូងគោ មិនមែនសត្វចិញ្ចឹមទេ</h3>
+<p>ប្រសិនបើឆ្មារបស់អ្នកឈឺ អ្នកនាំវាទៅពេទ្យសត្វ៖ វាមានតែមួយគត់។ ក្នុងហ្វូងមួយពាន់ សត្វនីមួយៗត្រូវបានចាត់ទុកថាជំនួសបាន។ Kubernetes ចាត់ទុក pod ដូចជាហ្វូងសត្វ។</p>
+<p>pod ជំនួសកើតមកជាមួយឈ្មោះផ្សេង និងអាសយដ្ឋាន IP ផ្សេង (ពី 10.1.0.12 ទៅ 10.1.0.47)។ ដូច្នេះគ្មានអ្វីគួរពឹងផ្អែកលើអាសយដ្ឋានរបស់ pod ណាមួយជាក់លាក់ទេ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> pod មកហើយទៅ។ អ្វីដែលនៅស្ថិតស្ថេរគឺការពិពណ៌នាអំពីអ្វីដែលអ្នកចង់បាន មិនមែនខ្លួន pod ទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>Deployment៖ បទបញ្ជាដែលសរសេរជាលាយលក្ខណ៍អក្សរ</h3>
+<p>ជំនួសឱ្យការបង្កើត pod ដោយដៃ អ្នកសរសេរ Deployment៖ ឯកសារ YAML (ទម្រង់អត្ថបទសាមញ្ញ) ដែលនិយាយថា “ខ្ញុំចង់បានច្បាប់ចម្លង 3 នៃ image shop/api:1.0”។</p>
+<p>អ្នកផ្ញើឯកសារដោយ kubectl apply។ API server ពិនិត្យវា ហើយសរសេរបទបញ្ជាទៅក្នុង etcd។ មិនទាន់មាន pod ណាទេ ប៉ុន្តែបំណងត្រូវបានកត់ត្រាទុក។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Deployment គឺជារូបមន្តដែលមានបរិមាណ។ វាមិនមែនជា pod ទេ៖ វាធានាថា pod មានវត្តមាន។</p>
+<pre><code>kubectl apply -f deployment.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>ច្បាប់ចម្លងចែកខ្លួនចេញ</h3>
+<p>Deployment បង្កើត ReplicaSet ដែលជាអ្នករាប់ ដែលមានតួនាទីតែមួយគឺរក្សាចំនួនច្បាប់ចម្លងឱ្យត្រឹមត្រូវ។ ReplicaSet បង្កើត pod 3 ហើយ scheduler ដាក់មួយៗលើ node ផ្សេងគ្នា។</p>
+<p>ការចែកខ្លួនចេញគឺដោយចេតនា៖ ប្រសិនបើម៉ាស៊ីនមួយដាច់ ច្បាប់ចម្លងផ្សេងទៀតនៅតែបម្រើបាន។</p>
+<p class="nt good"><b>គួរដឹង:</b> ច្បាប់ចម្លងរបស់ pod ហៅថា replica។ សម្រាប់អ្វីដែលសំខាន់ ប្រើយ៉ាងហោចណាស់ 2៖ 3 គឺទូទៅបំផុត។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>pod មួយបរាជ័យ</h3>
+<p>bug មួយធ្វើឱ្យ API ប្រើអង្គចងចាំច្រើនពេក។ node សម្លាប់ container ដើម្បីការពារអ្នកជិតខាង ហើយនៅលើ dashboard វាបង្ហាញជា OOMKilled ដែលមានន័យថា “ត្រូវបានសម្លាប់ព្រោះអស់អង្គចងចាំ”។</p>
+<p>controller របស់ ReplicaSet កត់សម្គាល់ភ្លាមៗ៖ desired គឺ 3 ចំណែក actual ឥឡូវគឺ 2។</p>
+
+<pre><code>kubectl get deploy api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>pod ជំនួសលេចឡើងដោយខ្លួនឯង</h3>
+<p>ReplicaSet បង្កើត pod ថ្មី scheduler ជ្រើស node ហើយក្នុងរយៈពេលប៉ុន្មានវិនាទី ចំនួនត្រឡប់ទៅ 3 វិញ។</p>
+<p>គ្មាននរណាត្រូវបានដាស់ទេ គ្មាន script ណារត់ទេ។ នេះហៅថា self-healing (ព្យាបាលខ្លួនឯង)។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អ្នកមិនដែលនិយាយថា “ចាប់ផ្តើម pod នោះឡើងវិញ” ទេ។ អ្នកនិយាយថា “ខ្ញុំចង់បាន 3” ហើយប្រព័ន្ធដេញតាមលេខនោះ។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · បញ្ហា</span>ចុះបើម៉ាស៊ីនទាំងមូលស្លាប់?</h3>
+<p>node-3 មានបញ្ហាផ្នែករឹង ហើយឈប់ឆ្លើយតប។ kubelet របស់វាលែងផ្ញើដំណឹង ហើយ control plane កំណត់ស្ថានភាព node ថា NotReady។</p>
+<p>Kubernetes រង់ចាំបន្តិច ប្រហែល 5 នាទីតាមលំនាំដើម ព្រោះវាអាចគ្រាន់តែជាបញ្ហាបណ្តាញរយៈពេលខ្លី។ បន្ទាប់ពីនោះ វាបោះបង់ pod របស់ node នោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុងអំឡុងពេលរង់ចាំនោះ កម្មវិធីរត់ខ្វះច្បាប់ចម្លងមួយ។ នោះហើយជាមូលហេតុដែល replica បន្ថែមមានសារៈសំខាន់។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · ដំណោះស្រាយ</span>pod ផ្លាស់ទីលំនៅ</h3>
+<p>ReplicaSet បង្កើត pod ជំនួស ហើយ scheduler ដាក់វាលើ node ដែលមានសុខភាពល្អ គឺ node-1។ actual ត្រូវនឹង desired ម្តងទៀត។</p>
+<p>ពេល node-3 ត្រឡប់មកវិញ វាគ្រាន់តែទទួលបាន pod ថ្មីនៅពេលអនាគត។ មិនចាំបាច់ “ផ្លាស់ត្រឡប់” អ្វីទេ។</p>
+
+<pre><code>kubectl get pods -o wide</code></pre></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ Pod, ReplicaSet និង Deployment</h3>
+<p>ប្រចាំថ្ងៃ អ្នកសរសេរតែ Deployment ប៉ុណ្ណោះ។ ReplicaSet និង pod ត្រូវបានបង្កើតពីវា។</p>
+<p class="nt good"><b>គួរដឹង:</b> មូលដ្ឋានទិន្នន័យ និងកម្មវិធីផ្សេងទៀតដែលរក្សាទុកទិន្នន័យ ប្រើញាតិរបស់ Deployment គឺ StatefulSet ដែលផ្តល់ឈ្មោះនិង disk ថេរដល់ច្បាប់ចម្លងនីមួយៗ។</p>
+<table><thead><tr><th>Object</th><th>វាជាអ្វី</th><th>បើវាបាត់…</th></tr></thead><tbody><tr><td>Pod</td><td>ផ្ទះសម្រាប់ container 1+ ដែលមាន IP</td><td>មិនត្រឡប់មកវិញ</td></tr><tr><td>ReplicaSet</td><td>អ្នករាប់ច្បាប់ចម្លង</td><td>Deployment បង្កើតវាឡើងវិញ</td></tr><tr><td>Deployment</td><td>បទបញ្ជា៖ image + បរិមាណ</td><td>នៅតែត្រូវបានរក្សាទុកក្នុង etcd</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#pods-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/images/" rel="prev">មេរៀនមុន: Container image</a><a href="../../../km/lesson/workloads/" rel="next">មេរៀនបន្ទាប់: Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត</a></nav>
+</main>
+</body>
+</html>

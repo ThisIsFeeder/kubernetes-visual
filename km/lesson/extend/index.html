@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator — Kubernetes Visual</title>
+<meta name="description" content="Kubernetes គឺជា platform៖ plugin សម្រាប់ runtime បណ្តាញ និងឌីស្កី ព្រមទាំងប្រភេទ object ថ្មីដែលមាន controller ផ្ទាល់ខ្លួន។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator">
+<meta property="og:description" content="Kubernetes គឺជា platform៖ plugin សម្រាប់ runtime បណ្តាញ និងឌីស្កី ព្រមទាំងប្រភេទ object ថ្មីដែលមាន controller ផ្ទាល់ខ្លួន។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator">
+<meta name="twitter:description" content="Kubernetes គឺជា platform៖ plugin សម្រាប់ runtime បណ្តាញ និងឌីស្កី ព្រមទាំងប្រភេទ object ថ្មីដែលមាន controller ផ្ទាល់ខ្លួន។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator","description":"Kubernetes គឺជា platform៖ plugin សម្រាប់ runtime បណ្តាញ និងឌីស្កី ព្រមទាំងប្រភេទ object ថ្មីដែលមាន controller ផ្ទាល់ខ្លួន។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការគ្រប់គ្រង cluster · <a href="../../../en/lesson/extend/" hreflang="en">English version</a></p>
+<h1>ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator</h1>
+<p class="lede">Kubernetes គឺជា platform៖ plugin សម្រាប់ runtime បណ្តាញ និងឌីស្កី ព្រមទាំងប្រភេទ object ថ្មីដែលមាន controller ផ្ទាល់ខ្លួន។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#extend-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ស្គាល់ interface CRI, CNI និង CSI</li><li>យល់ថា CRD ជាអ្វី</li><li>យល់ពីលំនាំ Operator</li><li>ដំឡើង និងស្វែងយល់ operator</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>រន្ធស្តង់ដារបី</h3>
+<p>kubelet មិនដឹងវិធីដំណើរការ container ភ្ជាប់បណ្តាញ ឬបង្កើតឌីស្កីដោយខ្លួនឯងទេ។ វានិយាយជាមួយ plugin តាម interface ស្តង់ដារបី។</p>
+<p>CRI សម្រាប់ container runtime, CNI សម្រាប់បណ្តាញ pod, CSI សម្រាប់ការផ្ទុកទិន្នន័យ។ plugin ណាដែលធ្វើតាម interface សុទ្ធតែសមស្រប។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> វាដូចរន្ធភ្លើងលើជញ្ជាំង៖ Kubernetes កំណត់រូបរាង ហើយអ្នកលក់នីមួយៗធ្វើ plug របស់ខ្លួន។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>CRI៖ container runtime</h3>
+<p>Container Runtime Interface។ kubelet និយាយថា “បង្កើត container នេះ” ហើយ runtime ធ្វើវា៖ containerd និង CRI-O គឺជារឿងធម្មតាបំផុត។</p>
+<p>នៅលើ node crictl និយាយត្រង់ទៅ runtime តាម CRI៖ ps, logs, images, inspect។ មានប្រយោជន៍ពេល kubectl ជួយមិនបាន។</p>
+<p class="nt good"><b>គួរដឹង:</b> Docker Engine មិននិយាយ CRI ដោយផ្ទាល់ទេ៖ តាំងពី 1.24 Kubernetes ប្រើ containerd ឬ CRI-O។</p>
+<pre><code>crictl ps</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>CSI៖ driver ឌីស្កី</h3>
+<p>Container Storage Interface។ អ្នកផ្តល់ការផ្ទុកទិន្នន័យនីមួយៗ (EBS លើ AWS, Persistent Disk លើ GCP, Ceph…) បោះពុម្ពផ្សាយ CSI driver។</p>
+<p>StorageClass ដាក់ឈ្មោះ driver ក្នុង field provisioner របស់វា ហើយ driver បង្កើត ភ្ជាប់ និងពង្រីកឌីស្កី។</p>
+
+<pre><code>kubectl get csidrivers</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>CNI៖ បណ្តាញ ម្តងទៀត</h3>
+<p>Container Network Interface ដែលអ្នកបានជួបក្នុងមេរៀនបណ្តាញ។ នៅពេល pod កើតឡើង runtime ហៅ CNI plugin ដើម្បីផ្តល់ IP និងភ្ជាប់វាទៅបណ្តាញ។</p>
+<p>config ស្ថិតក្នុង /etc/cni/net.d ចំណែក binary ក្នុង /opt/cni/bin។</p>
+
+<pre><code>ls /etc/cni/net.d</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>CRD៖ បង្រៀន Kubernetes ប្រភេទថ្មី</h3>
+<p>CustomResourceDefinition បន្ថែមប្រភេទថ្មីទៅ API ដូចជា Database។ ពេលអនុវត្តរួច API server ទទួលយក object នៃប្រភេទនោះ ហើយ kubectl ស្គាល់វា។</p>
+<p>CRD កំណត់ឈ្មោះ group (ដូចជា shop.com/v1) និង schema នៃ field។</p>
+
+<pre><code>kubectl apply -f database-crd.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>object នៃប្រភេទថ្មី</h3>
+<p>ឥឡូវអ្នកបង្កើត Database ឈ្មោះ shop-db ជាមួយ replicas: 3 និង storage: 20Gi។ វាត្រូវបានរក្សាទុកក្នុង etcd ដូច object ផ្សេងទៀតដែរ។</p>
+<p>ប៉ុន្តែដោយខ្លួនវាមិនមានអ្វីកើតឡើងទេ៖ គ្មាន pod កើតឡើងសោះ។ CRD គ្រាន់តែបង្រៀនទម្រង់ ខ្វះអ្វីមួយដែលចេះធ្វើសកម្មភាព។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> CRD ដែលគ្មាន controller គ្រាន់តែជាទម្រង់ដែលបានរក្សាទុក។</p>
+<pre><code>kubectl get databases</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Operator៖ អ្នកជំនាញស្វ័យប្រវត្តិ</h3>
+<p>Operator គឺជា controller ដែលតាមដាន object នៃប្រភេទថ្មី ហើយធ្វើការងារ៖ វាឃើញ shop-db ហើយបង្កើត StatefulSet, Service, PVC រៀបចំ replica និង backup។</p>
+<p>វាជា reconciliation loop ដូចគ្នានឹង controller ដែលភ្ជាប់មកស្រាប់ ជាមួយចំណេះដឹងរបស់អ្នកជំនាញ (ឧទាហរណ៍ DBA) ដែលសរសេរជាកូដ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> CRD + controller = Operator។ អ្នកប្រកាស “ខ្ញុំចង់បាន database ដែលមាន 3 replica” ហើយវាដោះស្រាយផ្នែកដែលនៅសល់។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>ការដំឡើង operator</h3>
+<p>Operator ជាធម្មតាមកជា Helm chart ឬ manifest ដែលមានស្រាប់ ដែលដំឡើង CRD និង operator pod រួមគ្នា។</p>
+<p>ឧទាហរណ៍ទូទៅ៖ cert-manager (វិញ្ញាបនបត្រ TLS), Prometheus Operator (ការតាមដាន) operator របស់ database ដូចជា CloudNativePG។</p>
+
+<pre><code>helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set crds.enabled=true</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>ការស្វែងយល់ CRD ក្នុង cluster</h3>
+<p>kubectl get crd រាយប្រភេទថ្មី។ kubectl api-resources បង្ហាញគ្រប់ប្រភេទ ទាំងដែលភ្ជាប់មកស្រាប់ និងផ្ទាល់ខ្លួន ជាមួយឈ្មោះខ្លី និង group។</p>
+<p>kubectl explain ក៏ដំណើរការជាមួយ CRD ដែលមាន schema ដែរ៖ kubectl explain certificate.spec។</p>
+
+<pre><code>kubectl get crd | grep cert-manager</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ របៀបដែល Kubernetes លូតលាស់</h3>
+<p>interface ស្តង់ដារអនុញ្ញាតឱ្យអ្នកប្តូរ runtime បណ្តាញ និងឌីស្កី។ CRD និង Operator អនុញ្ញាតឱ្យ API ខ្លួនឯងលូតលាស់។</p>
+
+<table><thead><tr><th>Piece</th><th>តួនាទី</th></tr></thead><tbody><tr><td>CRI</td><td>ដំណើរការ container</td></tr><tr><td>CNI</td><td>បណ្តាញ pod</td></tr><tr><td>CSI</td><td>ឌីស្កី</td></tr><tr><td>CRD</td><td>ប្រភេទថ្មីក្នុង API</td></tr><tr><td>Operator</td><td>Controller សម្រាប់ប្រភេទថ្មី</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#extend-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/trouble/" rel="prev">មេរៀនមុន: ការដោះស្រាយបញ្ហា Cluster</a><a href="../../../km/lesson/rbac/" rel="next">មេរៀនបន្ទាប់: សុវត្ថិភាព និង RBAC</a></nav>
+</main>
+</body>
+</html>

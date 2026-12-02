@@ -1,7 +1,7 @@
-// Utilitários compartilhados dos testes E2E.
-// Testes herméticos: nada sai para a internet. A JetBrains Mono (Google Fonts no site) é servida
-// do pacote @fontsource/jetbrains-mono, para que as medidas de layout usem a mesma fonte do usuário
-// (com a fonte de reserva, o cabeçalho cabia no teste e sobrepunha no Mac). Outras requisições: vazias.
+// Shared utilities for the E2E tests.
+// Hermetic tests: nothing goes out to the internet. JetBrains Mono (Google Fonts on the site) is served
+// from the @fontsource/jetbrains-mono package, so layout measurements use the same font as the user
+// (with the fallback font, the header fit in the test but overlapped on the Mac). Other requests: empty.
 import { readFileSync } from 'node:fs';
 const FD = 'node_modules/@fontsource/jetbrains-mono/files/';
 const WEIGHTS = [400, 500, 700, 800];
@@ -15,7 +15,7 @@ export async function hermetic(page) {
     return r.fulfill({ status: 200, body: '' });
   });
 }
-export async function open(page, hash = 'intro-1', lang = 'pt') {
+export async function open(page, hash = 'intro-1', lang = 'en') {
   await hermetic(page);
   await page.addInitScript(l => { try { localStorage.setItem('k8s-lang', l); } catch {} }, lang);
   const errors = [];

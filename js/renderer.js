@@ -1,11 +1,11 @@
 /* Kubernetes Visual — js/renderer.js
-   Motor de desenho: blocos, slabs, setas, pacotes, câmera e layout sem sobreposição.
-   Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
-   que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
+   Drawing engine: blocks, slabs, arrows, packets, camera and overlap-free layout.
+   Classic script (not a module): top-level declarations are shared across the js/*.js files,
+   which must be loaded in this order: geometry → content → renderer → ui. */
 /* ---------- renderer ---------- */
 const sv=$('#sv'),bg=$('#bg'),fg=$('#fg'),lk=$('#lk'),pk=$('#pk'),live=new Map();
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-// "Animar mesmo assim": quem tem movimento reduzido no sistema pode ligar as animações do diagrama (salvo no navegador)
+// "Animate anyway": users with reduced motion in their system can turn on the diagram animations (saved in the browser)
 const MOTION_ON=()=>{try{return localStorage.getItem('k8s-motion')==='on'}catch(e){return false}};
 const RM={get matches(){return RMQ.matches&&!MOTION_ON()}};
 document.documentElement.classList.toggle('motion-on',MOTION_ON());
@@ -65,22 +65,22 @@ function route(p,q,by,sc){const bl=sc.e.filter(e=>e.t==='block'),sl=sc.e.filter(
 function drawLinks(){if(!lastScene)return;const{sc,by}=lastScene;let a='';const seenL=new Set(),F=[];
  (sc.l||[]).forEach(([p,q,dd])=>{if(!by[p]||!by[q])return;const[x,y,d]=route(p,q,by,sc);if(seenL.has(x+'>'+y))return;seenL.add(x+'>'+y);a+=`<path d="${d}" class="lnk ${dd||''}" ${dd?'':'marker-end="url(#arw)"'}/>`});
  (sc.f||[]).forEach(([p,q,n,k])=>{if(!by[p]||!by[q])return;k=k||'';const[x,y,d]=route(p,q,by,sc),key=x+'>'+y+k;if(seenL.has(key))return;seenL.add(key);a+=`<path d="${d}" class="lnk ${k}" ${k==='hc'?'':'marker-end="url(#arw)"'}/>`;
-  // health check responde conforme o alvo: morto/congelado não responde; com selo de erro responde "não"; senão "sim"
+  // health check answers according to the target: dead/frozen does not answer; with an error badge answers "no"; otherwise "yes"
   const T=by[q],ans=k!=='hc'?'':T.st==='dead'?'none':(T.b&&T.b[1]==='bad')?'no':'yes';F.push({d,n,k,ans})});
  lk.innerHTML=a;pkStop();pk.innerHTML='';lk.style.opacity=1;pk.style.opacity=0;
  if(RM.matches){F.forEach(f=>{const P=pkPath(f.d),L=P.getTotalLength(),end=pkEnd(f.k,L);for(let i=0;i<f.n;i++){const pt=P.getPointAtLength(end*(i+.5)/f.n),g=pkEl(f.k);g.classList.add('pkst');g.setAttribute('transform',`translate(${f1(pt.x)},${f1(pt.y)})`)}});pk.style.opacity=1}
  else{lk.querySelectorAll('path.lnk:not(.d):not(.hc)').forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition=`stroke-dashoffset .55s cubic-bezier(.4,0,.2,1) ${i*70}ms`;p.getBoundingClientRect();p.style.strokeDashoffset=0});const n=lk.querySelectorAll('path').length;pkStart(F);setTimeout(()=>{pk.style.opacity=1},Math.min(1200,n*70+420))}
  if(paused)sv.pauseAnimations()}
-/* ---------- tráfego: pacotes em velocidade constante, chegada com anel, health check vai e volta ----------
-   Um laço (requestAnimationFrame) anda cada pacote N px/s pela seta, qualquer que seja o comprimento dela.
-   Pacotes nascem continuamente (taxa = densidade ÷ tempo de viagem), param antes da ponta da seta e, ao chegar,
-   deixam um anel verde (ou um estouro vermelho com X, nos fluxos de erro). Health checks (hc) vão vazados,
-   "processam" um instante no destino e voltam preenchidos. Pausa com o botão Pausar, fora da tela e com a aba oculta. */
+/* ---------- traffic: constant-speed packets, arrival ring, health check goes and returns ----------
+   One loop (requestAnimationFrame) moves each packet N px/s along the arrow, whatever its length.
+   Packets spawn continuously (rate = density ÷ travel time), stop before the arrow tip and, on arrival,
+   leave a green ring (or a red burst with an X, on error flows). Health checks (hc) travel hollow,
+   "process" for a moment at the destination and come back filled. Pauses with the Pause button, off-screen and when the tab is hidden. */
 const PSPD={req:125,heavy:80,hc:165,bad:115},PK={fl:[],ps:[],raf:0,last:0,vis:true};
 const pkShape=k=>k==='heavy'?'<rect x="-5.5" y="-5.5" width="11" height="11" rx="2" class="pk"/>':k==='bad'?'<circle r="6" class="pk bad"/><path d="M-2.5-2.5l5 5M2.5-2.5l-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>':k==='hc'?'<circle r="6" class="pk hc"/>':'<circle r="5.5" class="pk"/>';
 function pkEl(k){const g=document.createElementNS(NS,'g');g.setAttribute('class','pkt '+(k||'req'));g.innerHTML=pkShape(k);pk.appendChild(g);return g}
 function pkPath(d){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','pkp');pk.appendChild(p);return p}
-const pkEnd=(k,L)=>Math.max(8,L-(k==='hc'?7:14));                 // para antes da ponta da seta
+const pkEnd=(k,L)=>Math.max(8,L-(k==='hc'?7:14));                 // stops before the arrow tip
 function pkStop(){cancelAnimationFrame(PK.raf);PK.raf=0;PK.fl=[];PK.ps=[]}
 function pkStart(F){pkStop();PK.fl=F.map(f=>{const P=pkPath(f.d),L=P.getTotalLength(),end=pkEnd(f.k,L),sp=PSPD[f.k||'req'];return{...f,P,end,sp,rate:f.n/(end/sp),acc:Math.random()}});
  PK.fl.forEach(f=>{for(let i=0;i<f.n;i++)PK.ps.push({f,d:f.end*(i+Math.random()*.4)/f.n,back:false,hold:0,el:pkEl(f.k)})});

@@ -1,26 +1,26 @@
-# ADR-007 — Licença: MIT para o código, CC BY 4.0 para o conteúdo
+# ADR-007 — License: MIT for the code, CC BY 4.0 for the content
 
-- **Status:** aceito e implementado (decisão do autor, publicado em 27/11/2026)
-- **Data:** 27/11/2026
-- **Contexto do plano:** `docs/IMPLEMENTATION_PLAN.md`, Fase 1 (F7)
+- **Status:** accepted and implemented (author's decision, published on 11/27/2026)
+- **Date:** 11/27/2026
+- **Plan context:** `docs/IMPLEMENTATION_PLAN.md`, Phase 1 (F7)
 
-## Contexto
+## Context
 
-O repositório não tinha licença. Sem ela, ninguém pode legalmente reutilizar, adaptar ou contribuir com o projeto, mesmo sendo público. O projeto mistura dois tipos de material: **código** (motor isométrico, terminal simulado, testes, Docker) e **conteúdo didático** (textos das lições, legendas, dicas de prova, cenas e mapas de certificação).
+The repository had no license. Without one, nobody can legally reuse, adapt, or contribute to the project, even though it is public. The project mixes two kinds of material: **code** (isometric engine, simulated terminal, tests, Docker) and **educational content** (lesson texts, captions, exam tips, scenes, and certification maps).
 
-## Decisão
+## Decision
 
-- **Código: MIT** ([`LICENSE`](../../LICENSE)). Permissiva e curta, compatível com uso em empresas e cursos.
-- **Conteúdo: CC BY 4.0** ([`LICENSE-CONTENT.md`](../../LICENSE-CONTENT.md)). Permite copiar e adaptar as lições, inclusive comercialmente, desde que o autor seja citado.
-- O `LICENSE-CONTENT.md` lista o que é conteúdo (`i18n/`, cenas e mapas em `data/`) e o que é código.
-- Aviso de marca: Kubernetes® é marca registrada da The Linux Foundation; CKA, CKAD e CKS são certificações da CNCF / The Linux Foundation; o projeto é independente.
+- **Code: MIT** ([`LICENSE`](../../LICENSE)). Permissive and short, compatible with use in companies and courses.
+- **Content: CC BY 4.0** ([`LICENSE-CONTENT.md`](../../LICENSE-CONTENT.md)). Allows copying and adapting the lessons, including commercially, as long as the author is credited.
+- `LICENSE-CONTENT.md` lists what is content (`i18n/`, scenes and maps in `data/`) and what is code.
+- Trademark notice: Kubernetes® is a registered trademark of The Linux Foundation; CKA, CKAD, and CKS are certifications of the CNCF / The Linux Foundation; the project is independent.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Apache-2.0 para o código:** traz concessão explícita de patentes, mas é mais longa; para um site educacional estático, a MIT basta.
-- **Uma licença só para tudo:** licenças de software não se encaixam bem em texto didático, e a CC BY 4.0 não é recomendada para código.
+- **Apache-2.0 for the code:** brings an explicit patent grant, but is longer; for a static educational site, MIT is enough.
+- **A single license for everything:** software licenses do not fit educational text well, and CC BY 4.0 is not recommended for code.
 
-## Consequências
+## Consequences
 
-- Contribuições entram sob as mesmas licenças (ver `CONTRIBUTING.md`).
-- Quem reutilizar o conteúdo precisa dar crédito ao autor.
+- Contributions come in under the same licenses (see `CONTRIBUTING.md`).
+- Anyone reusing the content must credit the author.

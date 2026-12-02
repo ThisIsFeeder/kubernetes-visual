@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetworkPolicy — Kubernetes Visual</title>
+<meta name="description" content="តាមលំនាំដើម រាល់ pod និយាយជាមួយ pod ទាំងអស់។ NetworkPolicy គឺជា firewall រវាងពួកវា។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="NetworkPolicy">
+<meta property="og:description" content="តាមលំនាំដើម រាល់ pod និយាយជាមួយ pod ទាំងអស់។ NetworkPolicy គឺជា firewall រវាងពួកវា។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NetworkPolicy">
+<meta name="twitter:description" content="តាមលំនាំដើម រាល់ pod និយាយជាមួយ pod ទាំងអស់។ NetworkPolicy គឺជា firewall រវាងពួកវា។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NetworkPolicy","description":"តាមលំនាំដើម រាល់ pod និយាយជាមួយ pod ទាំងអស់។ NetworkPolicy គឺជា firewall រវាងពួកវា។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/netpol/" hreflang="en">English version</a></p>
+<h1>NetworkPolicy</h1>
+<p class="lede">តាមលំនាំដើម រាល់ pod និយាយជាមួយ pod ទាំងអស់។ NetworkPolicy គឺជា firewall រវាងពួកវា។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#netpol-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>មើលឃើញហានិភ័យនៃ “អ្វីៗបើកចំហ”</li><li>យល់ពីរបៀបដែល policy ជ្រើស pod</li><li>អនុវត្ត default deny ហើយបើកតែអ្វីដែលចាំបាច់</li><li>ប្រើ namespaceSelector និង port</li><li>ជៀសវាងការច្រឡំ AND និង OR</li><li>កុំធ្វើឱ្យ DNS ខូចដោយ egress</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>បើគ្មាន policy អ្នកណាក៏ចូលដល់ database បាន</h3>
+<p>database នៅក្នុង namespace data។ គេហទំព័រនៅក្នុង shop។ ហើយ pod សាកល្បងដែលភ្លេចចោលនៅក្នុង test។</p>
+<p>បើគ្មាន NetworkPolicy ពួកវាទាំងអស់អាចតភ្ជាប់ទៅ database រួមទាំង pod សាកល្បងផង។ បើវាត្រូវបានគេលួចចូល អ្នកវាយប្រហារនៅឆ្ងាយតែមួយជំហានពីទិន្នន័យ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> គំរូបណ្តាញរបស់ Kubernetes គឺ “អ្វីៗនិយាយជាមួយអ្វីៗទាំងអស់”។ ការញែកដាច់គឺជាការងាររបស់អ្នក។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>អ្វីដែល NetworkPolicy ធ្វើ</h3>
+<p>NetworkPolicy ជ្រើស pod ដោយ podSelector ហើយប្រាប់ថាចរាចរណ៍អ្វីដែលពួកវាអាចទទួល (ingress) ឬផ្ញើ (egress)។</p>
+<p>ភ្លាមៗដែល pod ត្រូវបានជ្រើសដោយ ingress policy ណាមួយ ចរាចរណ៍ចូលណាដែលមិនត្រូវបានអនុញ្ញាតត្រូវបានទប់ស្កាត់។ Pod ដែលមិនត្រូវបានជ្រើសនៅតែបើកចំហ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> CNI ជាអ្នកអនុវត្តច្បាប់។ ជាមួយ CNI ដែលគ្មានការគាំទ្រ (ដូចជា Flannel ធម្មតា) policy ត្រូវបានទទួលយក ហើយត្រូវបានមិនអើពើតែប៉ុណ្ណោះ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>Default deny៖ បិទអ្វីៗទាំងអស់</h3>
+<p>policy ដំបូងជាធម្មតាសាមញ្ញបំផុត៖ podSelector: {} (រាល់ pod ក្នុង namespace) ជាមួយ policyTypes: [Ingress] ហើយគ្មានច្បាប់។</p>
+<p>លទ្ធផល៖ គ្មាននរណាចូលទៅក្នុង pod ណាមួយក្នុង namespace data ទេ។ សូម្បីតែគេហទំព័រ។ ឥឡូវអ្នកបើកតែអ្វីដែលចាំបាច់។</p>
+
+<pre><code>kubectl apply -f deny-all.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>បើកតែសម្រាប់អ្នកដែលត្រូវការ</h3>
+<p>policy ទីពីរជ្រើស database (podSelector: app=db) ហើយក្នុង ingress.from អនុញ្ញាត pod ដែលមាន app=web។</p>
+<p>Policy បូកបញ្ចូលគ្នា៖ អ្វីដែល policy ណាមួយអនុញ្ញាត នោះឆ្លងកាត់។ គេហទំព័រនិយាយជាមួយ database ម្តងទៀត; pod សាកល្បងនៅតែត្រូវបានទប់ស្កាត់។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Policy មានតែអនុញ្ញាត មិនដែលបដិសេធទេ។ ការទប់ស្កាត់មកពី pod ត្រូវបានជ្រើស; ច្បាប់បើកករណីលើកលែង។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>ការអនុញ្ញាតតាម namespace</h3>
+<p>podSelector តែម្នាក់ឯងក្នុង from មើលតែ namespace របស់ policy ខ្លួនឯងប៉ុណ្ណោះ។ ដោយសារគេហទំព័រនៅក្នុង shop អ្នកត្រូវការ namespaceSelector។</p>
+<p>Namespace ទទួលបាន label ស្វ័យប្រវត្តិ kubernetes.io/metadata.name។ namespaceSelector ជាមួយ kubernetes.io/metadata.name: shop អនុញ្ញាត pod របស់ namespace នោះ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>បើកតែ port ត្រឹមត្រូវ</h3>
+<p>ក្នុង ports អ្នកកំណត់ប្រូតូកូល និង port៖ TCP 5432 សម្រាប់ PostgreSQL។ port ផ្សេងទៀតរបស់ pod នៅតែបិទ សូម្បីតែសម្រាប់អ្នកដែលត្រូវបានអនុញ្ញាត។</p>
+<p>នោះកម្រិតការខូចខាតបើគេហទំព័រត្រូវបានលួចចូល៖ អ្នកវាយប្រហារអាចទៅដល់ database បានតែលើ port របស់ database ប៉ុណ្ណោះ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 7 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ អន្ទាក់ AND និង OR</h3>
+<p>ក្នុងធាតុតែមួយនៃ from, namespaceSelector និង podSelector ជាមួយគ្នាមានន័យថា AND៖ pod ដែលមាន app=web ក្នុង namespace shop។</p>
+<p>ក្នុងធាតុពីរដាច់ពីគ្នា (ដោយសញ្ញា - ពីរ) ពួកវាមានន័យថា OR៖ pod ណាក៏បានក្នុង namespace shop ឬ pod ណាដែលមាន app=web ក្នុង namespace ណាក៏បាន។ ពេលនោះ pod web ក្នុង namespace test ចូលបាន។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> សញ្ញា - បន្ថែមមួយក្នុង YAML ផ្លាស់ប្តូរច្បាប់ទាំងស្រុង។ ពិនិត្យដោយ kubectl describe networkpolicy។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>Egress៖ កុំភ្លេច DNS</h3>
+<p>egress policy បែប default-deny ក្នុង namespace shop ទប់ស្កាត់អ្វីៗទាំងអស់ដែលចេញពី pod រួមទាំងសំណួរទៅ CoreDNS។</p>
+<p>គេហទំព័រមិនអាចរក IP របស់ database ឃើញទេ។ កំហុសមើលទៅដូចបញ្ហាឈ្មោះ (“could not resolve”) មិនមែនដូច firewall ទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> រាល់ egress policy ដែលរឹតបន្តឹងត្រូវតែអនុញ្ញាត UDP និង TCP លើ port 53 ទៅ kube-system។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>ការសាកល្បង policy</h3>
+<p>អនុញ្ញាត DNS (port 53) និង database (5432) ក្នុង egress របស់គេហទំព័រ ហើយសាកល្បងពីក្នុង pod៖ kubectl exec web -- nc -zv -w 2 db.data 5432។</p>
+<p>ការតភ្ជាប់ដែលត្រូវបានទប់ស្កាត់ដោយ NetworkPolicy ជាធម្មតាមិនបង្ហាញកំហុសភ្លាមៗទេ៖ វា timeout។ ដូច្នេះតែងតែប្រើ timeout ខ្លីពេលសាកល្បង។</p>
+
+<pre><code>kubectl exec web -- nc -zv -w 2 db.data 5432</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ សាងសង់ firewall សម្រាប់ pod</h3>
+<p>បិទអ្វីៗទាំងអស់ដោយ default deny បន្ទាប់មកបើកតែអ្វីដែលចាំបាច់ ក្នុងទិសដៅទាំងពីរ។</p>
+
+<table><thead><tr><th>Field</th><th>សម្រាប់អ្វី</th></tr></thead><tbody><tr><td>podSelector</td><td>pod ណាដែលច្បាប់ការពារ</td></tr><tr><td>policyTypes</td><td>Ingress, Egress ឬទាំងពីរ</td></tr><tr><td>from / to</td><td>អ្នកណាអាចនិយាយ</td></tr><tr><td>namespaceSelector</td><td>ច្រោះតាម namespace</td></tr><tr><td>ports</td><td>ប្រូតូកូល និង port</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#netpol-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/network/" rel="prev">មេរៀនមុន: បណ្តាញ cluster៖ CNI, Service និង CoreDNS</a><a href="../../../km/lesson/scaling/" rel="next">មេរៀនបន្ទាប់: Autoscaling</a></nav>
+</main>
+</body>
+</html>

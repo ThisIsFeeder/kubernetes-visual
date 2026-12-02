@@ -6,26 +6,26 @@
 <title>Extensions: CRI, CNI, CSI, CRDs and Operators — Kubernetes Visual</title>
 <meta name="description" content="Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/extend/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/extend/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Extensions: CRI, CNI, CSI, CRDs and Operators">
 <meta property="og:description" content="Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Extensions: CRI, CNI, CSI, CRDs and Operators">
 <meta name="twitter:description" content="Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Extensions: CRI, CNI, CSI, CRDs and Operators","description":"Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/extend/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Extensions: CRI, CNI, CSI, CRDs and Operators","description":"Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/extend/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Cluster administration · <a href="../../../licao/extend/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Cluster administration · <a href="../../../km/lesson/extend/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>Extensions: CRI, CNI, CSI, CRDs and Operators</h1>
 <p class="lede">Kubernetes is a platform: runtime, network and disk plugins, and new object types with their own controllers.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
@@ -73,16 +73,16 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <pre><code>ls /etc/cni/net.d</code></pre></section>
 <section class="st"><h3><span>Step 5 · Concept</span>CRD: teaching Kubernetes a new type</h3>
 <p>A CustomResourceDefinition adds a new type to the API, like Database. Once applied, the API server accepts objects of that type and kubectl knows about them.</p>
-<p>The CRD defines the name, the group (like loja.com/v1) and the fields’ schema.</p>
+<p>The CRD defines the name, the group (like shop.com/v1) and the fields’ schema.</p>
 
 <pre><code>kubectl apply -f database-crd.yaml</code></pre></section>
 <section class="st"><h3><span>Step 6 · Concept</span>An object of the new type</h3>
-<p>Now you create a Database called loja-db with replicas: 3 and storage: 20Gi. It’s stored in etcd like any other object.</p>
+<p>Now you create a Database called shop-db with replicas: 3 and storage: 20Gi. It’s stored in etcd like any other object.</p>
 <p>But on its own, nothing happens: no pod is born. The CRD only taught the format; something that knows how to act is missing.</p>
 <p class="nt warn"><b>Watch out:</b> A CRD without a controller is just a stored form.</p>
 <pre><code>kubectl get databases</code></pre></section>
 <section class="st"><h3><span>Step 7 · Concept</span>Operator: the automated expert</h3>
-<p>An Operator is a controller that watches objects of the new type and does the work: it sees loja-db and creates a StatefulSet, Services, PVCs, sets up replicas and backups.</p>
+<p>An Operator is a controller that watches objects of the new type and does the work: it sees shop-db and creates a StatefulSet, Services, PVCs, sets up replicas and backups.</p>
 <p>It’s the same reconciliation loop as the built-in controllers, with an expert’s knowledge (a DBA, for example) written in code.</p>
 <p class="nt key"><b>Key idea:</b> CRD + controller = Operator. You declare “I want a database with 3 replicas” and it handles the rest.</p></section>
 <section class="st"><h3><span>Step 8 · Concept</span>Installing an operator</h3>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>បណ្តាញ cluster៖ CNI, Service និង CoreDNS — Kubernetes Visual</title>
+<meta name="description" content="របៀបដែល pod រកគ្នាឃើញ៖ គំរូបណ្តាញ, ប្រភេទ Service, DNS របស់ cluster និង Gateway API។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/network/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="បណ្តាញ cluster៖ CNI, Service និង CoreDNS">
+<meta property="og:description" content="របៀបដែល pod រកគ្នាឃើញ៖ គំរូបណ្តាញ, ប្រភេទ Service, DNS របស់ cluster និង Gateway API។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="បណ្តាញ cluster៖ CNI, Service និង CoreDNS">
+<meta name="twitter:description" content="របៀបដែល pod រកគ្នាឃើញ៖ គំរូបណ្តាញ, ប្រភេទ Service, DNS របស់ cluster និង Gateway API។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"បណ្តាញ cluster៖ CNI, Service និង CoreDNS","description":"របៀបដែល pod រកគ្នាឃើញ៖ គំរូបណ្តាញ, ប្រភេទ Service, DNS របស់ cluster និង Gateway API។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/network/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/network/" hreflang="en">English version</a></p>
+<h1>បណ្តាញ cluster៖ CNI, Service និង CoreDNS</h1>
+<p class="lede">របៀបដែល pod រកគ្នាឃើញ៖ គំរូបណ្តាញ, ប្រភេទ Service, DNS របស់ cluster និង Gateway API។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#network-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពីគំរូបណ្តាញរបស់ pod</li><li>ដឹងថា CNI និង kube-proxy ធ្វើអ្វី</li><li>ញែកភាពខុសគ្នារវាង ClusterIP, NodePort និង LoadBalancer</li><li>ប្រើ headless Service និង CoreDNS</li><li>debug DNS</li><li>ស្គាល់ Gateway API</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ច្បាប់មាសនៃបណ្តាញ</h3>
+<p>ក្នុង Kubernetes រាល់ pod ទទួលបាន IP ផ្ទាល់ខ្លួន ហើយ pod ណាក៏អាចនិយាយជាមួយ pod ផ្សេងទៀតតាម IP នៅលើ node ណាក៏បាន ដោយគ្មានការបកប្រែអាសយដ្ឋាន (NAT)។</p>
+<p>វាដូចជា pod ទាំងអស់នៅលើបណ្តាញក្នុងតំបន់តែមួយ ទោះបីជាខ្ចាត់ខ្ចាយលើម៉ាស៊ីនផ្សេងគ្នាក៏ដោយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Pod មាន IP, ម្នាក់ៗអាចទាក់ទងគ្នាបាន, គ្មាន NAT។ តាមលំនាំដើមក៏គ្មានការទប់ស្កាត់ដែរ៖ នោះជាការងាររបស់ NetworkPolicy។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>CNI៖ អ្នកណាសាងសង់បណ្តាញ</h3>
+<p>Kubernetes កំណត់ច្បាប់ ប៉ុន្តែមិនអនុវត្តបណ្តាញទេ។ CNI plugin (Container Network Interface) ធ្វើវា៖ Calico, Cilium, Flannel…</p>
+<p>វារត់លើគ្រប់ node (ជា DaemonSet) ផ្តល់ IP ដល់ pod ថ្មីនីមួយៗ និងបង្កើតផ្លូវរវាង node។</p>
+<p class="nt good"><b>គួរដឹង:</b> config របស់ CNI នៅក្នុង /etc/cni/net.d ហើយ binary នៅក្នុង /opt/cni/bin។ នោះជាកន្លែងត្រូវរកបើ pod មិនទទួលបាន IP។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>kube-proxy៖ Service ពិតប្រាកដ</h3>
+<p>IP របស់ Service គឺនិម្មិត៖ គ្មាន network interface ណាមានអាសយដ្ឋាននោះទេ។ នៅលើគ្រប់ node, kube-proxy បង្កើតច្បាប់ (iptables ឬ IPVS) ដែលប្តូរ IP របស់ Service ទៅជា IP របស់ pod ពិតប្រាកដ។</p>
+<p>នោះជាមូលហេតុដែល Service ដំណើរការពី node ណាក៏បាន៖ ច្បាប់នៅលើទាំងអស់។</p>
+<p class="nt good"><b>គួរដឹង:</b> CNI មួយចំនួនដូចជា Cilium អាចជំនួស kube-proxy ដោយប្រើ eBPF។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>ClusterIP៖ តែក្នុង cluster ប៉ុណ្ណោះ</h3>
+<p>ប្រភេទលំនាំដើម។ Service ទទួលបាន IP និម្មិត (ដូចជា 10.96.0.20) និងឈ្មោះ DNS ដែលចូលដល់បានតែពីខាងក្នុង cluster។</p>
+<p>port គឺ port របស់ Service; targetPort គឺ port របស់ container។ ពួកវាអាចខុសគ្នា៖ 80 លើ Service, 8080 ក្នុងកម្មវិធី។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> អ្នកនៅខាងក្រៅ cluster មិនអាចចូលដល់ ClusterIP បានទេ។ សម្រាប់ករណីនោះ ប្រើ NodePort, LoadBalancer, Ingress ឬ Gateway។</p>
+<pre><code>kubectl expose deploy api --port=80 --target-port=8080</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>NodePort៖ port មួយលើគ្រប់ node</h3>
+<p>NodePort បើក port តែមួយ (ចន្លោះ 30000 ដល់ 32767) លើគ្រប់ node។ អ្នកណាក៏ដោយដែលចូល node ណាមួយលើ port នោះ ទៅដល់ Service។</p>
+<p>វាមាន ClusterIP នៅខាងក្រោម។ ល្អសម្រាប់ការសាកល្បង និង lab; នៅ production ជាទូទៅវានៅពីក្រោយ load balancer។</p>
+
+<pre><code>kubectl expose deploy api --type=NodePort --port=80</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>LoadBalancer៖ balancer របស់ cloud</h3>
+<p>នៅលើ cloud ដូចជា AWS, GCP និង Azure, LoadBalancer Service សុំ balancer ខាងក្រៅពីអ្នកផ្តល់សេវា ដែលមាន IP សាធារណៈ ហើយបញ្ជូនចរាចរណ៍ទៅ node។</p>
+<p>នៅខាងក្រោមវាបង្កើត NodePort និង ClusterIP។ នៅលើ cluster ក្នុងស្រុកដែលគ្មានអ្នកផ្តល់សេវា external IP នៅ &lt;pending&gt; រហូតដល់អ្នកដំឡើងអ្វីមួយដូចជា MetalLB។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Endpoint និង headless Service</h3>
+<p>នៅពីក្រោយ Service នីមួយៗគឺបញ្ជីនៃ endpoint (សព្វថ្ងៃក្នុង EndpointSlice) ដែលមាន IP របស់ pod ដែលត្រៀមរួច។</p>
+<p>Headless Service (clusterIP: None) គ្មាន IP និម្មិតទេ៖ DNS ត្រឡប់ IP របស់ pod ដោយផ្ទាល់។ វាត្រូវបានប្រើជាមួយ StatefulSet ដែល replica នីមួយៗមានឈ្មោះផ្ទាល់ខ្លួន (db-0, db-1…)។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>CoreDNS៖ ឈ្មោះរបស់ cluster</h3>
+<p>CoreDNS ដំណើរការក្នុង kube-system ហើយឆ្លើយឈ្មោះរបស់ cluster។ Service ក្លាយជា api.shop.svc.cluster.local។</p>
+<p>ក្នុង namespace តែមួយ “api” គ្រប់គ្រាន់; ពី namespace ផ្សេង “api.shop”។ /etc/resolv.conf របស់ pod នីមួយៗចង្អុលទៅ CoreDNS រួចហើយ។</p>
+
+<table><thead><tr><th>ពី</th><th>ឈ្មោះដែលដំណើរការ</th></tr></thead><tbody><tr><td>Namespace តែមួយ</td><td>api</td></tr><tr><td>Namespace ផ្សេង</td><td>api.shop</td></tr><tr><td>ឈ្មោះពេញ</td><td>api.shop.svc.cluster.local</td></tr></tbody></table>
+<pre><code>kubectl run t --image=busybox --rm -it -- nslookup api.shop</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · បញ្ហា</span>ពេល DNS បរាជ័យ</h3>
+<p>Pod ជួប timeout ឬ NXDOMAIN ពេលហៅ service ផ្សេង? សាកល្បងដោយ pod បណ្តោះអាសន្ន៖ kubectl run t --image=busybox --rm -it -- nslookup api.shop។</p>
+<p>បើសូម្បីតែ kubernetes.default ក៏មិន resolve ទេ សូមពិនិត្យ pod CoreDNS (kubectl -n kube-system get pods -l k8s-app=kube-dns), log របស់វា និង ConfigMap coredns។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើឈ្មោះមិន resolve ប៉ុន្តែ IP របស់ Service ដំណើរការ នោះគឺ DNS។ បើសូម្បីតែ IP ក៏បរាជ័យ នោះគឺ Service ឬបណ្តាញ។</p>
+<pre><code>kubectl -n kube-system logs -l k8s-app=kube-dns</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>Gateway API៖ អ្នកស្នងតំណែងរបស់ Ingress</h3>
+<p>Gateway API បែងចែកចំណុចចូលទៅតាមតួនាទី។ GatewayClass ប្រាប់ថាត្រូវប្រើ implementation ណា; Gateway កំណត់កន្លែងស្តាប់ (port, domain, certificate); route ដូចជា HTTPRoute ប្រាប់ថា path នីមួយៗទៅ Service ណា។</p>
+<p>តាមរបៀបនេះ ក្រុមហេដ្ឋារចនាសម្ព័ន្ធជាម្ចាស់ Gateway ហើយក្រុមកម្មវិធីនីមួយៗបង្កើត route ផ្ទាល់ខ្លួន។</p>
+<p class="nt good"><b>គួរដឹង:</b> Ingress នៅតែមាន ហើយក៏មានក្នុងការប្រឡងដែរ។ Gateway API មានលទ្ធភាពបញ្ចេញមតិច្រើនជាង៖ ទម្ងន់សម្រាប់ canary, header, ប្រូតូកូលច្រើន។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ របៀបដែលចរាចរណ៍ទៅដល់ pod</h3>
+<p>CNI ផ្តល់ IP ដល់ pod, kube-proxy អនុវត្ត Service, CoreDNS ផ្តល់ឈ្មោះ ហើយ Ingress ឬ Gateway បើកទ្វារទៅខាងក្រៅ។</p>
+
+<table><thead><tr><th>ប្រភេទ</th><th>ការចូលដល់</th></tr></thead><tbody><tr><td>ClusterIP</td><td>តែក្នុង cluster ប៉ុណ្ណោះ</td></tr><tr><td>NodePort</td><td>port មួយលើគ្រប់ node</td></tr><tr><td>LoadBalancer</td><td>IP សាធារណៈរបស់ cloud</td></tr><tr><td>Headless</td><td>DNS ត្រង់ទៅ pod</td></tr><tr><td>Gateway/Ingress</td><td>HTTP(S) តាមច្បាប់</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#network-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/service/" rel="prev">មេរៀនមុន: Service និង Ingress</a><a href="../../../km/lesson/netpol/" rel="next">មេរៀនបន្ទាប់: NetworkPolicy</a></nav>
+</main>
+</body>
+</html>

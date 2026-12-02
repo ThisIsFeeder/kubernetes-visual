@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ការដោះស្រាយបញ្ហា Cluster — Kubernetes Visual</title>
+<meta name="description" content="ដែនដែលធ្ងន់បំផុតក្នុង CKA៖ ការរកបញ្ហាតាមវិធីសាស្ត្រ ពី pod ទៅ node ទៅ control plane។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/trouble/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ការដោះស្រាយបញ្ហា Cluster">
+<meta property="og:description" content="ដែនដែលធ្ងន់បំផុតក្នុង CKA៖ ការរកបញ្ហាតាមវិធីសាស្ត្រ ពី pod ទៅ node ទៅ control plane។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ការដោះស្រាយបញ្ហា Cluster">
+<meta name="twitter:description" content="ដែនដែលធ្ងន់បំផុតក្នុង CKA៖ ការរកបញ្ហាតាមវិធីសាស្ត្រ ពី pod ទៅ node ទៅ control plane។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ការដោះស្រាយបញ្ហា Cluster","description":"ដែនដែលធ្ងន់បំផុតក្នុង CKA៖ ការរកបញ្ហាតាមវិធីសាស្ត្រ ពី pod ទៅ node ទៅ control plane។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/trouble/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការគ្រប់គ្រង cluster · <a href="../../../en/lesson/trouble/" hreflang="en">English version</a></p>
+<h1>ការដោះស្រាយបញ្ហា Cluster</h1>
+<p class="lede">ដែនដែលធ្ងន់បំផុតក្នុង CKA៖ ការរកបញ្ហាតាមវិធីសាស្ត្រ ពី pod ទៅ node ទៅ control plane។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#trouble-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>អនុវត្តតាមជំហានស៊ើបអង្កេតថេរ</li><li>ជួសជុល ImagePullBackOff, Pending និង CrashLoopBackOff</li><li>រក Services ដែលគ្មាន endpoints</li><li>ស្តារ node NotReady</li><li>ស្តារ control plane ដោយ crictl និង manifests</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ជំហានទម្លាប់សម្រាប់បញ្ហាណាមួយ</h3>
+<p>ក្រោមសម្ពាធ ធ្វើតាមលំដាប់ដូចគ្នាជានិច្ច៖ kubectl get ដើម្បីមើលស្ថានភាព, describe ដើម្បីអាន events, logs ដើម្បីមើលអ្វីដែលកម្មវិធីបាននិយាយ។</p>
+<p>ប្រសិនបើបញ្ហាគឺ cluster ខ្លួនឯង ចុះទៅកម្រិតមួយទៀត៖ node (kubelet, runtime) ហើយចុងក្រោយ សមាសធាតុ control plane។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> STATUS របស់ pod បានប្រាប់អ្នករួចហើយថាត្រូវចាប់ផ្តើមពីណា៖ Pending គឺ scheduling, ImagePullBackOff គឺ image, CrashLoopBackOff គឺកម្មវិធី ឬ config របស់វា។</p>
+<pre><code>kubectl get pods -A | grep -v Running</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>ImagePullBackOff៖ image មិនមកដល់</h3>
+<p>node មិនអាចទាញ image បានទេ។ describe បង្ហាញមូលហេតុក្នុង events៖ ឈ្មោះ ឬ tag ខុស (nginx:1.2O ដែលមានអក្សរ O), private registry ដែលគ្មានការចូលគណនី ឬ registry ដាច់។</p>
+<p>ជួសជុល image ក្នុង Deployment (kubectl set image) ឬបង្កើត registry Secret ហើយបន្ថែមវាទៅ imagePullSecrets។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> អានផ្នែក Events នៃ describe។ សារពិតប្រាកដ (not found, unauthorized) បង្ហាញមូលហេតុរួចហើយ។</p>
+<pre><code>kubectl describe pod web</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · បញ្ហា</span>Pending៖ គ្មាននរណាទទួល pod</h3>
+<p>pod ដែល Pending មិនទាន់ត្រូវបាន schedule ទេ។ describe បង្ហាញ FailedScheduling និងមូលហេតុ៖ Insufficient cpu ឬ memory, node ដែលមាន taint ដោយគ្មាន toleration, nodeSelector ដែលគ្មាន node ត្រូវ ឬ PVC ដែលមិនទាន់ភ្ជាប់។</p>
+<p>ដំណោះស្រាយអាស្រ័យលើមូលហេតុ៖ បន្ថយ requests, បង្កើតទំហំទំនេរ, ជួសជុល label ឬ toleration ឬដោះស្រាយ PVC។</p>
+<p class="nt good"><b>គួរដឹង:</b> “0/3 nodes are available: 3 Insufficient cpu” មានន័យថា nodes ទាំង 3 ត្រូវបានដកចេញដោយមូលហេតុដូចគ្នា។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · បញ្ហា</span>CrashLoopBackOff៖ កម្មវិធីចាប់ផ្តើមហើយស្លាប់</h3>
+<p>container ចាប់ផ្តើមហើយចេញភ្លាមៗ ម្តងហើយម្តងទៀត។ log បច្ចុប្បន្នអាចទទេ; ប្រើ kubectl logs --previous ដើម្បីមើលការរត់ដែលគាំង។</p>
+<p>exit code ក្នុង describe ជួយបាន៖ 137 គឺត្រូវសម្លាប់ដោយខ្វះ memory (OOMKilled) ឬដោយ kill; 1 ជាធម្មតាជាកំហុសកម្មវិធី; command ឬ argument ខុសក៏បង្ហាញនៅទីនេះដែរ។</p>
+
+<table><thead><tr><th>Exit code</th><th>មូលហេតុទូទៅ</th></tr></thead><tbody><tr><td>0</td><td>Command ចប់ (ខ្វះ loop?)</td></tr><tr><td>1</td><td>កំហុសកម្មវិធី</td></tr><tr><td>127</td><td>រក Command មិនឃើញ</td></tr><tr><td>137</td><td>ត្រូវសម្លាប់៖ OOM ឬ kill</td></tr></tbody></table>
+<pre><code>kubectl logs api-7d9 --previous</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · បញ្ហា</span>Service ដែលគ្មាន endpoints</h3>
+<p>pods កំពុង Running ប៉ុន្តែគ្មាននរណាអាចចូលដល់ Service បានទេ។ kubectl get endpointslices -l kubernetes.io/service-name=web បង្ហាញជួរ ENDPOINTS ទទេ (&lt;unset&gt;)។</p>
+<p>ស្ទើរតែជា selector ជានិច្ច៖ Service រក app=wbe ហើយ pods មាន app=web។ ពិនិត្យ targetPort (port របស់ container) ផង និងថា pods ឆ្លង readiness ឬអត់។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ប្រៀបធៀប kubectl describe svc (Selector, TargetPort) ជាមួយ kubectl get pods --show-labels។</p>
+<pre><code>kubectl get endpointslices -l kubernetes.io/service-name=web</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · បញ្ហា</span>Node NotReady</h3>
+<p>node-3 បង្ហាញ NotReady ក្នុង kubectl get nodes។ ដោយគ្មានដំណឹងពី kubelet, control plane ឈប់ផ្ញើ pods ទៅទីនោះ។</p>
+<p>ចូលទៅក្នុង node (ssh) ហើយពិនិត្យ kubelet៖ systemctl status kubelet។ វាអាចឈប់ មិនអាចនិយាយជាមួយ runtime ឬកំណត់រចនាសម្ព័ន្ធខុស។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុងការប្រឡង kubelet ជារឿយៗត្រូវបានបញ្ឈប់ ឬបិទដោយចេតនា។ systemctl enable --now kubelet ដោះស្រាយទាំងពីរ។</p>
+<pre><code>kubectl describe node node-3</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>ការអាន kubelet</h3>
+<p>journalctl -u kubelet បង្ហាញមូលហេតុ៖ ផ្លូវវិញ្ញាបនបត្រខុស ឯកសារ config ខូច runtime socket ខុស។</p>
+<p>config នៅក្នុង /var/lib/kubelet/config.yaml ហើយ credentials សម្រាប់និយាយជាមួយ API server នៅក្នុង /etc/kubernetes/kubelet.conf។ ជួសជុល ចាប់ផ្តើមឡើងវិញ ហើយមើល node ត្រឡប់ទៅ Ready។</p>
+
+<pre><code>systemctl restart kubelet</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>API server ដាច់</h3>
+<p>kubectl ឆ្លើយ “connection refused” នៅ port 6443។ បើគ្មាន API server, kubectl មិនដំណើរការ ដូច្នេះអ្នកមិនអាចប្រើ kubectl describe ដើម្បីស៊ើបអង្កេតបានទេ។</p>
+<p>ជាធម្មតាបណ្តាលមកពីកំហុសក្នុង static pod manifest /etc/kubernetes/manifests/kube-apiserver.yaml៖ flag ខុស ផ្លូវវិញ្ញាបនបត្រដែលមិនមាន។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> kubelet បង្កើត static pod ឡើងវិញរាល់ពេលផ្លាស់ប្តូរ file។ ការវាយអក្សរខុសនៅទីនោះធ្វើឱ្យ API server ដាច់ភ្លាមៗ។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>crictl៖ មើល containers ដោយគ្មាន kubectl</h3>
+<p>បើគ្មាន API server អ្នកទៅត្រង់ runtime របស់ node។ crictl ps -a រាយ container ទាំងអស់ រួមទាំងអ្វីដែលគាំង; crictl logs &lt;id&gt; បង្ហាញកំហុស។</p>
+<p>Logs ក៏នៅក្នុង /var/log/pods និង /var/log/containers ដែរ។ ជួសជុល manifest ហើយរង់ចាំ kubelet ចាប់ផ្តើម static pod ឡើងវិញ។</p>
+<p class="nt good"><b>គួរដឹង:</b> មុនកែ manifest រក្សាទុកច្បាប់ចម្លងមួយនៅក្រៅថត manifests។ ឯកសារ .yaml បន្ថែមនៅក្នុងនោះក៏ក្លាយជា pods ដែរ។</p>
+<pre><code>crictl ps -a | grep kube-apiserver</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · បញ្ហា</span>Scheduler ឬ controller-manager ដាច់</h3>
+<p>ប្រសិនបើរាល់ pod ថ្មីនៅ Pending ដោយគ្មាន scheduling event ណាមួយទាល់តែសោះ នោះ scheduler ដាច់។ ប្រសិនបើអ្នក scale Deployment ហើយគ្មានអ្វីកើតឡើង សង្ស័យ controller-manager។</p>
+<p>ទាំងពីរក៏ជា static pods ដែរ។ ពិនិត្យ kubectl get pods -n kube-system និង logs របស់វា ហើយជួសជុល manifest។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Pending ដោយគ្មាន event FailedScheduling = គ្មាននរណាព្យាយាម schedule វា។ នោះចង្អុលទៅ scheduler មិនមែន nodes ទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ រោគសញ្ញា កន្លែងមើល</h3>
+<p>ទន្ទេញតារាង។ ក្នុងការប្រឡង វាដោះស្រាយកិច្ចការ troubleshooting ភាគច្រើន។</p>
+
+<table><thead><tr><th>រោគសញ្ញា</th><th>Command ដំបូង</th></tr></thead><tbody><tr><td>ImagePullBackOff</td><td>describe pod (Events)</td></tr><tr><td>Pending</td><td>describe pod (FailedScheduling)</td></tr><tr><td>CrashLoopBackOff</td><td>logs --previous</td></tr><tr><td>Service ស្ងាត់</td><td>get endpointslices, --show-labels</td></tr><tr><td>Node NotReady</td><td>systemctl status kubelet</td></tr><tr><td>kubectl refused</td><td>crictl ps -a, manifests</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#trouble-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/kubeadm/" rel="prev">មេរៀនមុន: ការដំឡើង និងថែទាំ cluster ដោយ kubeadm</a><a href="../../../km/lesson/extend/" rel="next">មេរៀនបន្ទាប់: ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator</a></nav>
+</main>
+</body>
+</html>

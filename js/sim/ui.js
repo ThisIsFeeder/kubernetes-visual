@@ -1,8 +1,8 @@
 /* Kubernetes Visual — js/sim/ui.js (S2)
-   Tela do simulador “quando um node cai” (#sim/nodefail). Usa o motor (js/sim/engine.js),
-   o modelo (js/sim/nodefail.js) e o mesmo renderizador das lições (paint).
-   Carregado sob demanda por ui.js na primeira vez que alguém abre o simulador.
-   Script clássico: usa as funções globais de geometry.js, content.js, renderer.js e ui.js. */
+   Screen of the “when a node goes down” simulator (#sim/nodefail). Uses the engine (js/sim/engine.js),
+   the model (js/sim/nodefail.js) and the same renderer as the lessons (paint).
+   Loaded on demand by ui.js the first time someone opens the simulator.
+   Classic script: uses the global functions of geometry.js, content.js, renderer.js and ui.js. */
 (function () {
   const NF = window.K8SSIM_NODEFAIL;
   const SPEEDS = [0.5, 1, 2, 5, 10];
@@ -42,7 +42,7 @@
       .map(([lb, v, c]) => `<div class="met ${c || ''}"><small>${esc(lb)}</small><b>${esc(v)}</b></div>`).join('');
     $('#trkn').textContent = `${fmt(t)} / ${fmt(sim.cfg.until)}`;
     const r = $('#simr'); if (r && document.activeElement !== r) r.value = t;
-    $('#simclk').textContent = U_('simReal').replace('{t}', fmt(t)).replace('{r}', fmt(t / snap.speed)).replace('{x}', String(snap.speed).replace('.', LANG === 'pt' ? ',' : '.'));
+    $('#simclk').textContent = U_('simReal').replace('{t}', fmt(t)).replace('{r}', fmt(t / snap.speed)).replace('{x}', String(snap.speed));
     $('#simplay').innerHTML = snap.playing ? '⏸' : '▶'; $('#simplay').setAttribute('aria-label', U_(snap.playing ? 'pause' : 'simPlay'));
     s.nodes.forEach((n, i) => { const b = $(`#simn button[data-n="${i}"]`); b.textContent = U_(n.up ? 'simDown' : 'simUp').replace('{n}', n.name); b.classList.toggle('on', !n.up); });
     const feed = s.feed.slice(-8).reverse();
@@ -59,7 +59,7 @@
     off = sim.on(render);
     $('#dots').innerHTML = `<input type="range" id="simr" min="0" max="${sim.cfg.until}" step="1" value="0" aria-label="${esc(U_('simClock'))}">`;
     const c = sim.cfg;
-    $('#step').innerHTML = `<div class="sh"><span>${esc(U_('simTag'))}</span><span class="kind conceito">${esc(TX().kinds.conceito)}</span></div>
+    $('#step').innerHTML = `<div class="sh"><span>${esc(U_('simTag'))}</span><span class="kind concept">${esc(TX().kinds.concept)}</span></div>
 <h2>${esc(U_('simT'))}</h2><p>${esc(U_('simIntro'))}</p>
 <div class="simc" role="group" aria-label="${esc(U_('simT'))}">
  <button type="button" class="ib" data-a="restart" aria-label="${esc(U_('simRestart'))}" title="${esc(U_('simRestart'))}">⏮</button>
@@ -67,7 +67,7 @@
  <button type="button" class="ib" id="simplay" data-a="play">▶</button>
  <button type="button" class="ib" data-a="fwd" aria-label="${esc(U_('simFwd1'))}" title="${esc(U_('simFwd1'))}">▶|</button>
  <button type="button" class="ib" data-a="next" aria-label="${esc(U_('simNext'))}" title="${esc(U_('simNext'))}">⏭</button>
- <label>${esc(U_('simSpeed'))} <select id="simsp">${SPEEDS.map(x => `<option value="${x}"${x === 10 ? ' selected' : ''}>${String(x).replace('.', LANG === 'pt' ? ',' : '.')}×</option>`).join('')}</select></label>
+ <label>${esc(U_('simSpeed'))} <select id="simsp">${SPEEDS.map(x => `<option value="${x}"${x === 10 ? ' selected' : ''}>${String(x)}×</option>`).join('')}</select></label>
 </div>
 <p class="simclk" id="simclk" aria-live="off"></p>
 <div class="simn" id="simn">${NF.NODES.map((n, i) => `<button type="button" class="pop" data-n="${i}"></button>`).join('')}</div>

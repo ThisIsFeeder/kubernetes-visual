@@ -1,7 +1,7 @@
 /* Kubernetes Visual — js/content.js
-   Idioma ativo e montagem do conteúdo (lições = ordem + textos + cenas).
-   Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
-   que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
+   Active language and content assembly (lessons = order + texts + scenes).
+   Classic script (not a module): top-level declarations are shared across the js/*.js files,
+   which must be loaded in this order: geometry → content → renderer → ui. */
 /* ---------- language + content ---------- */
 let LANG=window.K8S_LANG||(()=>{try{const v=localStorage.getItem('k8s-lang');if(v==='en'||v==='km')return v}catch(e){}return (navigator.language||'en').toLowerCase().startsWith('km')?'km':'en'})();
 const TX=()=>window.TXT[LANG],tl=k=>(TX().lbl[k]??k),U_=k=>TX().ui[k];

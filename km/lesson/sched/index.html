@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheduling៖ resources, affinity និង taints — Kubernetes Visual</title>
+<meta name="description" content="របៀបសម្រេចថា pod នីមួយៗដំណើរការនៅឯណា៖ ការកក់ CPU និង memory, quotas, labels, affinities, taints និងការថែទាំ node។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/sched/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Scheduling៖ resources, affinity និង taints">
+<meta property="og:description" content="របៀបសម្រេចថា pod នីមួយៗដំណើរការនៅឯណា៖ ការកក់ CPU និង memory, quotas, labels, affinities, taints និងការថែទាំ node។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scheduling៖ resources, affinity និង taints">
+<meta name="twitter:description" content="របៀបសម្រេចថា pod នីមួយៗដំណើរការនៅឯណា៖ ការកក់ CPU និង memory, quotas, labels, affinities, taints និងការថែទាំ node។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Scheduling៖ resources, affinity និង taints","description":"របៀបសម្រេចថា pod នីមួយៗដំណើរការនៅឯណា៖ ការកក់ CPU និង memory, quotas, labels, affinities, taints និងការថែទាំ node។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/sched/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/sched/" hreflang="en">English version</a></p>
+<h1>Scheduling៖ resources, affinity និង taints</h1>
+<p class="lede">របៀបសម្រេចថា pod នីមួយៗដំណើរការនៅឯណា៖ ការកក់ CPU និង memory, quotas, labels, affinities, taints និងការថែទាំ node។</p>
+<p class="chips"><span>13 នាទី</span><span>កម្រិតមធ្យម</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#sched-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពី requests, limits និង QoS classes</li><li>កំណត់ដែនកំណត់ namespaces ដោយ LimitRange និង ResourceQuota</li><li>ជ្រើសរើស nodes ដោយ nodeSelector និង affinity</li><li>ប្រើ taints និង tolerations</li><li>ថែទាំដោយ cordon និង drain</li><li>យល់ពី static pods និង nodeName</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ទុកក្នុងចិត្ត៖ អ្នកណាជ្រើសរើស node</h3>
+<p>រាល់ pod ថ្មីដែលគ្មាន node ឆ្លងកាត់ scheduler។ វាដកចេញ nodes ដែលមិនសមស្រប ហើយដាក់ពិន្ទុ nodes ដែលនៅសល់។</p>
+<p>ក្នុងមេរៀននេះ អ្នកនឹងរៀនមានឥទ្ធិពលលើជម្រើសនោះ៖ ប្រាប់ថា pod ត្រូវការប៉ុន្មាន អាចដំណើរការនៅឯណា និងមិនអាចនៅឯណា។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Requests, limits និង QoS</h3>
+<p>request គឺជាការកក់៖ scheduler ដាក់ pod លើ node ដែលមានទំនេរប៉ុណ្ណោះតែប៉ុណ្ណឹង។ limit គឺជាពិដាន៖ លើសពី CPU limit ធ្វើឱ្យ container យឺតចុះ (throttling); លើសពី memory limit សម្លាប់វា (OOMKilled)។</p>
+<p>ពីការផ្សំគ្នា pod ទទួលបាន QoS class៖ Guaranteed (request ស្មើ limit), Burstable (កំណត់តម្លៃខ្លះ) ឬ BestEffort (មិនកំណត់អ្វីទាំងអស់)។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ពេល node ខ្វះ memory, kubelet បណ្តេញ pods BestEffort មុន បន្ទាប់មក Burstable។ Guaranteed ចុងក្រោយ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · បញ្ហា</span>Pods ដែលគ្មាន limits ធ្វើឱ្យអ្នកជិតខាងរងគ្រោះ</h3>
+<p>job រាយការណ៍មួយត្រូវបានបង្កើតដោយគ្មាន requests ឬ limits។ scheduler គិតថាវាមិនត្រូវការអ្វីទេ ហើយដាក់វាលើ node-2 ដែលពេញរួចហើយ។</p>
+<p>job បានស៊ី memory ទាំងអស់។ kubelet ចាប់ផ្តើមបណ្តេញ pods ដើម្បីសង្គ្រោះ node។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើគ្មាន requests, scheduler ធ្វើការដោយងងឹតងងុល។ បើគ្មាន limits, pod មួយអាចស៊ី node ទាំងមូល។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>LimitRange និង ResourceQuota</h3>
+<p>LimitRange កំណត់តម្លៃលំនាំដើម និងអតិបរមាក្នុងមួយ container នៅក្នុង namespace។ Pods ដែលគ្មាន requests ទទួលបានតម្លៃលំនាំដើមដោយស្វ័យប្រវត្តិ។</p>
+<p>ResourceQuota កំណត់ចំនួនសរុបរបស់ namespace៖ ឧទាហរណ៍ អតិបរមា 4 CPU ដែលបានកក់ និង 10 pods។ សំណើលើសពីនោះត្រូវបានបដិសេធដោយ “exceeded quota”។</p>
+<p class="nt good"><b>គួរដឹង:</b> ពេលមាន CPU ឬ memory quota រាល់ pod ក្នុង namespace ត្រូវតែប្រកាស requests បើមិនដូច្នោះទេវាត្រូវបានបដិសេធ។ LimitRange ដែលមានតម្លៃលំនាំដើមជៀសវាងបញ្ហានេះ។</p>
+<pre><code>kubectl create quota shop --hard=requests.cpu=4,pods=10 -n shop</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>nodeSelector៖ ជ្រើសរើសតាម label</h3>
+<p>Nodes ក៏មាន labels ដែរ។ អ្នកដាក់ tag node-2 ជាមួយ disktype=ssd ហើយក្នុង pod សរសេរ nodeSelector: disktype: ssd។</p>
+<p>scheduler ពិចារណាតែ nodes ដែលមាន label នោះប៉ុណ្ណោះ។ ប្រសិនបើគ្មាន node ណាមាន pod នៅស្ថានភាព Pending។</p>
+
+<pre><code>kubectl label node node-2 disktype=ssd</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>Node affinity៖ ច្បាប់សម្បូរបែបជាង</h3>
+<p>Node affinity ធ្វើអ្វីដែល nodeSelector ធ្វើ ជាមួយជម្រើសច្រើនជាង៖ operators ដូចជា In, NotIn និង Exists ហើយមានពីរកម្រិត។</p>
+<p>requiredDuringSchedulingIgnoredDuringExecution គឺជាកាតព្វកិច្ច។ preferredDuringSchedulingIgnoredDuringExecution គឺជាចំណូលចិត្តដែលមានទម្ងន់៖ scheduler ព្យាយាម ប៉ុន្តែប្រើ node ផ្សេងប្រសិនបើចាំបាច់។</p>
+<p class="nt good"><b>គួរដឹង:</b> “IgnoredDuringExecution” មានន័យថា ប្រសិនបើ label របស់ node ផ្លាស់ប្តូរនៅពេលក្រោយ pod ដែលកំពុងដំណើរការស្រាប់មិនត្រូវបានដកចេញទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Affinity រវាង pods</h3>
+<p>អ្នកក៏អាចសម្រេចដោយទាក់ទងនឹង pods ផ្សេងទៀតបាន។ podAntiAffinity ជាមួយ topologyKey: kubernetes.io/hostname និយាយថា៖ “កុំដាក់ replicas ពីរលើ node តែមួយ”។</p>
+<p>podAffinity ធ្វើផ្ទុយពីនេះ៖ វាបញ្ចូល pods ដែលនិយាយគ្នាច្រើនមកជាមួយគ្នា ដូចជាកម្មវិធី និង cache របស់វា។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Anti-affinity ផ្សព្វផ្សាយ replicas៖ ប្រសិនបើ node ដាច់ មានតែច្បាប់ចម្លងមួយប៉ុណ្ណោះដែលបាត់ទៅជាមួយ។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>Taints និង tolerations៖ ផ្លាកសញ្ញា “ហាមចូល”</h3>
+<p>taint គឺជាសញ្ញាសម្គាល់លើ node ដែលរុញ pods ចេញ។ kubectl taint nodes node-3 gpu=true:NoSchedule ធ្វើឱ្យ scheduler ចៀសវាង node-3។</p>
+<p>មានតែ pods ដែលមាន toleration ត្រូវគ្នាប៉ុណ្ណោះដែលចូលបាន។ នោះជារបៀបដែល nodes ថ្លៃៗ ដូចជា GPU នៅតែត្រូវបានរក្សាទុក។</p>
+
+<table><thead><tr><th>Effect</th><th>អ្វីដែលវាធ្វើ</th></tr></thead><tbody><tr><td>NoSchedule</td><td>មិន schedule pods ថ្មី</td></tr><tr><td>PreferNoSchedule</td><td>ចៀសវាងប្រសិនបើអាច</td></tr><tr><td>NoExecute</td><td>បណ្តេញ pods ដែលនៅទីនោះរួចហើយផង</td></tr></tbody></table>
+<pre><code>kubectl taint nodes node-3 gpu=true:NoSchedule</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ ការអត់ឱនមិនមែនជាការទាក់ទាញទេ</h3>
+<p>pod machine-learning មាន toleration ប៉ុន្តែ scheduler ដាក់វាលើ node-2។ toleration គ្រាន់តែអនុញ្ញាតឱ្យចូល node ដែលមាន taint ប៉ុណ្ណោះ វាមិនបង្ខំទេ។</p>
+<p>ដើម្បីប្រាកដថាវាទៅដល់ node GPU ផ្សំ toleration ជាមួយ node affinity (ឬ nodeSelector) ដែលចង្អុលទៅ node នោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> Taints រារាំងអ្នកដទៃ។ Affinity ទាញអ្នកត្រឹមត្រូវចូល។ ដើម្បីបម្រុងទុក node ប្រើទាំងពីរ។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>ការថែទាំ៖ cordon និង drain</h3>
+<p>kubectl cordon node-2 សម្គាល់ node ថា SchedulingDisabled៖ គ្មានអ្វីថ្មីចូលបាន ហើយអ្វីដែលនៅទីនោះបន្តដំណើរការ។</p>
+<p>kubectl drain node-2 ធ្វើ cordon ហើយផ្លាស់ទី pods ចេញដោយសុវត្ថិភាពផង ដើម្បីឱ្យពួកវាត្រូវបានបង្កើតឡើងវិញនៅ nodes ផ្សេង។ បន្ទាប់ពីការថែទាំ kubectl uncordon បើកវាឡើងវិញ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> Drain ឈប់នៅ pods របស់ DaemonSet និង pods ដែលមាន emptyDir។ ប្រើ --ignore-daemonsets និង --delete-emptydir-data ដោយដឹងថានីមួយៗធ្វើអ្វី។</p>
+<pre><code>kubectl drain node-2 --ignore-daemonsets --delete-emptydir-data</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · គំនិតគោល</span>Static pods និង nodeName</h3>
+<p>សមាសធាតុ control plane (etcd, API server, scheduler) គឺជា static pods៖ ឯកសារ YAML ក្នុង /etc/kubernetes/manifests ដែល kubelet ចាប់ផ្តើមដោយខ្លួនឯង ដោយគ្មាន scheduler។</p>
+<p>ហើយ nodeName លើ pod រំលង scheduler៖ pod ទៅត្រង់ node ដែលបានផ្តល់ឱ្យ។ មានប្រយោជន៍ពេល scheduler ដាច់។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> static pod បង្ហាញក្នុង kubectl ជាមួយឈ្មោះ node នៅចុង (ដូចជា etcd-controlplane)។ ដើម្បីផ្លាស់ប្តូរវា កែ file ការលុបវាដោយ kubectl មិនជួយទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ របៀបមានឥទ្ធិពលលើ scheduler</h3>
+<p>Resources ប្រាប់ថាប៉ុន្មាន labels និង affinities ប្រាប់ថានៅឯណា taints ប្រាប់ថាមិនអាចនៅឯណា។</p>
+
+<table><thead><tr><th>លក្ខណៈ</th><th>ផលប៉ះពាល់</th></tr></thead><tbody><tr><td>requests/limits</td><td>ការកក់ និងពិដានក្នុងមួយ container</td></tr><tr><td>LimitRange/Quota</td><td>តម្លៃលំនាំដើម និងសរុបក្នុងមួយ namespace</td></tr><tr><td>nodeSelector/affinity</td><td>ទាញទៅ nodes ជាក់លាក់</td></tr><tr><td>taint/toleration</td><td>រក្សាឱ្យឆ្ងាយពី nodes ជាក់លាក់</td></tr><tr><td>cordon/drain</td><td>ដក node ចេញពីការប្រើប្រាស់</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#sched-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/scaling/" rel="prev">មេរៀនមុន: Autoscaling</a><a href="../../../km/lesson/rollout/" rel="next">មេរៀនបន្ទាប់: ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់</a></nav>
+</main>
+</body>
+</html>

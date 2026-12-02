@@ -1,5 +1,5 @@
-// Servidor estático mínimo, sem dependências, para testes e desenvolvimento.
-// Uso: node tests/tools/serve.mjs [porta]   (padrão 4173)
+// Minimal dependency-free static server for tests and development.
+// Usage: node tests/tools/serve.mjs [port]   (default 4173)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
@@ -20,4 +20,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain' }).end('not found');
   }
-}).listen(PORT, '0.0.0.0', () => console.log(`Kubernetes Visual em http://localhost:${PORT}`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Kubernetes Visual at http://localhost:${PORT}`));

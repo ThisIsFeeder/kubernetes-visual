@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain៖ image, SBOM និងហត្ថលេខា — Kubernetes Visual</title>
+<meta name="description" content="ពីកូដទៅ pod គ្រប់ដំណាក់កាលអាចត្រូវបានវាយប្រហារ។ image តូចបំផុត, ការស្កេនភាពងាយរងគ្រោះ, SBOM, static analysis, ហត្ថលេខា និងអនុញ្ញាតតែ registry ដែលបានកំណត់។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/supply/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Supply chain៖ image, SBOM និងហត្ថលេខា">
+<meta property="og:description" content="ពីកូដទៅ pod គ្រប់ដំណាក់កាលអាចត្រូវបានវាយប្រហារ។ image តូចបំផុត, ការស្កេនភាពងាយរងគ្រោះ, SBOM, static analysis, ហត្ថលេខា និងអនុញ្ញាតតែ registry ដែលបានកំណត់។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supply chain៖ image, SBOM និងហត្ថលេខា">
+<meta name="twitter:description" content="ពីកូដទៅ pod គ្រប់ដំណាក់កាលអាចត្រូវបានវាយប្រហារ។ image តូចបំផុត, ការស្កេនភាពងាយរងគ្រោះ, SBOM, static analysis, ហត្ថលេខា និងអនុញ្ញាតតែ registry ដែលបានកំណត់។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Supply chain៖ image, SBOM និងហត្ថលេខា","description":"ពីកូដទៅ pod គ្រប់ដំណាក់កាលអាចត្រូវបានវាយប្រហារ។ image តូចបំផុត, ការស្កេនភាពងាយរងគ្រោះ, SBOM, static analysis, ហត្ថលេខា និងអនុញ្ញាតតែ registry ដែលបានកំណត់។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/supply/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតខ្ពស់","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាពកម្រិតខ្ពស់ (CKS) · <a href="../../../en/lesson/supply/" hreflang="en">English version</a></p>
+<h1>Supply chain៖ image, SBOM និងហត្ថលេខា</h1>
+<p class="lede">ពីកូដទៅ pod គ្រប់ដំណាក់កាលអាចត្រូវបានវាយប្រហារ។ image តូចបំផុត, ការស្កេនភាពងាយរងគ្រោះ, SBOM, static analysis, ហត្ថលេខា និងអនុញ្ញាតតែ registry ដែលបានកំណត់។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតខ្ពស់</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#supply-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>មើលតំណភ្ជាប់នៃ supply chain</li><li>សាងសង់ image តូចបំផុត</li><li>ស្កេន image ដោយ Trivy</li><li>បង្កើត SBOM</li><li>វិភាគ manifest ដោយ Kubesec និង KubeLinter</li><li>ចុះហត្ថលេខា image និងអនុញ្ញាតតែ registry ដែលទុកចិត្ត</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ពី git ទៅ pod</h3>
+<p>កូដទៅ git, CI build image, image ទៅ registry ហើយ cluster ទាញយកវា។ អ្នកវាយប្រហារអាចចូលបានគ្រប់តំណ៖ dependency ដែលមានគ្រោះថ្នាក់, CI ដែលត្រូវបានលួចចូល, image ដែលត្រូវបានប្តូរក្នុង registry។</p>
+<p>Supply Chain Security មានទម្ងន់ 20% នៃ CKS។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>base image តូចបំផុត</h3>
+<p>ក្នុង image មានអ្វីតិច ភាពងាយរងគ្រោះក៏តិច ហើយឧបករណ៍សម្រាប់អ្នកវាយប្រហារក៏តិចដែរ។ ប្រើ multi-stage build៖ compile ក្នុង image ពេញលេញ ហើយចម្លងតែលទ្ធផលទៅ base distroless ឬ alpine។</p>
+<p>ក្នុង Dockerfile កំណត់ USER ជាអ្នកប្រើប្រាស់គ្មានសិទ្ធិពិសេស ហើយកំណត់កំណែ base ឱ្យជាក់លាក់ កុំប្រើ latest។</p>
+<p class="nt good"><b>គួរដឹង:</b> image distroless គ្មាន shell និងគ្មាន package manager ទេ។ អ្នកណាចូលក្នុង container គ្មានឧបករណ៍ប្រើ។</p>
+<pre><code>podman build -t shop/api:v2 .</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · បញ្ហា</span>ការស្កេនរកភាពងាយរងគ្រោះ</h3>
+<p>Trivy ពិនិត្យ package របស់ image ប្រៀបធៀបនឹងមូលដ្ឋានទិន្នន័យនៃភាពងាយរងគ្រោះដែលស្គាល់ (CVE)។ trivy image --severity HIGH,CRITICAL shop/api:v2 បង្ហាញតែចំណុចធ្ងន់ធ្ងរប៉ុណ្ណោះ។</p>
+<p>លទ្ធផលរាយ package, CVE, កំណែដែលបានដំឡើង និងកំណែដែលជួសជុលវា។</p>
+
+<pre><code>trivy image --severity HIGH,CRITICAL shop/api:v2</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>ការជួសជុល និងស្កេនម្តងទៀត</h3>
+<p>ធ្វើបច្ចុប្បន្នភាព base image ឬ package ទៅកំណែដែលបានជួសជុល build ឡើងវិញ ហើយស្កេនម្តងទៀត។ បន្ទាប់មកទើប deploy។</p>
+<p>ក្នុង CI, Trivy អាចធ្វើឱ្យ build បរាជ័យនៅពេលរកឃើញចំណុចធ្ងន់ធ្ងរ៖ --exit-code 1 ជាមួយ --severity CRITICAL។</p>
+
+<pre><code>trivy image --severity HIGH,CRITICAL shop/api:v3</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>SBOM៖ បញ្ជីគ្រឿងផ្សំ</h3>
+<p>SBOM (Software Bill of Materials) រាយគ្រប់សមាសភាគនៃ image៖ package, library និងកំណែ។ ទ្រង់ទ្រាយដែលប្រើញឹកញាប់បំផុតគឺ CycloneDX និង SPDX។</p>
+<p>trivy image --format cyclonedx --output sbom.json shop/api:v3 បង្កើត SBOM។ នៅពេលមាន CVE ថ្មី trivy sbom sbom.json ប្រាប់ថា image រងផលប៉ះពាល់ឬអត់ ដោយមិនចាំបាច់ទាញយកម្តងទៀត។</p>
+
+<pre><code>trivy image --format cyclonedx --output sbom.json shop/api:v3</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>Static analysis នៃ manifest</h3>
+<p>មុន apply ឧបករណ៍អាន YAML ហើយចង្អុលហានិភ័យ៖ privileged, រត់ជា root, គ្មាន limit, hostPath។</p>
+<p>kubesec scan pod.yaml ត្រឡប់ពិន្ទុ និងសំណូមពរ។ kube-linter lint pod.yaml រាយបញ្ហាតាមច្បាប់។ ទាំងពីរដាក់ក្នុង CI បាន។</p>
+
+<pre><code>kubesec scan pod.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>ការចុះហត្ថលេខា និងផ្ទៀងផ្ទាត់ image</h3>
+<p>ដោយ cosign, CI ចុះហត្ថលេខា image បន្ទាប់ពី build៖ cosign sign --key cosign.key registry.shop.com/api@sha256:&lt;digest&gt;។ ហត្ថលេខាត្រូវបានរក្សាទុកក្នុង registry ផ្ទាល់។</p>
+<p>មុន deploy៖ cosign verify --key cosign.pub registry.shop.com/api:v3។ image ដែលត្រូវបានប្តូរ ឬគ្មានហត្ថលេខា នឹងបរាជ័យក្នុងការផ្ទៀងផ្ទាត់។</p>
+
+<pre><code>cosign verify --key cosign.pub registry.shop.com/api:v3</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>តែ registry ដែលអនុញ្ញាត</h3>
+<p>admission controller បដិសេធ pod ដែលមាន image មកពីកន្លែងផ្សេង។ ជាមួយ ValidatingAdmissionPolicy (បូក binding របស់វា) ច្បាប់ CEL អាចជា object.spec.containers.all(c, c.image.startsWith('registry.shop.com/'))។</p>
+<p>ជម្រើសមួយទៀត ដែលជាទូទៅក្នុងការប្រឡង គឺ ImagePolicyWebhook៖ kube-apiserver សួរសេវាខាងក្រៅមុនទទួលយក image នីមួយៗ ដែលកំណត់តាមរយៈ --admission-control-config-file។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុង ImagePolicyWebhook, defaultAllow: false បដិសេធអ្វីៗទាំងអស់ នៅពេលសេវាខាងក្រៅមិនឆ្លើយតប។ ពិនិត្យមើលអ្វីដែលកិច្ចការស្នើសុំ។</p>
+<pre><code>kubectl run x --image=docker.io/evil/miner</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ tag ឬ digest</h3>
+<p>tag (api:v3) អាចត្រូវបានប្តូរទៅ image ផ្សេងក្នុង registry។ digest (api@sha256:…) កំណត់អត្តសញ្ញាណមាតិកាតែមួយប្រាកដ ហើយមិនដែលប្តូរទេ។</p>
+<p>ការ pin digest ធានាថាអ្នករត់អ្វីដែលបានស្កេន និងចុះហត្ថលេខា ប៉ុន្តែរាល់ការធ្វើបច្ចុប្បន្នភាពតម្រូវឱ្យប្តូរ digest ក្នុង manifest ដែលល្អបំផុតពី CI។</p>
+
+<pre><code>kubectl set image deploy/api api=registry.shop.com/api@sha256:&lt;digest&gt;</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ ការជឿទុកចិត្តគ្រប់តំណ</h3>
+<p>គ្រប់គ្រងគ្រប់ដំណាក់កាល៖ អ្វីដែលចូលក្នុង image, អ្វីដែលវាមាន, អ្នកណាចុះហត្ថលេខា និងវាមកពីណា។</p>
+
+<table><thead><tr><th>តំណ</th><th>ការគ្រប់គ្រង</th></tr></thead><tbody><tr><td>Base</td><td>distroless ឬ alpine, USER គ្មានសិទ្ធិពិសេស</td></tr><tr><td>ភាពងាយរងគ្រោះ</td><td>trivy image</td></tr><tr><td>បញ្ជីសារពើភ័ណ្ឌ</td><td>SBOM (CycloneDX, SPDX)</td></tr><tr><td>Manifest</td><td>kubesec, kube-linter</td></tr><tr><td>សុចរិតភាព</td><td>cosign sign / verify</td></tr><tr><td>ប្រភព</td><td>ValidatingAdmissionPolicy ឬ ImagePolicyWebhook</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#supply-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/isolation/" rel="prev">មេរៀនមុន: ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS</a><a href="../../../km/lesson/runtime/" rel="next">មេរៀនបន្ទាប់: Runtime security៖ Falco, ការគំរាមកំហែង និងសវនកម្ម</a></nav>
+</main>
+</body>
+</html>

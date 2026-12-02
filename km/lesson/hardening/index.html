@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS — Kubernetes Visual</title>
+<meta name="description" content="បិទទ្វារដែលការដំឡើងលំនាំដើមទុកចោលបើក៖ CIS benchmark, ការចូលប្រើ API, token, cloud metadata, TLS និង binary។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/hardening/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS">
+<meta property="og:description" content="បិទទ្វារដែលការដំឡើងលំនាំដើមទុកចោលបើក៖ CIS benchmark, ការចូលប្រើ API, token, cloud metadata, TLS និង binary។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS">
+<meta name="twitter:description" content="បិទទ្វារដែលការដំឡើងលំនាំដើមទុកចោលបើក៖ CIS benchmark, ការចូលប្រើ API, token, cloud metadata, TLS និង binary។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS","description":"បិទទ្វារដែលការដំឡើងលំនាំដើមទុកចោលបើក៖ CIS benchmark, ការចូលប្រើ API, token, cloud metadata, TLS និង binary។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/hardening/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតខ្ពស់","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាពកម្រិតខ្ពស់ (CKS) · <a href="../../../en/lesson/hardening/" hreflang="en">English version</a></p>
+<h1>សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS</h1>
+<p class="lede">បិទទ្វារដែលការដំឡើងលំនាំដើមទុកចោលបើក៖ CIS benchmark, ការចូលប្រើ API, token, cloud metadata, TLS និង binary។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតខ្ពស់</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#hardening-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ឃើញផ្ទៃវាយប្រហារនៃ cluster</li><li>រត់ kube-bench ហើយជួសជុលបរាជ័យមួយ</li><li>កែ kube-apiserver ដោយមិនបាត់បង់ cluster</li><li>ដាក់កម្រិតការចូលប្រើ API និង token</li><li>រារាំង cloud metadata endpoint</li><li>រៀបចំ TLS លើ Ingress និងផ្ទៀងផ្ទាត់ binary</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>កន្លែងដែល cluster អាចត្រូវបានវាយប្រហារ</h3>
+<p>cluster ដែលទើបតែដំឡើងថ្មីមានចំណុចចូលជាច្រើន៖ API server (6443), etcd (2379), kubelet នៅលើ node នីមួយៗ (10250) ហើយនៅលើ cloud មាន metadata service របស់ម៉ាស៊ីន (169.254.169.254)។</p>
+<p>នេះគឺជាអ្វីដែល CKS សាកល្បងយ៉ាងពិតប្រាកដ៖ ពិនិត្យចំណុចចូលនីមួយៗ ហើយទុកបើកតែអ្វីដែលចាំបាច់ ដោយមានការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវជានិច្ច។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> សុវត្ថិភាព Kubernetes មានជាស្រទាប់៖ control plane, node, បណ្តាញ, image និងអ្វីដែលរត់នៅក្នុង container។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>kube-bench៖ CIS Benchmark ដោយស្វ័យប្រវត្តិ</h3>
+<p>CIS Kubernetes Benchmark គឺជាបញ្ជីនៃអនុសាសន៍សម្រាប់ control plane, etcd, node និង policy។ kube-bench រត់ការត្រួតពិនិត្យទាំងនោះ ហើយសម្គាល់ធាតុនីមួយៗថា PASS, FAIL, WARN ឬ INFO។</p>
+<p>kube-bench run --targets master ត្រួតពិនិត្យ control plane៖ --targets node ត្រួតពិនិត្យ node។ សម្រាប់ FAIL នីមួយៗវាបង្ហាញដំណោះស្រាយដែលបានណែនាំ (remediation)។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> លេខធាតុផ្លាស់ប្តូររវាងកំណែ benchmark។ ក្នុងការប្រឡង ស្វែងរកធាតុដែលកិច្ចការនិយាយដល់ ហើយធ្វើតាមដំណោះស្រាយដែល kube-bench ផ្ទាល់បង្ហាញ។</p>
+<pre><code>kube-bench run --targets master</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>ការជួសជុលធាតុដែលបរាជ័យ</h3>
+<p>ស្ទើរតែគ្រប់ការជួសជុលទាំងអស់គឺជា flag នៅក្នុង static pod manifest ក្រោម /etc/kubernetes/manifests ឬជា field នៅក្នុងការកំណត់រចនាសម្ព័ន្ធ kubelet (/var/lib/kubelet/config.yaml បន្ទាប់មក systemctl restart kubelet)។</p>
+<p>ឧទាហរណ៍ទូទៅ៖ --profiling=false លើ kube-apiserver។ នៅពេលអ្នករក្សាទុក manifest kubelet បង្កើត pod ឡើងវិញដោយខ្លួនឯង។ រត់ kube-bench ម្តងទៀតដើម្បីមើល PASS។</p>
+
+<pre><code>vi /etc/kubernetes/manifests/kube-apiserver.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · បញ្ហា</span>នៅពេលការកែធ្វើឱ្យ API ដួល</h3>
+<p>កំហុសវាយអក្សរតែមួយនៅក្នុង manifest ធ្វើឱ្យ kube-apiserver មិនចាប់ផ្តើម៖ kubectl ឈប់ឆ្លើយតបដោយ connection refused។</p>
+<p>បើគ្មាន API ត្រូវស៊ើបអង្កេតនៅលើ node៖ crictl ps -a បង្ហាញ container ដែលបានចេញ ហើយ log នៅក្នុង /var/log/pods ឬក្នុង crictl logs &lt;id&gt;។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> មុនកែ ចម្លង manifest ទៅខាងក្រៅថតនោះ (ឧទាហរណ៍ទៅ /root)។ kubelet អានឯកសារក្នុងថតនោះ ហើយឯកសារបម្រុងទុកដែលទុកនៅទីនោះអាចក្លាយជា pod ទីពីរ។</p>
+<pre><code>crictl ps -a | grep kube-apiserver</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>អ្នកណាអាចនិយាយជាមួយ API server</h3>
+<p>សំណើដែលគ្មានព័ត៌មានផ្ទៀងផ្ទាត់ក្លាយជាអ្នកប្រើប្រាស់ system:anonymous។ ពិនិត្យថាគ្មាន RoleBinding ឬ ClusterRoleBinding ណាផ្តល់សិទ្ធិដល់ system:anonymous ឬក្រុម system:unauthenticated ទេ។</p>
+<p>លើ kube-apiserver --authorization-mode=Node,RBAC និង plugin admission NodeRestriction ធ្វើឱ្យ kubelet នីមួយៗប៉ះពាល់តែ Node និង pod ផ្ទាល់ខ្លួនប៉ុណ្ណោះ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> kubelet ក៏មាន API ដែរ (port 10250)។ ក្នុងការកំណត់របស់វា៖ authentication.anonymous.enabled: false និង authorization.mode: Webhook។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>ServiceAccount ដែលគ្មាន token ដែលមិនចាំបាច់</h3>
+<p>តាមលំនាំដើម រាល់ pod ទទួលបាន token របស់ ServiceAccount ដែល mount នៅ /var/run/secrets/kubernetes.io/serviceaccount។ ប្រសិនបើកម្មវិធីមិនដែលនិយាយជាមួយ API token នោះគ្រាន់តែជួយអ្នកវាយប្រហារប៉ុណ្ណោះ។</p>
+<p>បិទវាដោយ automountServiceAccountToken: false លើ ServiceAccount ឬ pod។ ហើយបង្កើត ServiceAccount មួយក្នុងមួយកម្មវិធី ដោយមានតែសិទ្ធិដែលវាប្រើ។</p>
+
+<pre><code>kubectl patch sa default -n shop -p '{&quot;automountServiceAccountToken&quot;:false}'</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · បញ្ហា</span>cloud metadata endpoint</h3>
+<p>នៅលើ AWS, GCP និង Azure ដំណើរការណាមួយនៅលើម៉ាស៊ីនអាចសួរ 169.254.169.254 ហើយទទួលបានទិន្នន័យ instance ជួនកាលថែមទាំងព័ត៌មានផ្ទៀងផ្ទាត់ cloud បណ្តោះអាសន្នផង។</p>
+<p>pod ដែលត្រូវបានលួចចូលក៏អាចទៅដល់អាសយដ្ឋាននោះដែរ ពីព្រោះចរាចរណ៍របស់វាចេញតាម node។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ជាមួយព័ត៌មានផ្ទៀងផ្ទាត់ទាំងនោះ អ្នកវាយប្រហារចេញពី cluster ហើយចាប់ផ្តើមធ្វើសកម្មភាពក្នុងគណនី cloud។</p>
+<pre><code>kubectl exec app -- curl -s 169.254.169.254</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>ការរារាំង metadata ដោយ NetworkPolicy</h3>
+<p>NetworkPolicy ប្រភេទ egress អនុញ្ញាត ipBlock 0.0.0.0/0 ជាមួយ except: 169.254.169.254/32។ អ្វីៗផ្សេងទៀតនៅតែអាចទៅដល់បាន៖ មានតែ metadata endpoint ប៉ុណ្ណោះដែលត្រូវបានលើកលែង។</p>
+<p>លើកលែងតែ pod ដែលត្រូវការ metadata ពិតប្រាកដប៉ុណ្ណោះ ដូចជា agent របស់អ្នកផ្តល់សេវា cloud ផ្ទាល់។</p>
+
+<pre><code>kubectl apply -f deny-metadata.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>Ingress ជាមួយ TLS</h3>
+<p>វិញ្ញាបនបត្រ និង key ស្ថិតនៅក្នុង Secret ប្រភេទ kubernetes.io/tls៖ kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key។</p>
+<p>នៅក្នុង Ingress spec.tls រាយ host និង secretName។ បន្ទាប់មក controller បម្រើ HTTPS ដោយវិញ្ញាបនបត្រនោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> host ក្នុង spec.tls ត្រូវតែត្រូវនឹង rule និងវិញ្ញាបនបត្រ។ បើមិនត្រូវទេ controller ជាច្រើនបម្រើវិញ្ញាបនបត្រលំនាំដើម។</p>
+<pre><code>kubectl create secret tls shop-tls --cert=tls.crt --key=tls.key</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>ការផ្ទៀងផ្ទាត់ binary របស់វេទិកា</h3>
+<p>មុនដំឡើង ឬ upgrade ពិនិត្យថា kubelet, kubeadm និង kubectl ជា binary ផ្លូវការ។ គម្រោងផ្សព្វផ្សាយ hash៖ CHANGELOG នៃ release នីមួយៗរាយ SHA512 នៃ package ហើយ dl.k8s.io មានឯកសារ hash នៅក្បែរ binary នីមួយៗ។</p>
+<p>គណនាវាដោយ sha512sum (ឬ sha256sum) ហើយប្រៀបធៀបជាមួយតម្លៃដែលបានផ្សព្វផ្សាយសម្រាប់កំណែ និងស្ថាបត្យកម្មរបស់អ្នក។ តម្លៃខុសគ្នា៖ កុំប្រើវា។</p>
+
+<pre><code>sha512sum /usr/bin/kubelet</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ បិទចំណុចចូលរបស់ cluster</h3>
+<p>ពិនិត្យ cluster ដោយ kube-bench ហើយជួសជុលវាម្តងមួយស្រទាប់ ដោយបម្រុងទុកអ្វីដែលអ្នកកែជានិច្ច។</p>
+
+<table><thead><tr><th>ស្រទាប់</th><th>អ្វីដែលត្រូវធ្វើ</th></tr></thead><tbody><tr><td>Control plane</td><td>kube-bench និងការជួសជុលក្នុង manifest</td></tr><tr><td>API</td><td>Node,RBAC, NodeRestriction គ្មានអ្វីសម្រាប់ anonymous</td></tr><tr><td>Token</td><td>automountServiceAccountToken: false</td></tr><tr><td>Metadata</td><td>egress ជាមួយ except 169.254.169.254/32</td></tr><tr><td>Ingress</td><td>tls Secret + spec.tls</td></tr><tr><td>Binary</td><td>ពិនិត្យ hash ដែលបានផ្សព្វផ្សាយ</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#hardening-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/review/" rel="prev">មេរៀនមុន: ដាក់បញ្ចូលគ្នាទាំងអស់</a><a href="../../../km/lesson/system/" rel="next">មេរៀនបន្ទាប់: សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp</a></nav>
+</main>
+</body>
+</html>

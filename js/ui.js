@@ -1,9 +1,9 @@
 /* Kubernetes Visual — js/ui.js
-   Interface: navegação, passos, busca, progresso, CKA/CKAD, tema, idioma, terminal e inicialização.
-   Script clássico (não módulo): as declarações de topo são compartilhadas entre os arquivos js/*.js,
-   que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
+   UI: navigation, steps, search, progress, CKA/CKAD, theme, language, terminal and startup.
+   Classic script (not a module): top-level declarations are shared across the js/*.js files,
+   which must be loaded in this order: geometry → content → renderer → ui. */
 /* ---------- UI ---------- */
-/* "Na prova" com abas CKA / CKAD; a escolha fica salva em k8s-exam */
+/* "On the exam" with CKA / CKAD tabs; the choice is saved in k8s-exam */
 let EXSEL=(()=>{try{return localStorage.getItem('k8s-exam')||'cka'}catch(e){return'cka'}})(),EXLES=null,EXPICK=null;
 function renderExam(les){EXLES=les;const E=$('#exam');const ex={cka:les.exam,ckad:les.examD,cks:les.examS};const sel=CERTS_TAB(ex,EXSEL,EXPICK===les.id);E.hidden=!sel;if(E.hidden)return;
  const cur=ex[sel];
@@ -12,8 +12,8 @@ function renderExam(les){EXLES=les;const E=$('#exam');const ex={cka:les.exam,cka
 $('#exam').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;EXSEL=b.dataset.x;try{localStorage.setItem('k8s-exam',EXSEL)}catch(_){}if(EXLES){EXPICK=EXLES.id;renderExam(EXLES)}});
 
 function refLine(){const r=window.K8S_REF;if(!r)return'';const d=new Date(r.checked+'T12:00:00').toLocaleDateString(LANG==='km'?'km-KH':'en-US',{day:'numeric',month:'short',year:'numeric'});return`<p class="refv">${esc(U_('refVer').replace('{v}',r.version).replace('{d}',d))} <a href="${r.source}" target="_blank" rel="noopener">${esc(U_('refSrc'))}</a></p>`}
-/** Recolhe/mostra o menu lateral em telas largas (≥ 1280 px); a escolha fica salva (k8s-side).
-    Fechar: alça com seta na borda direita do menu (#sideH). Abrir: botão ☰ do topo (#menu). */
+/** Collapses/shows the side menu on wide screens (≥ 1280 px); the choice is saved (k8s-side).
+    Close: arrow handle on the menu's right edge (#sideH). Open: ☰ button at the top (#menu). */
 const WIDE=()=>matchMedia('(min-width:1280px)').matches;
 function sideLabels(){const col=document.body.classList.contains('sidecol'),h=$('#sideH'),m=$('#menu'),o=$('#railOpen');if(o)o.setAttribute('aria-expanded',String(!col));if(h){h.setAttribute('aria-expanded',String(!col));h.setAttribute('aria-label',U_('sideHide'));h.title=U_('sideHide')+' ( [ )'}if(m&&WIDE()){m.setAttribute('aria-expanded',String(!col));m.setAttribute('aria-label',U_('sideShow'));m.title=U_('sideShow')+' ( [ )'}}
 function toggleSide(){closeFly();const col=document.body.classList.toggle('sidecol');try{localStorage.setItem('k8s-side',col?'0':'1')}catch(e){}sideLabels();(col?$('#railOpen'):$('#sideH'))?.focus({preventScroll:true})}
@@ -34,7 +34,7 @@ const buildSide=()=>{const li0=cur?cur[0]:-1,mods=TX().mods,cnt=mi=>{const ls=L.
  side.innerHTML=`<div class="th">${FOLD('var(--ink)')}${U_('course')}<span>${L.length} ${U_('lessons')}</span></div>`+mods.map((m,mi)=>{const[d,t]=cnt(mi);return`<details data-m="${mi}" ${openMods.has(mi)?'open':''}><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>${FOLD(FOLDC[mi%6])}0${mi+1}. ${esc(m)}<span>${d}/${t}</span></summary><div class="lsl">${L.map((l,li)=>l.mod===mi?`<button class="les ${li===li0?'on':''} ${DONE.has(l.id)?'done':''}" type="button" data-i="${li}" ${li===li0?'aria-current="page"':''}>${DONE.has(l.id)?DOCK:DOC}<span>${esc(l.title)}</span></button>`:'').join('')}</div></details>`}).join('')+
  `<div class="card progc"><div class="ph">${U_('progress')}<span>${DONE.size} / ${L.length}</span></div><div class="pbar"><i style="width:${DONE.size/L.length*100}%"></i></div><ul>${mods.map((m,mi)=>{const[d,t]=cnt(mi);return`<li><b style="--p:${d/t*100}%"></b><em class="pl">${esc(m)}</em><span>${d}/${t}</span></li>`}).join('')}</ul></div>`+refLine()+`<div class="sidecred">${document.querySelector('.bar .credit').outerHTML}</div>`;
  side.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const m=+d.dataset.m;d.open?openMods.add(m):openMods.delete(m)}));buildRail(mods,cnt,li0)};
-/* ---------- Menu recolhido: coluna de ícones + submenu por módulo ---------- */
+/* ---------- Collapsed menu: icon column + per-module submenu ---------- */
 const FOLDC=['#7fb0ea','#8cc97a','#f0a868','#e58a7f','#ab95e2','#e3c25a'];
 let FLY=-1;
 function buildRail(mods,cnt,li0){
@@ -65,9 +65,9 @@ const SV_SPARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const SV_GOOD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const SV_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 const MI={u:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .5 3.5 2.5 3.5 6"/>',r:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',c:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',e:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',s:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',p:'<path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5M12 12v10"/>',t:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',v:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',o:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'};
-const micon=l=>{l=l.toLowerCase();const k=l.includes('usu')?'u':l.includes('req')?'r':l.includes('cpu')?'c':l.includes('erro')||l.includes('fora')?'e':l.includes('node')||l.includes('servid')?'s':l.includes('pod')||l.includes('contain')||l.includes('endpoint')||l.includes('pront')||l.includes('desej')?'p':l.includes('vers')||l.includes('ip')?'v':l.includes('disp')?'t':'o';return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg>`};
+const micon=l=>{l=l.toLowerCase();const k=l.includes('user')?'u':l.includes('req')?'r':l.includes('cpu')?'c':l.includes('error')||l.includes('down')?'e':l.includes('node')||l.includes('server')?'s':l.includes('pod')||l.includes('contain')||l.includes('endpoint')||l.includes('ready')||l.includes('desired')?'p':l.includes('version')||l.includes('ip')?'v':l.includes('avail')?'t':'o';return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg>`};
 function parse(){const m=/^#([a-z]+)-(\d+)$/.exec(location.hash);let li=0,si=0;if(m){const k=L.findIndex(l=>l.id===m[1]);if(k>=0){li=k;si=Math.min(Math.max(+m[2]-1,0),L[k].steps.length-1)}}return[li,si]}
-let PEND=null; // posição pedida por go() antes do hashchange chegar (teclas rápidas)
+let PEND=null; // position requested by go() before hashchange arrives (fast key presses)
 const go=(li,si)=>{PEND=[li,si];location.hash=window._lastLesson=`${L[li].id}-${si+1}`};
 const CT=()=>window.CERTTXT[LANG];let VIEW='learn';
 let CHK=new Set();try{CHK=new Set(JSON.parse(localStorage.getItem('k8s-chk')||'[]'))}catch(e){}
@@ -85,7 +85,7 @@ function certView(k){const C=window.CERTS[k],T=CT(),X=T[k],cols=['#cfe1f6','#fcd
  <section class="card csec"><h2>${esc(T.ui.tips)}</h2><div class="tips">${X.tips.map(([a,b])=>`<div class="tip"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div></section>
  <section class="card csec"><h2>${esc(T.ui.roadmap)}</h2><ul class="rm">${plans.map((p,i)=>`<li><i>${i+1}</i>${esc(p)}</li>`).join('')}</ul></section></aside></div><p class="csrc">${esc(T.ui.src.replace('{f}',(window.CERTS_META||{}).files?.[k]||'').replace('{d}',new Date(((window.CERTS_META||{}).checked||'2026-11-27')+'T12:00:00').toLocaleDateString(LANG==='km'?'km-KH':'en-US',{day:'numeric',month:'short',year:'numeric'})))} <a href="${(window.CERTS_META||{}).source}" target="_blank" rel="noopener">github.com/cncf/curriculum</a></p>`}
 function setView(v){if(v!=='quiz'&&window.QUIZ)QUIZ.close();VIEW=v;document.body.classList.toggle('vcert',v!=='learn');$('#cert').hidden=v==='learn';if(v==='learn')$('#cert').innerHTML='';document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('span').textContent=CT().tabs[b.dataset.v];b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});if(v!=='learn'&&v!=='quiz'){$('#cert').innerHTML=certView(v);document.title=CT()[v].t;applyUI()}}
-/** Simulados KCNA/KCSA: carregados sob demanda na primeira vez que a aba abre. */
+/** KCNA/KCSA mock exams: loaded on demand the first time the tab opens. */
 function openQuiz(sub){setView('quiz');window.K8S_load(['data/quiz/kcna.js','data/quiz/kcsa.js','data/quiz/kcna.km.js','data/quiz/kcsa.km.js','js/quiz/ui.js'],()=>{if(VIEW==='quiz'&&window.QUIZ)QUIZ.open(sub)})}
 function openSim(id){setView('learn');window.K8S_load(['js/sim/engine.js','js/sim/nodefail.js','js/sim/ui.js'],()=>window.SIMUI&&SIMUI.open(id))}
 function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='quiz'||hv.startsWith('quiz/')){if(window.SIMUI&&SIMUI.active){SIMUI.close();cur=null}openQuiz(hv.slice(5));return}if(hv.startsWith('sim/')){openSim(hv.slice(4));return}if(window.SIMUI&&SIMUI.active){SIMUI.close();cur=null}if(hv==='cka'||hv==='ckad'||hv==='cks'){setView(hv);return}if(VIEW!=='learn')cur=null;setView('learn');$('#svw')._u=0;if(/^[a-z]+-\d+$/.test(hv))window._lastLesson=hv;const[li,si]=parse(),les=L[li],st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
@@ -112,7 +112,7 @@ function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='quiz'||hv.sta
  ['#prev','#prev2'].forEach(q=>$(q).disabled=li===0&&si===0);['#next','#next2'].forEach(q=>$(q).disabled=end);
  $('#nextL').textContent=nl;$('#nextL2').textContent=nl;
  document.title=`${les.title} · Kubernetes Visual`;applyUI();
- // folheando: passo pedido < 350 ms depois do anterior → desenha pronto, sem entrada nem câmera
+ // flipping through: step requested < 350 ms after the previous one → draw it finished, no entrance or camera
  const tNow=performance.now(),quick=tNow-(window._lastPaint||-1e9)<350;window._lastPaint=tNow;
  paint(st.s(),fresh,quick);
  if(window.K8STERM){const o=LANG;LANG='en';let se;try{se=st.s()}finally{LANG=o}K8STERM.step({lesson:les.id,step:si,title:st.h,cmd:st.cmd,sc:se,lang:LANG,hostOf})}}
@@ -165,18 +165,18 @@ window.__dbg={L:()=>L,S,tl};window.__audit=()=>{if(!lastScene)return[];const{sc,
 addEventListener('hashchange',show);
 show();syncTheme();
 
-/* ---------- Diagrama cabe na altura da janela + texto do passo na tela cheia (28/11/2026) ---------- */
-// Em janelas baixas (ex.: notebook 1280×700) o diagrama encolhe para a lição inteira (título, diagrama e
-// legenda) caber sem rolar. Abaixo de 1001 px o layout já é empilhado e rola normalmente.
+/* ---------- Diagram fits the window height + step text in fullscreen (28/11/2026) ---------- */
+// On short windows (e.g. a 1280×700 laptop) the diagram shrinks so the whole lesson (title, diagram and
+// legend) fits without scrolling. Below 1001 px the layout is already stacked and scrolls normally.
 function fitDia(){const sv=$('#sv');if(!sv)return;if(document.fullscreenElement||VIEW!=='learn'||innerWidth<=1000){sv.style.maxHeight='';return}
  const st=$('.stage'),foot=$('.dfoot'),top=sv.getBoundingClientRect().top+scrollY,pad=parseFloat(getComputedStyle(st).paddingBottom)||16;
  const avail=Math.floor(innerHeight-top-foot.offsetHeight-pad-18);sv.style.maxHeight=Math.max(250,Math.min(avail,innerHeight*.7))+'px'}
 let fitQ=0;const fitSoon=()=>{cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(fitDia)};
 addEventListener('resize',fitSoon);if(window.ResizeObserver){const h=$('.head');if(h)new ResizeObserver(fitSoon).observe(h)}
-// Tela cheia: o cartão do passo (texto, Voltar/Próximo) vai para um painel ao lado do diagrama e volta ao sair.
-// O cartão é movido, não copiado: render, botões e teclado continuam funcionando sem código extra.
+// Fullscreen: the step card (text, Back/Next) moves to a panel beside the diagram and returns on exit.
+// The card is moved, not copied: render, buttons and keyboard keep working with no extra code.
 function fsLabel(){const d=$('#dia'),t=$('#fsTog');if(!t)return;const off=d.classList.contains('fsno');t.setAttribute('aria-expanded',String(!off));t.querySelector('span').textContent=U_(off?'fsShow':'fsHide');t.title=U_(off?'fsShow':'fsHide')+' (T)'}
-// Também vão o "Na prova" e o terminal (quando a lição tem): cada um deixa um marcador no lugar e volta para ele.
+// "On the exam" and the terminal (when the lesson has one) move too: each leaves a marker in place and returns to it.
 const FSMOVE=['.step','#exam','#term'];
 document.addEventListener('fullscreenchange',()=>{const d=$('#dia'),side=$('#fsside');if(!d||!side)return;
  if(document.fullscreenElement===d){FSMOVE.forEach(q=>{const el=$(q);if(!el||el.parentNode===side)return;const mk=document.createComment('fs:'+q);el.before(mk);el._fsmk=mk;side.appendChild(el)});fsLabel()}
@@ -184,13 +184,13 @@ document.addEventListener('fullscreenchange',()=>{const d=$('#dia'),side=$('#fss
 $('#fsTog').addEventListener('click',()=>{$('#dia').classList.toggle('fsno');fsLabel()});
 document.addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&document.fullscreenElement===$('#dia')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('#fsTog').click()}});
 
-// Dicas do trilho: depois que a primeira aparece (350 ms), as próximas aparecem na hora enquanto o mouse
-// percorre o trilho; saindo dele por 300 ms, volta a esperar.
+// Rail tooltips: after the first one appears (350 ms), the next ones appear instantly while the mouse
+// moves along the rail; after leaving it for 300 ms, it waits again.
 (()=>{const r=$('#rail');if(!r)return;let wt=0,ct=0;
  r.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!e.target.closest('[data-tip]'))return;clearTimeout(ct);if(!r.classList.contains('warm')){clearTimeout(wt);wt=setTimeout(()=>r.classList.add('warm'),350)}});
  r.addEventListener('pointerleave',()=>{clearTimeout(wt);clearTimeout(ct);ct=setTimeout(()=>r.classList.remove('warm'),300)})})();
 
-// Botão "Animar": só aparece para quem tem movimento reduzido no sistema; a escolha fica salva no navegador.
+// "Animate" button: only shown to users with reduced motion set in their system; the choice is saved in the browser.
 function motionUI(){const b=$('#motionB');if(!b)return;b.hidden=!RMQ.matches;const on=MOTION_ON();b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=U_(on?'motionOff':'motionOn');b.title=U_('motionTip')}
 $('#motionB').addEventListener('click',()=>{const on=!MOTION_ON();try{localStorage.setItem('k8s-motion',on?'on':'off')}catch(e){}document.documentElement.classList.toggle('motion-on',on);motionUI();replay()});
 RMQ.addEventListener&&RMQ.addEventListener('change',()=>{motionUI();if(VIEW==='learn')replay()});

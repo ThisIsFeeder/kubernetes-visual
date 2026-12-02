@@ -1,34 +1,34 @@
-# ADR-006 — Validar os YAMLs das lições com kubeconform no CI
+# ADR-006 — Validate the lesson YAMLs with kubeconform in CI
 
-- **Status:** aceito e implementado (27/11/2026)
-- **Data:** 27/11/2026
-- **Contexto do plano:** `docs/IMPLEMENTATION_PLAN.md`, F3 e regra “não inventar”
+- **Status:** accepted and implemented (11/27/2026)
+- **Date:** 11/27/2026
+- **Plan context:** `docs/IMPLEMENTATION_PLAN.md`, F3 and the "don't make things up" rule
 
-## Contexto
+## Context
 
-O terminal simulado mostra 28 manifestos de exemplo (`js/term/files.js`): Pod, Deployment, StatefulSet, Service, Ingress, HTTPRoute, NetworkPolicy e outros. Eles são lidos por quem estuda e copiados para clusters reais. Um campo com nome errado ou fora do lugar passaria despercebido, porque nada no site aplica esses YAMLs num cluster.
+The simulated terminal shows 28 sample manifests (`js/term/files.js`): Pod, Deployment, StatefulSet, Service, Ingress, HTTPRoute, NetworkPolicy, and others. They are read by people studying and copied into real clusters. A misspelled or misplaced field would go unnoticed, because nothing on the site applies these YAMLs to a cluster.
 
-## Decisão
+## Decision
 
-1. **Extrator:** `tests/tools/extract-manifests.mjs` lê `FILES` e `FILEV` de `js/term/files.js` e grava um arquivo por manifesto em `build/manifests/` (pasta ignorada pelo git). Com `--k8s-version`, imprime a versão de referência de `data/meta.js` (hoje `1.37.0`), para o schema acompanhar o conteúdo.
-2. **Validação:** o job `manifests` do CI roda a imagem oficial `ghcr.io/yannh/kubeconform:v0.8.0` em modo `-strict` (campo desconhecido é erro), com:
-   - `-schema-location default` → schemas do Kubernetes em `yannh/kubernetes-json-schema` (`v1.37.0-standalone-strict`, conferido no repositório em 27/11/2026);
-   - o catálogo `datreeio/CRDs-catalog` para CRDs (HTTPRoute da Gateway API, `gateway.networking.k8s.io/httproute_v1.json`, também conferido).
-3. **Links:** o job `links` roda o `lycheeverse/lychee-action@v2.9.0` em todos os `.md`, ignorando endereços locais (`localhost`) e o LinkedIn, que bloqueia robôs.
-4. **Local:** `make manifests` faz o mesmo com Docker. Um teste unitário (`tests/unit/manifests.test.mjs`) faz uma checagem rápida sem rede: `apiVersion`, `kind`, `metadata.name` e nada de tabulação.
+1. **Extractor:** `tests/tools/extract-manifests.mjs` reads `FILES` and `FILEV` from `js/term/files.js` and writes one file per manifest to `build/manifests/` (a folder ignored by git). With `--k8s-version`, it prints the reference version from `data/meta.js` (today `1.37.0`), so the schema follows the content.
+2. **Validation:** the CI `manifests` job runs the official image `ghcr.io/yannh/kubeconform:v0.8.0` in `-strict` mode (an unknown field is an error), with:
+   - `-schema-location default` → Kubernetes schemas from `yannh/kubernetes-json-schema` (`v1.37.0-standalone-strict`, checked in the repository on 11/27/2026);
+   - the `datreeio/CRDs-catalog` catalog for CRDs (Gateway API HTTPRoute, `gateway.networking.k8s.io/httproute_v1.json`, also checked).
+3. **Links:** the `links` job runs `lycheeverse/lychee-action@v2.9.0` on all `.md` files, ignoring local addresses (`localhost`) and LinkedIn, which blocks bots.
+4. **Local:** `make manifests` does the same with Docker. A unit test (`tests/unit/manifests.test.mjs`) does a quick check without network: `apiVersion`, `kind`, `metadata.name`, and no tabs.
 
-## Verificação feita antes de ativar
+## Verification done before enabling
 
-Os 28 manifestos foram validados contra os mesmos schemas JSON `v1.37.0-standalone-strict` (e o da HTTPRoute) com o Ajv: 28 válidos. Um teste negativo, trocando `containerPort` por `containerPortt`, foi recusado como esperado.
+The 28 manifests were validated against the same `v1.37.0-standalone-strict` JSON schemas (and the HTTPRoute one) with Ajv: 28 valid. A negative test, replacing `containerPort` with `containerPortt`, was rejected as expected.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Instalar o kubeconform na imagem `dev`:** baixaria um binário a cada build da imagem; a imagem oficial no CI é mais simples e já tem versão fixa.
-- **Validar com `kubectl apply --dry-run=server`:** exige um cluster de verdade no CI; mais pesado e lento.
-- **Revisão manual:** é o que existia, e não escala.
+- **Install kubeconform in the `dev` image:** would download a binary on every image build; the official image in CI is simpler and already has a pinned version.
+- **Validate with `kubectl apply --dry-run=server`:** requires a real cluster in CI; heavier and slower.
+- **Manual review:** this is what existed, and it does not scale.
 
-## Consequências
+## Consequences
 
-- Mudar `K8S_REF` em `data/meta.js` muda automaticamente o schema usado.
-- Se um schema da versão ainda não estiver publicado, o job falha. É o comportamento desejado: a versão de referência precisa ter schema.
-- O job depende de rede (ghcr.io, raw.githubusercontent.com). Uma falha de rede aparece como erro do CI, não do conteúdo.
+- Changing `K8S_REF` in `data/meta.js` automatically changes the schema used.
+- If a schema for the version is not yet published, the job fails. This is the desired behavior: the reference version must have a schema.
+- The job depends on the network (ghcr.io, raw.githubusercontent.com). A network failure shows up as a CI error, not a content error.

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>សុវត្ថិភាព និង RBAC — Kubernetes Visual</title>
+<meta name="description" content="អ្នកណាអាចធ្វើអ្វីបានក្នុង cluster៖ អ្នកប្រើប្រាស់ ServiceAccount Role ClusterRole និង binding របស់វា។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rbac/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="សុវត្ថិភាព និង RBAC">
+<meta property="og:description" content="អ្នកណាអាចធ្វើអ្វីបានក្នុង cluster៖ អ្នកប្រើប្រាស់ ServiceAccount Role ClusterRole និង binding របស់វា។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="សុវត្ថិភាព និង RBAC">
+<meta name="twitter:description" content="អ្នកណាអាចធ្វើអ្វីបានក្នុង cluster៖ អ្នកប្រើប្រាស់ ServiceAccount Role ClusterRole និង binding របស់វា។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"សុវត្ថិភាព និង RBAC","description":"អ្នកណាអាចធ្វើអ្វីបានក្នុង cluster៖ អ្នកប្រើប្រាស់ ServiceAccount Role ClusterRole និង binding របស់វា។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rbac/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាព និងទិដ្ឋភាពទូទៅ · <a href="../../../en/lesson/rbac/" hreflang="en">English version</a></p>
+<h1>សុវត្ថិភាព និង RBAC</h1>
+<p class="lede">អ្នកណាអាចធ្វើអ្វីបានក្នុង cluster៖ អ្នកប្រើប្រាស់ ServiceAccount Role ClusterRole និង binding របស់វា។</p>
+<p class="chips"><span>13 នាទី</span><span>កម្រិតមធ្យម</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#rbac-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>មើលថាហេតុអ្វីការឱ្យគ្រប់គ្នាជា admin គឺគ្រោះថ្នាក់</li><li>យល់ពី authentication, authorization និង admission</li><li>បង្កើត Role និង RoleBinding</li><li>ដឹងពេលណាត្រូវប្រើ ClusterRole និង ClusterRoleBinding</li><li>ផ្តល់សិទ្ធិដល់ Pod ដោយ ServiceAccount</li><li>ការពារ Secret</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ដំបូង គ្រប់គ្នាជា admin</h3>
+<p>ឥឡូវហាងមានតំបន់ពីរក្នុង cluster បែងចែកដោយ Namespace៖ “shop” (គេហទំព័រ) និង “finance” (ការទូទាត់)។ Namespace ប្រៀបដូចថតឯកសារ៖ វាដាក់ធនធានរបស់ក្រុមមួយចូលគ្នា។</p>
+<p>ដើម្បីឱ្យសាមញ្ញ អ្នកអភិវឌ្ឍន៍ Ana និងរ៉ូបូត deploy (ci-bot) ត្រូវបានផ្តល់ cluster-admin៖ ពួកគេអាចអាន ផ្លាស់ប្តូរ និងលុបអ្វីៗទាំងអស់ក្នុង Namespace ណាក៏បាន។</p>
+<p class="nt good"><b>គួរដឹង:</b> Namespace តែម្នាក់ឯងមិនការពារអ្វីទេ។ វាគ្រាន់តែរៀបចំ ចំណែក RBAC ទើបជាអ្នកការពារ។</p>
+<pre><code>kubectl get clusterrolebindings</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>ពាក្យបញ្ជាតែមួយនៅកន្លែងខុស</h3>
+<p>Ana ចង់សម្អាត Pod សាកល្បងក្នុង Namespace របស់នាង ប៉ុន្តែ terminal របស់នាងចង្អុលទៅ “finance”។ kubectl delete pods --all តែមួយ ហើយការទូទាត់ដួល។</p>
+<p>គ្មាននរណាធ្វើដោយចេតនាអាក្រក់ទេ។ បញ្ហាគឺការចូលប្រើ៖ នាងអាចធ្វើអ្វីដែលការងាររបស់នាងមិនដែលត្រូវការ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> សិទ្ធិច្រើនពេកធ្វើឱ្យកំហុសវាយអក្សរណាមួយ ឬពាក្យសម្ងាត់ដែលលេចធ្លាយ ក្លាយជាឧបទ្ទវហេតុធ្ងន់ធ្ងរ។</p>
+<pre><code>kubectl delete pods --all -n finance</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>រាល់សំណើឆ្លងកាត់ច្រក 3</h3>
+<p>រាល់សំណើទៅ API server ឆ្លងកាត់បីដំណាក់កាលតាមលំដាប់។ Authentication៖ តើអ្នកជានរណា? (certificate, token ឬការចូលរបស់ក្រុមហ៊ុនតាម OIDC)។ Authorization៖ តើអ្នកមានសិទ្ធិធ្វើរឿងនេះទេ? (នេះជាកន្លែងដែល RBAC ចូលមក)។</p>
+<p>Admission៖ តើសំណើធ្វើតាមច្បាប់របស់ cluster ទេ? Admission controller អាចបដិសេធវា (ឧទាហរណ៍ Pod ដែលគ្មាន resource limit) ឬកែវាមុនរក្សាទុក។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ធ្លាក់ច្រកទីមួយ៖ 401 Unauthorized។ ជាប់ទីមួយ ហើយត្រូវបានបញ្ឈប់ត្រង់ទីពីរ៖ 403 Forbidden។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>អ្នកណាសួរ៖ user, group និង ServiceAccount</h3>
+<p>Kubernetes មិនមានបញ្ជីមនុស្សទេ។ user (ដូចជា “ana”) និង group របស់ពួកគេ (ដូចជា “devs”) មកពីខាងក្រៅ៖ ពី certificate ឬអ្នកផ្តល់ការចូល។</p>
+<p>កម្មវិធីដែលរត់ក្នុង cluster ប្រើ ServiceAccount ជំនួស៖ អត្តសញ្ញាណដែល Kubernetes ខ្លួនឯងបង្កើត មួយ ឬច្រើនក្នុងមួយ Namespace សម្រាប់រ៉ូបូត និង Pod។</p>
+<p class="nt good"><b>គួរដឹង:</b> ទាំងបីនេះហៅថា subject។ រាល់សិទ្ធិ RBAC ត្រូវបានផ្តល់ឱ្យ subject។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Role៖ បញ្ជីអ្វីដែលអនុញ្ញាត</h3>
+<p>Role គឺជាបញ្ជីច្បាប់ក្នុង Namespace មួយ។ ច្បាប់នីមួយៗប្រាប់ថាធនធានណា (pods, services, secrets…) និងសកម្មភាព (verb) ណា (get, list, watch, create, update, patch, delete)។</p>
+<p>នៅទីនេះ Role “pod-reader” ក្នុង Namespace shop អនុញ្ញាតតែ get, list និង watch លើ Pod ប៉ុណ្ណោះ។ វាមិនទាន់អនុវត្តចំពោះអ្នកណាទេ៖ វាគ្រាន់តែជាបញ្ជី។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> RBAC បន្ថែមតែសិទ្ធិប៉ុណ្ណោះ។ គ្មានច្បាប់ “ហាមឃាត់” ទេ៖ អ្វីដែលមិនមានក្នុង Role ណាមួយគឺត្រូវហាម។</p>
+<pre><code>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n shop</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>RoleBinding៖ ប្រគល់បញ្ជីឱ្យនរណាម្នាក់</h3>
+<p>RoleBinding ភ្ជាប់ Role ទៅ subject មួយ ឬច្រើន។ វាប្រៀបដូចការប្រគល់ប័ណ្ណត្រឹមត្រូវឱ្យមនុស្សត្រឹមត្រូវ។</p>
+<p>RoleBinding “ana-reader” ប្រាប់ថា៖ user ana ទទួលបាន Role pod-reader ក្នុង Namespace shop។ ឥឡូវច្បាប់នេះអនុវត្ត។</p>
+
+<pre><code>kubectl create rolebinding ana-reader --role=pod-reader --user=ana -n shop</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>អនុញ្ញាតនៅទីនេះ មិនមែននៅទីនោះ</h3>
+<p>Ana រាយ Pod របស់ហាង៖ ដំណើរការ។ នាងព្យាយាមលុប Pod ក្នុង finance៖ API server ឆ្លើយ 403 Forbidden ហើយគ្មានអ្វីកើតឡើងទេ។</p>
+<p>ដើម្បីពិនិត្យដោយគ្មានហានិភ័យ ប្រើ kubectl auth can-i។ ជាមួយ --as admin អាចសាកល្បងសិទ្ធិរបស់អ្នកផ្សេង។</p>
+<p class="nt good"><b>គួរដឹង:</b> គោលការណ៍សិទ្ធិតិចបំផុត (least privilege)៖ គ្រប់គ្នាទទួលបានតែអ្វីដែលការងាររបស់ខ្លួនត្រូវការ ហើយលើសពីនេះគ្មានទេ។</p>
+<pre><code>kubectl auth can-i delete pods -n finance --as ana</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>ClusterRole៖ ច្បាប់សម្រាប់ cluster ទាំងមូល</h3>
+<p>អ្វីខ្លះមិនស្ថិតក្នុង Namespace ណាទេ ដូចជា Node និង PersistentVolume។ ពេលខ្លះទៀត មានអ្នកត្រូវអានគ្រប់ Namespace។ នោះហើយជាមូលហេតុនៃ ClusterRole។</p>
+<p>Prometheus (ការតាមដាន) ត្រូវអានអ្វីៗទាំងអស់។ ClusterRoleBinding ភ្ជាប់ ClusterRole “view” ទៅ ServiceAccount របស់វា ទូទាំង cluster ទាំងមូល។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ClusterRoleBinding ទៅ cluster-admin គឺជាកូនសោមេរបស់ cluster។ ត្រួតពិនិត្យថាអ្នកណាមាន ជាប្រចាំ។</p>
+<pre><code>kubectl create clusterrolebinding monitor-view --clusterrole=view --serviceaccount=monitoring:prometheus</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>ClusterRole មួយ ច្រើន Namespace</h3>
+<p>ល្បិចងាយស្រួលមួយ៖ RoleBinding អាចចង្អុលទៅ ClusterRole។ បន្ទាប់មកច្បាប់របស់ ClusterRole អនុវត្តតែក្នុង Namespace របស់ RoleBinding នោះប៉ុណ្ណោះ។</p>
+<p>តាមរបៀបនេះ អ្នកសរសេរបញ្ជីម្តង (ClusterRole “view”) ហើយចែកតាម Namespace ដោយ RoleBinding មួយក្នុងមួយ Namespace។</p>
+
+<table><thead><tr><th>Binding</th><th>ចង្អុលទៅ</th><th>អនុវត្តក្នុង</th></tr></thead><tbody><tr><td>RoleBinding</td><td>Role</td><td>1 Namespace</td></tr><tr><td>RoleBinding</td><td>ClusterRole</td><td>1 Namespace</td></tr><tr><td>ClusterRoleBinding</td><td>ClusterRole</td><td>cluster ទាំងមូល</td></tr></tbody></table></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>Pod ក៏មានអត្តសញ្ញាណដែរ</h3>
+<p>រាល់ Pod រត់ជា ServiceAccount។ បើអ្នកមិនជ្រើសទេ វាប្រើ “default” របស់ Namespace ដែលគ្មានសិទ្ធិ RBAC។</p>
+<p>ពេលកម្មវិធីត្រូវនិយាយជាមួយ API server (operator ឧបករណ៍ deploy) បង្កើត ServiceAccount ផ្ទាល់ខ្លួនរបស់វា ផ្តល់ Role តូចមួយ ហើយកំណត់លើ Pod ដោយ serviceAccountName។</p>
+<p class="nt good"><b>គួរដឹង:</b> បើ Pod មិននិយាយជាមួយ API server កំណត់ automountServiceAccountToken: false។ អត្តសញ្ញាណតិចជាងនៅក្នុង container មានន័យថាហានិភ័យតិចជាងបើវាត្រូវបានលួចចូល។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ ប្រយ័ត្នជាមួយ Secret</h3>
+<p>Secret ផ្ទុកពាក្យសម្ងាត់ និងកូនសោ។ ប៉ុន្តែតាមលំនាំដើម មាតិការបស់វាគ្រាន់តែជា base64 ដែលជាការអ៊ិនកូដ មិនមែនការអ៊ិនគ្រីបទេ៖ អ្នកណាអាន Secret ក៏អានពាក្យសម្ងាត់ដែរ។</p>
+<p>ដូច្នេះសិទ្ធិ get ឬ list លើ secrets ស្មើនឹងមានពាក្យសម្ងាត់។ ហើយអ្នកណាដែលអាចបង្កើត Pod ក្នុង Namespace អាច mount Secret ណាក៏បានពីវាចូលក្នុង Pod។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើកការអ៊ិនគ្រីប etcd at rest កុំផ្តល់ list/get លើ secrets ដោយគ្មានតម្រូវការ ហើយចាំថា ClusterRole “view” ចេតនាទុក Secret ចោល។</p>
+<pre><code>kubectl auth can-i get secrets -n finance --as ana</code></pre></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ ផ្នែកនៃ RBAC</h3>
+<p>បង្កើតសិទ្ធិពីមូលដ្ឋាន៖ អប្បបរមាដែលត្រូវការ តាម Namespace ហើយត្រួតពិនិត្យជាប្រចាំ។</p>
+<p class="nt good"><b>គួរដឹង:</b> ក្នុងការប្រឡង៖ kubectl create role, create rolebinding និង auth can-i --as ដោះស្រាយកិច្ចការ RBAC ភាគច្រើនដោយមិនបាច់សរសេរ YAML ដោយដៃ។</p>
+<table><thead><tr><th>Object</th><th>វាជាអ្វី</th><th>វិសាលភាព</th></tr></thead><tbody><tr><td>Role</td><td>បញ្ជីច្បាប់</td><td>1 Namespace</td></tr><tr><td>ClusterRole</td><td>បញ្ជីច្បាប់</td><td>cluster ទាំងមូល</td></tr><tr><td>RoleBinding</td><td>ភ្ជាប់ច្បាប់ទៅអ្នកណា</td><td>1 Namespace</td></tr><tr><td>ClusterRoleBinding</td><td>ភ្ជាប់ច្បាប់ទៅអ្នកណា</td><td>cluster ទាំងមូល</td></tr><tr><td>ServiceAccount</td><td>អត្តសញ្ញាណសម្រាប់កម្មវិធី</td><td>1 Namespace</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#rbac-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/extend/" rel="prev">មេរៀនមុន: ផ្នែកបន្ថែម៖ CRI, CNI, CSI, CRD និង Operator</a><a href="../../../km/lesson/review/" rel="next">មេរៀនបន្ទាប់: ដាក់បញ្ចូលគ្នាទាំងអស់</a></nav>
+</main>
+</body>
+</html>

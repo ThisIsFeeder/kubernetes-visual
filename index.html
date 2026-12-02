@@ -7,14 +7,14 @@
 <meta name="description" content="Free, visual and interactive Kubernetes course in English and Khmer: step-by-step animated diagrams, a simulated kubectl terminal and tracks for the CKA, CKAD and CKS exams.">
 <meta name="author" content="Sovannareach">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <!-- Open Graph (LinkedIn, Facebook, WhatsApp) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Kubernetes Visual — learn Kubernetes by seeing it">
 <meta property="og:description" content="Free, visual and interactive Kubernetes course in English and Khmer: step-by-step animated diagrams, a simulated kubectl terminal and tracks for the CKA, CKAD and CKS exams.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Isometric diagram of a Kubernetes cluster with one node down and pods being recreated">
@@ -24,10 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kubernetes Visual — learn Kubernetes by seeing it">
 <meta name="twitter:description" content="Free, visual and interactive Kubernetes course in English and Khmer: step-by-step animated diagrams, a simulated kubectl terminal and tracks for the CKA, CKAD and CKS exams.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<!-- Dados estruturados (Schema.org) -->
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<!-- Structured data (Schema.org) -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Kubernetes Visual","description":"Free, visual and interactive Kubernetes course in English and Khmer: step-by-step animated diagrams, a simulated kubectl terminal and tracks for the CKA, CKAD and CKS exams.","url":"https://andrentfs.github.io/kubernetes-visual/","inLanguage":["pt-BR","en"],"isAccessibleForFree":true,"educationalLevel":"Beginner to Intermediate","teaches":["Kubernetes","CKA","CKAD"],"author":{"@type":"Person","name":"Sovannareach","url":"https://www.linkedin.com/in/sovannareach-darom-55b276188/"},"provider":{"@type":"Person","name":"Sovannareach","url":"https://www.linkedin.com/in/sovannareach-darom-55b276188/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT328M"}}
+{"@context":"https://schema.org","@type":"Course","name":"Kubernetes Visual","description":"Free, visual and interactive Kubernetes course in English and Khmer: step-by-step animated diagrams, a simulated kubectl terminal and tracks for the CKA, CKAD and CKS exams.","url":"https://thisisfeeder.github.io/kubernetes-visual/","inLanguage":["en","km"],"isAccessibleForFree":true,"educationalLevel":"Beginner to Intermediate","teaches":["Kubernetes","CKA","CKAD"],"author":{"@type":"Person","name":"Sovannareach","url":"https://www.linkedin.com/in/sovannareach-darom-55b276188/"},"provider":{"@type":"Person","name":"Sovannareach","url":"https://www.linkedin.com/in/sovannareach-darom-55b276188/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT328M"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+Khmer:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -51,8 +51,8 @@
 <section class="card stage">
 <div class="head"><div><div class="crumb" id="crumb"></div><h1 id="title"></h1><p class="lede" id="lede"></p></div><div class="chips" id="chips"></div></div>
 <div class="dia" id="dia">
-<div class="ovl"><div class="mets" id="mets"></div><div class="ctl"><button class="ib" id="motionB" type="button" hidden aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><path d="M10 12h8"/><path d="m15 8 4 4-4 4"/></svg><span></span></button><button class="ib" id="replay" type="button" data-ta="replay" aria-label="Repetir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="replay">Repetir</span></button><button class="ib" id="pause" type="button" aria-label="Pausar animação"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path id="pauseI" d="M9 5v14M15 5v14"/></svg><span id="pauseL">Pausar</span></button><button class="ib" id="full" type="button" data-ta="full" aria-label="Tela cheia"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div></div>
-<div class="svw" id="svw"><svg id="sv" role="img" aria-label="Diagrama isométrico do passo atual" preserveAspectRatio="xMidYMid meet">
+<div class="ovl"><div class="mets" id="mets"></div><div class="ctl"><button class="ib" id="motionB" type="button" hidden aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><path d="M10 12h8"/><path d="m15 8 4 4-4 4"/></svg><span></span></button><button class="ib" id="replay" type="button" data-ta="replay" aria-label="Repetir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="replay">Repetir</span></button><button class="ib" id="pause" type="button" aria-label="Pause animation"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path id="pauseI" d="M9 5v14M15 5v14"/></svg><span id="pauseL">Pause</span></button><button class="ib" id="full" type="button" data-ta="full" aria-label="Full screen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div></div>
+<div class="svw" id="svw"><svg id="sv" role="img" aria-label="Isometric diagram of the current step" preserveAspectRatio="xMidYMid meet">
 <defs id="defs"></defs>
 <rect id="gridr" fill="url(#iso)"/>
 <g id="bg"></g><g id="lk"></g><g id="pk"></g><g id="fg"></g></svg></div>
@@ -61,17 +61,17 @@
 </div>
 </section>
 <section class="card term" id="term" hidden></section>
-<section class="card trk"><div class="hd"><b data-t="inLesson">Nesta lição</b><span id="trkn"></span></div><div class="dots" id="dots"></div></section>
+<section class="card trk"><div class="hd"><b data-t="inLesson">In this lesson</b><span id="trkn"></span></div><div class="dots" id="dots"></div></section>
 </div>
 <section class="panel">
-<article class="card step"><div id="step"></div><div class="nav"><button class="pop back" id="prev" type="button">←<span data-t="back">Voltar</span></button><button class="pop go" id="next" type="button"><span id="nextL"></span><b>→</b></button><div class="keys"><kbd>←</kbd><kbd>→</kbd> <span data-t="kStep">passo</span> · <kbd>R</kbd> <span data-t="kReplay">repetir</span> · <kbd>Space</kbd> <span data-t="kPause">pausar</span></div></div></article>
+<article class="card step"><div id="step"></div><div class="nav"><button class="pop back" id="prev" type="button">←<span data-t="back">Back</span></button><button class="pop go" id="next" type="button"><span id="nextL"></span><b>→</b></button><div class="keys"><kbd>←</kbd><kbd>→</kbd> <span data-t="kStep">step</span> · <kbd>R</kbd> <span data-t="kReplay">repetir</span> · <kbd>Space</kbd> <span data-t="kPause">pause</span></div></div></article>
 <article class="card exam" id="exam" hidden></article>
-<article class="card learn"><h3 data-t="learn">Você vai aprender</h3><ul id="learn"></ul></article>
+<article class="card learn"><h3 data-t="learn">You will learn</h3><ul id="learn"></ul></article>
 </section>
 </div>
 <main class="cert" id="cert" hidden></main>
-<nav class="mnav"><button class="pop back" id="prev2" type="button" data-ta="back" aria-label="Voltar">←<span data-t="back">Voltar</span></button><button class="pop go" id="next2" type="button"><span id="nextL2"></span><b>→</b></button></nav>
-<!-- dados (sem lógica): certificações, cenas e textos -->
+<nav class="mnav"><button class="pop back" id="prev2" type="button" data-ta="back" aria-label="Back">←<span data-t="back">Back</span></button><button class="pop go" id="next2" type="button"><span id="nextL2"></span><b>→</b></button></nav>
+<!-- data (no logic): certifications, scenes and texts -->
 <footer class="igfoot"><div class="in">
 <div class="brand"><img class="ig-l" src="assets/igdisco-logo-light.png" width="50" height="44" alt="IGDISCO"><img class="ig-d" src="assets/igdisco-logo-dark.png" width="50" height="44" alt="" aria-hidden="true"><div><b>IGDISCO Co., Ltd.</b><span class="svc">DevOps | Infrastructure | Security | Cloud | Operations</span></div></div>
 <div>28th Floor, Time Square 3, St. 317 &amp; St. 355, Village 7, Sangkat Boeung Kak, Khan Toul Kork, Phnom Penh, Cambodia<br>+855 77 275 458 &nbsp;|&nbsp; <a href="mailto:info@igdisco.com">info@igdisco.com</a> &nbsp;|&nbsp; <a href="https://www.igdisco.com" target="_blank" rel="noopener">www.igdisco.com</a></div>
@@ -81,13 +81,13 @@
 <script src="data/certs.js"></script>
 <script src="data/scenes.js"></script>
 <script src="i18n/labels.js"></script>
-<!-- terminal simulado: dados por lição + arquivos de exemplo + motor -->
+<!-- simulated terminal: per-lesson data + sample files + engine -->
 <script src="js/term/lessons.js"></script>
 <script src="js/term/files.js"></script>
 <script src="js/term/engine.js"></script>
-<!-- aplicação (scripts clássicos, nesta ordem) -->
+<!-- application (classic scripts, in this order) -->
 <script src="js/geometry.js"></script>
-<!-- textos do idioma em uso + content.js, renderer.js e ui.js, carregados em ordem (ADR-003) -->
+<!-- texts for the active language + content.js, renderer.js and ui.js, loaded in order (ADR-003) -->
 <script src="js/boot.js"></script>
 </body>
 </html>

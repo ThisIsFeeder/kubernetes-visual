@@ -1,9 +1,9 @@
-# Desenvolvimento orientado a Docker — veja docs/adr/ADR-001-docker-first.md
+# Docker-driven development — see docs/adr/ADR-001-docker-first.md
 #
-#   make up        → site em http://localhost:8082 (lê os arquivos da pasta; edite e recarregue)
-#   make test      → testes unitários + paridade PT/EN + E2E (Playwright/Chromium)
-#   make shell     → terminal dentro do container de desenvolvimento
-#   make preview   → imagem fechada, igual ao que vai publicado, em http://localhost:8081
+#   make up        → site at http://localhost:8082 (reads the files from the folder; edit and reload)
+#   make test      → unit tests + KM/EN parity + E2E (Playwright/Chromium)
+#   make shell     → shell inside the development container
+#   make preview   → sealed image, identical to what gets published, at http://localhost:8081
 services:
   site:
     image: nginx:1.27-alpine
@@ -19,7 +19,7 @@ services:
       dockerfile: docker/Dockerfile.dev
     image: kubernetes-visual-dev
     init: true
-    ipc: host            # recomendado pelo Playwright para o Chromium
+    ipc: host            # recommended by Playwright for Chromium
     volumes:
       - ./:/app
       - node_modules:/app/node_modules

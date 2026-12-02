@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp — Kubernetes Visual</title>
+<meta name="description" content="node គ្រាន់តែជាម៉ាស៊ីន Linux មួយទៀត។ package តិចជាង port តិចជាង និងសិទ្ធិតិចជាង បូករួមទាំង profile របស់ kernel ដែលកំណត់អ្វីដែល container អាចធ្វើបាន។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/system/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp">
+<meta property="og:description" content="node គ្រាន់តែជាម៉ាស៊ីន Linux មួយទៀត។ package តិចជាង port តិចជាង និងសិទ្ធិតិចជាង បូករួមទាំង profile របស់ kernel ដែលកំណត់អ្វីដែល container អាចធ្វើបាន។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp">
+<meta name="twitter:description" content="node គ្រាន់តែជាម៉ាស៊ីន Linux មួយទៀត។ package តិចជាង port តិចជាង និងសិទ្ធិតិចជាង បូករួមទាំង profile របស់ kernel ដែលកំណត់អ្វីដែល container អាចធ្វើបាន។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp","description":"node គ្រាន់តែជាម៉ាស៊ីន Linux មួយទៀត។ package តិចជាង port តិចជាង និងសិទ្ធិតិចជាង បូករួមទាំង profile របស់ kernel ដែលកំណត់អ្វីដែល container អាចធ្វើបាន។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/system/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"កម្រិតខ្ពស់","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាពកម្រិតខ្ពស់ (CKS) · <a href="../../../en/lesson/system/" hreflang="en">English version</a></p>
+<h1>សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp</h1>
+<p class="lede">node គ្រាន់តែជាម៉ាស៊ីន Linux មួយទៀត។ package តិចជាង port តិចជាង និងសិទ្ធិតិចជាង បូករួមទាំង profile របស់ kernel ដែលកំណត់អ្វីដែល container អាចធ្វើបាន។</p>
+<p class="chips"><span>13 នាទី</span><span>កម្រិតខ្ពស់</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#system-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>កាត់បន្ថយ package, សេវា និង port របស់ node</li><li>ដឹងថា port ណាដែល Kubernetes ប្រើ</li><li>បិទអ្វីដែលនៅសល់ដោយ firewall</li><li>អនុវត្តអត្តសញ្ញាណសិទ្ធិតិចបំផុត</li><li>ប្រើ AppArmor និង seccomp ក្នុង pod</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>អ្វីដែលរត់នៅលើ node</h3>
+<p>ក្រៅពី kubelet និង containerd, node-1 រត់ sshd, apache2 ដែលនៅសល់ពីការសាកល្បង និង cups (ការបោះពុម្ព)។ រាល់សេវាគឺជា port បើកមួយ និងកម្មវិធីមួយទៀតដែលអាចមានកំហុស។</p>
+<p>ss -tlnp រាយ port TCP ដែលកំពុងស្តាប់ និងដំណើរការនៅពីក្រោយនីមួយៗ។</p>
+
+<pre><code>ss -tlnp</code></pre></section>
+<section class="st"><h3><span>ជំហាន 2 · ដំណោះស្រាយ</span>ការដកអ្វីដែលមិនចាំបាច់ចេញ</h3>
+<p>systemctl disable --now បញ្ឈប់សេវា ហើយដកវាចេញពីការ boot។ ប្រសិនបើមិនប្រើ package ទេ ដកវាចេញដោយ apt remove (ឬ package manager របស់ distribution អ្នក)។</p>
+<p>ធ្វើដូចគ្នាជាមួយអ្នកប្រើប្រាស់ compiler និងឧបករណ៍ដែលមានតែជួយអ្នកវាយប្រហារ។</p>
+
+<pre><code>systemctl disable --now apache2 cups</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>port ដែល Kubernetes ប្រើ</h3>
+<p>នៅលើ control plane៖ 6443 (API server), 2379-2380 (etcd), 10250 (kubelet), 10259 (scheduler) និង 10257 (controller-manager)។ នៅលើ worker៖ 10250 (kubelet) និងចន្លោះ NodePort 30000-32767។</p>
+<p>CNI របស់អ្នកអាចត្រូវការ port ផ្សេងទៀត៖ ពិនិត្យឯកសាររបស់វា។</p>
+
+<table><thead><tr><th>Port</th><th>Component</th></tr></thead><tbody><tr><td>6443</td><td>API server</td></tr><tr><td>2379-2380</td><td>etcd</td></tr><tr><td>10250</td><td>kubelet</td></tr><tr><td>10259</td><td>kube-scheduler</td></tr><tr><td>10257</td><td>kube-controller-manager</td></tr><tr><td>30000-32767</td><td>NodePort</td></tr></tbody></table></section>
+<section class="st"><h3><span>ជំហាន 4 · ដំណោះស្រាយ</span>បិទអ្វីដែលនៅសល់ដោយ firewall</h3>
+<p>ជាមួយ ufw៖ ufw default deny incoming បន្ទាប់មក ufw allow 6443/tcp (និង port ផ្សេងទៀតដែល node ត្រូវការ)។ នៅលើ cloud ធ្វើដូចគ្នាក្នុង security group។</p>
+<p>etcd គួរតែអាចចូលដល់បានដោយ API server តែប៉ុណ្ណោះ មិនដែលពីខាងក្រៅឡើយ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> មុន ufw enable អនុញ្ញាត port 22 ប្រសិនបើអ្នកភ្ជាប់តាម SSH បើមិនដូច្នេះទេអ្នកបាត់បង់ការចូលប្រើ។</p>
+<pre><code>ufw default deny incoming</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>អត្តសញ្ញាណ និងការចូលប្រើដែលមានសិទ្ធិតិចបំផុត</h3>
+<p>នៅលើ node៖ មានតែអ្នកប្រើប្រាស់ដែលអ្នកត្រូវការ SSH ដោយ key តែប៉ុណ្ណោះ និង sudo សម្រាប់អ្នកគ្រប់គ្រងតែប៉ុណ្ណោះ។ id ana បង្ហាញក្រុមរបស់អ្នកប្រើប្រាស់។</p>
+<p>នៅលើ cloud៖ IAM role របស់ម៉ាស៊ីនគួរមានតែសិទ្ធិដែល kubelet និង agent ប្រើ។ នៅក្នុង cluster ក៏ដូចគ្នាសម្រាប់ RBAC។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អ្នកវាយប្រហារដែលទៅដល់ node ទទួលមរតកអ្វីៗទាំងអស់ដែល node អាចធ្វើបាន រួមទាំងក្នុងគណនី cloud ផងដែរ។</p>
+<pre><code>id ana</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>AppArmor៖ ដាក់កម្រិតអ្វីដែលដំណើរការអាចចូលប្រើ</h3>
+<p>AppArmor គឺជាម៉ូឌុលសុវត្ថិភាពរបស់ kernel។ profile ប្រាប់ថាឯកសារ capability និងការចូលប្រើបណ្តាញណាដែលកម្មវិធីអាចប្រើ។</p>
+<p>profile ត្រូវបានផ្ទុកនៅលើ node (apparmor_parser -q file) ហើយ aa-status រាយអ្វីដែលបានផ្ទុក។ Kubernetes មិនផ្ទុក profile ទេ៖ ការនោះធ្វើនៅលើ node នីមួយៗ។</p>
+
+<pre><code>aa-status</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>ការអនុវត្ត profile ទៅ pod</h3>
+<p>នៅក្នុង securityContext របស់ pod ឬ container៖ appArmorProfile ជាមួយ type: Localhost និង localhostProfile: k8s-deny-write។ ក៏មានប្រភេទ RuntimeDefault និង Unconfined ដែរ។</p>
+<p>ជាមួយ profile ដែលបដិសេធការសរសេរ kubectl exec web -- touch /tmp/x បរាជ័យដោយ Permission denied៖ kernel បានរារាំងវា។</p>
+
+<pre><code>kubectl exec web -- touch /tmp/x</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ profile ត្រូវតែមាននៅលើ node គ្រប់ទី</h3>
+<p>Pod web-2 ធ្លាក់ទៅ worker-2 ដែលមិនបានផ្ទុក profile។ kubelet បដិសេធមិនចាប់ផ្តើម pod ហើយ kubectl describe បង្ហាញកំហុស AppArmor។</p>
+<p>ផ្ទុក profile លើ node ទាំងអស់ដែលអាចទទួល pod ឬភ្ជាប់ pod ទៅ node ត្រឹមត្រូវដោយ nodeSelector ឬ affinity។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> profile ដែលផ្ទុកដោយដៃបាត់ពេល reboot ប្រសិនបើឯកសាររបស់វាមិនស្ថិតនៅក្នុង /etc/apparmor.d។</p>
+<pre><code>kubectl describe pod web-2</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>seccomp៖ ចម្រោះការហៅទៅ kernel</h3>
+<p>seccomp កំណត់ថា system call (syscall) ណាដែល container អាចហៅ។ seccompProfile ជាមួយ type: RuntimeDefault ប្រើ profile លំនាំដើមរបស់ container runtime ដែលរារាំងការហៅដែលគ្រោះថ្នាក់ និងកម្រ។</p>
+<p>សម្រាប់ profile ផ្ទាល់ខ្លួន ប្រើ type: Localhost ជាមួយ localhostProfile កំណត់ទៅផ្លូវឯកសារក្រោម /var/lib/kubelet/seccomp នៅលើ node។</p>
+<p class="nt good"><b>គួរដឹង:</b> Pod Security Standard កម្រិត restricted តម្រូវឱ្យមាន RuntimeDefault។ វាជាជម្រើសមានសុវត្ថិភាពសម្រាប់ស្ទើរតែគ្រប់កម្មវិធី។</p></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ node ដែលមានផ្ទៃតិចជាង</h3>
+<p>ដកអ្វីដែលមិនប្រើចេញពី node បិទ port ដែលនៅសល់ ហើយកំណត់ container នីមួយៗដោយ AppArmor និង seccomp។</p>
+
+<table><thead><tr><th>ស្រទាប់</th><th>ឧបករណ៍</th></tr></thead><tbody><tr><td>Package និងសេវា</td><td>systemctl, apt</td></tr><tr><td>Port</td><td>ss -tlnp, ufw, security group</td></tr><tr><td>អត្តសញ្ញាណ</td><td>users, sudo, IAM, RBAC</td></tr><tr><td>ឯកសារ និង capability</td><td>AppArmor</td></tr><tr><td>Syscall</td><td>seccomp</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#system-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/hardening/" rel="prev">មេរៀនមុន: សុវត្ថិភាព cluster៖ CIS, API, token, metadata និង TLS</a><a href="../../../km/lesson/isolation/" rel="next">មេរៀនបន្ទាប់: ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS</a></nav>
+</main>
+</body>
+</html>

@@ -6,26 +6,26 @@
 <title>Workloads: DaemonSet, StatefulSet, Job and more — Kubernetes Visual</title>
 <meta name="description" content="Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/workloads/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Workloads: DaemonSet, StatefulSet, Job and more">
 <meta property="og:description" content="Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Workloads: DaemonSet, StatefulSet, Job and more">
 <meta name="twitter:description" content="Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Workloads: DaemonSet, StatefulSet, Job and more","description":"Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Workloads: DaemonSet, StatefulSet, Job and more","description":"Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/workloads/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../km/lesson/workloads/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>Workloads: DaemonSet, StatefulSet, Job and more</h1>
 <p class="lede">Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.</p>
 <p class="chips"><span>14 min</span><span>Intermediate</span><span>12 steps</span></p>
@@ -73,7 +73,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>A Job runs pods until the task is done, then stops. completions says how many times it must succeed; parallelism, how many run at once.</p>
 <p>Job pods use restartPolicy Never or OnFailure. When they finish they stay Completed so you can read the logs.</p>
 
-<pre><code>kubectl create job relatorio --image=busybox -- sh -c &quot;echo ok&quot;</code></pre></section>
+<pre><code>kubectl create job report --image=busybox -- sh -c &quot;echo ok&quot;</code></pre></section>
 <section class="st"><h3><span>Step 6 · Problem</span>When the Job fails</h3>
 <p>If the pods fail, the Job retries, waiting longer each time. After backoffLimit attempts (6 by default), it gives up and marks the Job Failed.</p>
 <p>activeDeadlineSeconds caps the total time, and ttlSecondsAfterFinished deletes the Job on its own after a while.</p>
@@ -96,9 +96,9 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>You run two complete Deployments: blue (v1, in production) and green (v2, new). The Service points to one of them through the version label.</p>
 <p>When green is tested, change the Service selector to version=v2. The switch is instant, and going back is just changing the selector again.</p>
 <p class="nt good"><b>Good to know:</b> It costs double the pods during the switch, but rollback takes a second.</p>
-<pre><code>kubectl patch svc loja -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;version&quot;:&quot;v2&quot;}}}'</code></pre></section>
+<pre><code>kubectl patch svc shop -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;version&quot;:&quot;v2&quot;}}}'</code></pre></section>
 <section class="st"><h3><span>Step 11 · Concept</span>Canary: testing with a few customers</h3>
-<p>Two Deployments with the same app=loja label: three v1 pods and one v2 pod. The Service sends traffic to all four, so roughly 25% of customers use the new version.</p>
+<p>Two Deployments with the same app=shop label: three v1 pods and one v2 pod. The Service sends traffic to all four, so roughly 25% of customers use the new version.</p>
 <p>If all goes well, raise v2’s replicas and lower v1’s until the switch is complete.</p>
 <p class="nt good"><b>Good to know:</b> For exact percentages without juggling replicas, the Gateway API supports weights on routes.</p></section>
 <section class="st"><h3><span>Step 12 · Summary</span>Summary: which workload to use</h3>

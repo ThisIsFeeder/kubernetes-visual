@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត — Kubernetes Visual</title>
+<meta name="description" content="មិនមែនគ្រប់កម្មវិធីសុទ្ធតែជា Deployment ទេ។ agent, database, កិច្ចការដែលចប់ និងយុទ្ធសាស្ត្រ release។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/workloads/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត">
+<meta property="og:description" content="មិនមែនគ្រប់កម្មវិធីសុទ្ធតែជា Deployment ទេ។ agent, database, កិច្ចការដែលចប់ និងយុទ្ធសាស្ត្រ release។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត">
+<meta name="twitter:description" content="មិនមែនគ្រប់កម្មវិធីសុទ្ធតែជា Deployment ទេ។ agent, database, កិច្ចការដែលចប់ និងយុទ្ធសាស្ត្រ release។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត","description":"មិនមែនគ្រប់កម្មវិធីសុទ្ធតែជា Deployment ទេ។ agent, database, កិច្ចការដែលចប់ និងយុទ្ធសាស្ត្រ release។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/workloads/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/workloads/" hreflang="en">English version</a></p>
+<h1>Workload៖ DaemonSet, StatefulSet, Job និងច្រើនទៀត</h1>
+<p class="lede">មិនមែនគ្រប់កម្មវិធីសុទ្ធតែជា Deployment ទេ។ agent, database, កិច្ចការដែលចប់ និងយុទ្ធសាស្ត្រ release។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតមធ្យម</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#workloads-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>ជ្រើសរើស workload ត្រឹមត្រូវសម្រាប់ករណីនីមួយៗ</li><li>ប្រើ DaemonSet សម្រាប់ pod មួយក្នុងមួយ node</li><li>យល់ពី StatefulSet៖ ឈ្មោះថេរ លំដាប់ និងឌីស្កី</li><li>ដំណើរការកិច្ចការដោយ Job និង CronJob</li><li>ប្រើ init container និង sidecar</li><li>ធ្វើ blue/green និង canary ដោយមូលដ្ឋាន Kubernetes</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>Deployment៖ សម្រាប់កម្មវិធី stateless</h3>
+<p>Deployment ល្អឥតខ្ចោះសម្រាប់កម្មវិធី stateless ដូចជា API របស់ហាង៖ replica ទាំងអស់ដូចគ្នា ហើយអាចប្តូរមួយជាមួយមួយទៀតបាន។</p>
+<p>ប៉ុន្តែមានករណីខ្លះមិនសមស្រប៖ agent ដែលត្រូវដំណើរការលើគ្រប់ម៉ាស៊ីន database ដែល replica នីមួយៗខុសគ្នា កិច្ចការដែលគួរតែចប់។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>DaemonSet៖ pod មួយលើគ្រប់ node</h3>
+<p>DaemonSet ធានាថាមាន pod តែមួយយ៉ាងពិតប្រាកដលើគ្រប់ node (ឬលើគ្រប់ node ដែលត្រូវនឹង selector)។ នៅពេល node ថ្មីចូលរួម វាទទួលបាន pod របស់វាភ្លាមៗ។</p>
+<p>វាជាឧបករណ៍ត្រឹមត្រូវសម្រាប់ log agent (Fluent Bit) ការតាមដាន (node-exporter) និងបណ្តាញ (CNI ខ្លួនឯង និង kube-proxy)។</p>
+<p class="nt good"><b>គួរដឹង:</b> DaemonSet មិនអើពើចំនួន replica ទេ៖ ចំនួន node កំណត់ថាមាន pod ប៉ុន្មាន។</p>
+<pre><code>kubectl get ds -A</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>StatefulSet៖ replica នីមួយៗមានតែមួយគត់</h3>
+<p>database ត្រូវការឱ្យ replica នីមួយៗមានអត្តសញ្ញាណថេរ។ StatefulSet បង្កើត pod ដែលមានឈ្មោះស្ថិរភាព (db-0, db-1, db-2) ហើយជាមួយ volumeClaimTemplates មាន PVC ផ្ទាល់ខ្លួនសម្រាប់ម្នាក់ៗ។</p>
+<p>បើ db-1 ស្លាប់ db-1 ថ្មីកើតឡើង ហើយ mount ឌីស្កី data-db-1 ដដែល។ headless Service ផ្តល់អាសយដ្ឋាន db-1.db ដល់ replica នីមួយៗ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Deployment៖ replica ដែលជំនួសគ្នាបាន។ StatefulSet៖ replica ដែលមានឈ្មោះ លំដាប់ និងឌីស្កីផ្ទាល់ខ្លួន។</p></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>StatefulSet ចាប់ផ្តើមតាមលំដាប់</h3>
+<p>តាមលំនាំដើម StatefulSet ចាប់ផ្តើម db-0 រង់ចាំរហូតដល់វាត្រៀមខ្លួន បន្ទាប់មក db-1 ហើយទើប db-2។ ដើម្បីបិទ ឬបង្រួម វាដំណើរការបញ្ច្រាស។</p>
+<p>នោះអនុញ្ញាតឱ្យ database ជ្រើសរើស primary របស់វាមុនពេល replica ចូលរួម។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Job៖ កិច្ចការដែលចប់</h3>
+<p>Job ដំណើរការ pod រហូតដល់កិច្ចការបញ្ចប់ រួចឈប់។ completions ប្រាប់ថាត្រូវជោគជ័យប៉ុន្មានដង parallelism ប៉ុន្មានដំណើរការក្នុងពេលតែមួយ។</p>
+<p>pod របស់ Job ប្រើ restartPolicy Never ឬ OnFailure។ ពេលចប់ ពួកវានៅជា Completed ដើម្បីឱ្យអ្នកអាន log បាន។</p>
+
+<pre><code>kubectl create job report --image=busybox -- sh -c &quot;echo ok&quot;</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · បញ្ហា</span>ពេល Job បរាជ័យ</h3>
+<p>បើ pod បរាជ័យ Job ព្យាយាមម្តងទៀត ដោយរង់ចាំយូរជាងមុនរាល់ដង។ បន្ទាប់ពីព្យាយាម backoffLimit ដង (លំនាំដើម 6) វាបោះបង់ ហើយសម្គាល់ Job ជា Failed។</p>
+<p>activeDeadlineSeconds កំណត់ពេលសរុប ហើយ ttlSecondsAfterFinished លុប Job ដោយខ្លួនឯងក្រោយមួយរយៈ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើគ្មាន backoffLimit ឬ deadline Job ដែលមាន bug អាចបន្តបង្កើត pod យូរ។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>CronJob៖ កិច្ចការតាមកាលវិភាគ</h3>
+<p>CronJob បង្កើត Job ថ្មីរាល់ពេលកំណត់។ ទម្រង់គឺ Linux cron៖ &quot;0 3 * * *&quot; គឺរាល់ថ្ងៃម៉ោង 3 ព្រឹក។</p>
+<p>concurrencyPolicy ប្រាប់ថាត្រូវធ្វើអ្វីបើការដំណើរការមុនមិនទាន់ចប់៖ អនុញ្ញាត (Allow) រំលង (Forbid) ឬជំនួស (Replace)។</p>
+
+<table><thead><tr><th>កន្សោម</th><th>ពេលណា</th></tr></thead><tbody><tr><td>*/5 * * * *</td><td>រាល់ 5 នាទី</td></tr><tr><td>0 3 * * *</td><td>រាល់ថ្ងៃម៉ោង 3 ព្រឹក</td></tr><tr><td>0 0 * * 0</td><td>ថ្ងៃអាទិត្យ ម៉ោងពាក់កណ្តាលអធ្រាត្រ</td></tr></tbody></table>
+<pre><code>kubectl create cronjob backup --image=busybox --schedule=&quot;0 3 * * *&quot; -- sh -c &quot;date&quot;</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>Init container៖ រៀបចំជាមុនសិន</h3>
+<p>init container ដំណើរការមុន container ចម្បង ម្តងមួយៗ ហើយត្រូវតែបញ្ចប់ដោយជោគជ័យ។ មានតែពេលនោះទេទើបកម្មវិធីចាប់ផ្តើម។</p>
+<p>ការប្រើប្រាស់ធម្មតា៖ រង់ចាំ database ឆ្លើយតប ទាញយក config កែសិទ្ធិរបស់ volume។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> pod ជាប់ក្នុង Init:0/1? init container មិនទាន់ចប់។ អាន log របស់វាដោយ kubectl logs pod -c init-name។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>Sidecar និងលំនាំផ្សេងទៀត</h3>
+<p>sidecar ដំណើរការក្បែរកម្មវិធីក្នុង pod តែមួយ៖ proxy, log collector។ ក្នុងទម្រង់ native វាត្រូវបានប្រកាសក្នុង initContainers ជាមួយ restartPolicy: Always៖ វាចាប់ផ្តើមមុនកម្មវិធី ហើយបន្តដំណើរការជាមួយវា។</p>
+<p>លំនាំផ្សេងទៀត៖ adapter (បកប្រែលទ្ធផលរបស់កម្មវិធីទៅជាទម្រង់ផ្សេង) និង ambassador (proxy ក្នុងស្រុកទៅកាន់សេវាខាងក្រៅ)។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>Blue/green៖ ប្តូរអ្វីៗទាំងអស់ក្នុងពេលតែមួយ</h3>
+<p>អ្នកដំណើរការ Deployment ពេញលេញពីរ៖ blue (v1 ក្នុង production) និង green (v2 ថ្មី)។ Service ចង្អុលទៅមួយក្នុងចំណោមពួកវាតាមរយៈ label version។</p>
+<p>នៅពេល green ត្រូវបានសាកល្បង សូមប្តូរ selector របស់ Service ទៅ version=v2។ ការប្តូរគឺភ្លាមៗ ហើយការត្រឡប់ក្រោយគ្រាន់តែប្តូរ selector ម្តងទៀត។</p>
+<p class="nt good"><b>គួរដឹង:</b> វាចំណាយ pod ទ្វេដងក្នុងអំឡុងពេលប្តូរ ប៉ុន្តែ rollback ចំណាយតែមួយវិនាទី។</p>
+<pre><code>kubectl patch svc shop -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;version&quot;:&quot;v2&quot;}}}'</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · គំនិតគោល</span>Canary៖ សាកល្បងជាមួយអតិថិជនមួយចំនួនតូច</h3>
+<p>Deployment ពីរដែលមាន label app=shop ដូចគ្នា៖ pod v1 បី និង pod v2 មួយ។ Service ផ្ញើ traffic ទៅទាំងបួន ដូច្នេះប្រហែល 25% នៃអតិថិជនប្រើកំណែថ្មី។</p>
+<p>បើអ្វីៗល្អ ដំឡើង replica របស់ v2 ហើយបន្ថយរបស់ v1 រហូតដល់ការប្តូរពេញលេញ។</p>
+<p class="nt good"><b>គួរដឹង:</b> សម្រាប់ភាគរយច្បាស់លាស់ដោយមិនបាច់លៃ replica Gateway API គាំទ្រទម្ងន់លើ route។</p></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ ត្រូវប្រើ workload មួយណា</h3>
+<p>ជ្រើសរើសតាមលក្ខណៈនៃការងារ មិនមែនតាមទម្លាប់ទេ។</p>
+
+<table><thead><tr><th>Workload</th><th>ប្រើសម្រាប់</th></tr></thead><tbody><tr><td>Deployment</td><td>កម្មវិធី stateless</td></tr><tr><td>StatefulSet</td><td>database និងកម្មវិធីដែលមានអត្តសញ្ញាណ</td></tr><tr><td>DaemonSet</td><td>agent មួយក្នុងមួយ node</td></tr><tr><td>Job</td><td>កិច្ចការដែលចប់</td></tr><tr><td>CronJob</td><td>កិច្ចការតាមកាលវិភាគ</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#workloads-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/pods/" rel="prev">មេរៀនមុន: Pod និង Deployment</a><a href="../../../km/lesson/config/" rel="next">មេរៀនបន្ទាប់: ConfigMaps, Secrets និង SecurityContext</a></nav>
+</main>
+</body>
+</html>

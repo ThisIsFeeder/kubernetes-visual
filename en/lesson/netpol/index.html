@@ -6,26 +6,26 @@
 <title>NetworkPolicy — Kubernetes Visual</title>
 <meta name="description" content="By default every pod talks to every pod. NetworkPolicies are the firewall between them. Lesson from the visual, interactive Kubernetes course.">
 <meta name="author" content="Sovannareach">
-<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/">
-<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/netpol/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/netpol/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="NetworkPolicy">
 <meta property="og:description" content="By default every pod talks to every pod. NetworkPolicies are the firewall between them.">
-<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/">
-<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="km_KH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NetworkPolicy">
 <meta name="twitter:description" content="By default every pod talks to every pod. NetworkPolicies are the firewall between them.">
-<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NetworkPolicy","description":"By default every pod talks to every pod. NetworkPolicies are the firewall between them.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NetworkPolicy","description":"By default every pod talks to every pod. NetworkPolicies are the firewall between them.","url":"https://thisisfeeder.github.io/kubernetes-visual/en/lesson/netpol/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
 <style>
 body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
@@ -43,7 +43,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/netpol/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../km/lesson/netpol/" hreflang="km">ខ្មែរ (Khmer)</a></p>
 <h1>NetworkPolicy</h1>
 <p class="lede">By default every pod talks to every pod. NetworkPolicies are the firewall between them.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
@@ -53,7 +53,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <ul><li>See the risk of “everything open”</li><li>Understand how a policy selects pods</li><li>Apply default deny and open only what’s needed</li><li>Use namespaceSelector and ports</li><li>Avoid the AND vs OR mix-up</li><li>Not break DNS with egress</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>With no policy, anyone reaches the database</h3>
-<p>The database is in the dados namespace. The website is in loja. And a forgotten test pod is in teste.</p>
+<p>The database is in the data namespace. The website is in shop. And a forgotten test pod is in test.</p>
 <p>With no NetworkPolicy, all of them can connect to the database, including the test pod. If it’s compromised, the attacker is one step from the data.</p>
 <p class="nt warn"><b>Watch out:</b> The Kubernetes network model is “everything talks to everything”. Isolation is your job.</p></section>
 <section class="st"><h3><span>Step 2 · Concept</span>What a NetworkPolicy does</h3>
@@ -62,7 +62,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt warn"><b>Watch out:</b> The CNI enforces the rules. With a CNI that lacks support (like plain Flannel), the policy is accepted and simply ignored.</p></section>
 <section class="st"><h3><span>Step 3 · Solution</span>Default deny: close everything</h3>
 <p>The first policy is usually the simplest: podSelector: {} (every pod in the namespace) with policyTypes: [Ingress] and no rules.</p>
-<p>Result: nobody gets into any pod in the dados namespace. Not even the website. Now you open only what’s needed.</p>
+<p>Result: nobody gets into any pod in the data namespace. Not even the website. Now you open only what’s needed.</p>
 
 <pre><code>kubectl apply -f deny-all.yaml</code></pre></section>
 <section class="st"><h3><span>Step 4 · Solution</span>Opening only for who needs it</h3>
@@ -70,32 +70,32 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Policies add up: whatever any of them allows, passes. The website talks to the database again; the test pod stays blocked.</p>
 <p class="nt key"><b>Key idea:</b> Policies only allow, never deny. The blocking comes from the pod being selected; the rules open exceptions.</p></section>
 <section class="st"><h3><span>Step 5 · Concept</span>Allowing by namespace</h3>
-<p>A podSelector alone in from only looks at the policy’s own namespace. Since the website is in loja, you need a namespaceSelector.</p>
-<p>Namespaces get the automatic label kubernetes.io/metadata.name. A namespaceSelector with kubernetes.io/metadata.name: loja allows that namespace’s pods.</p>
+<p>A podSelector alone in from only looks at the policy’s own namespace. Since the website is in shop, you need a namespaceSelector.</p>
+<p>Namespaces get the automatic label kubernetes.io/metadata.name. A namespaceSelector with kubernetes.io/metadata.name: shop allows that namespace’s pods.</p>
 </section>
 <section class="st"><h3><span>Step 6 · Concept</span>Opening only the right port</h3>
 <p>In ports, you restrict protocol and port: TCP 5432 for PostgreSQL. The pod’s other ports stay closed, even for whoever is allowed.</p>
 <p>That limits the damage if the website is compromised: the attacker can only reach the database on the database port.</p>
 </section>
 <section class="st"><h3><span>Step 7 · Trade-off</span>Trade-off: the AND vs OR trap</h3>
-<p>Inside one item of from, namespaceSelector and podSelector together mean AND: pods with app=web inside the loja namespace.</p>
-<p>In two separate items (with two dashes), they mean OR: any pod in the loja namespace, or any pod with app=web in any namespace. Then the web pod in the teste namespace gets in.</p>
+<p>Inside one item of from, namespaceSelector and podSelector together mean AND: pods with app=web inside the shop namespace.</p>
+<p>In two separate items (with two dashes), they mean OR: any pod in the shop namespace, or any pod with app=web in any namespace. Then the web pod in the test namespace gets in.</p>
 <p class="nt warn"><b>Watch out:</b> One extra dash in the YAML changes the rule completely. Check with kubectl describe networkpolicy.</p></section>
 <section class="st"><h3><span>Step 8 · Problem</span>Egress: don’t forget DNS</h3>
-<p>A default-deny egress policy in the loja namespace blocks everything leaving the pods, including queries to CoreDNS.</p>
+<p>A default-deny egress policy in the shop namespace blocks everything leaving the pods, including queries to CoreDNS.</p>
 <p>The website can’t even find the database’s IP. The errors look like naming problems (“could not resolve”), not like a firewall.</p>
 <p class="nt warn"><b>Watch out:</b> Every restrictive egress policy must allow UDP and TCP on port 53 to kube-system.</p></section>
 <section class="st"><h3><span>Step 9 · Solution</span>Testing the policy</h3>
-<p>Allow DNS (port 53) and the database (5432) in the website’s egress, and test from inside the pod: kubectl exec web -- nc -zv -w 2 db.dados 5432.</p>
+<p>Allow DNS (port 53) and the database (5432) in the website’s egress, and test from inside the pod: kubectl exec web -- nc -zv -w 2 db.data 5432.</p>
 <p>A connection blocked by a NetworkPolicy usually doesn’t error right away: it times out. So always use a short timeout when testing.</p>
 
-<pre><code>kubectl exec web -- nc -zv -w 2 db.dados 5432</code></pre></section>
+<pre><code>kubectl exec web -- nc -zv -w 2 db.data 5432</code></pre></section>
 <section class="st"><h3><span>Step 10 · Summary</span>Summary: building a pod firewall</h3>
 <p>Close everything with default deny, then open exactly what’s needed, in both directions.</p>
 
 <table><thead><tr><th>Field</th><th>What for</th></tr></thead><tbody><tr><td>podSelector</td><td>Which pods the rule protects</td></tr><tr><td>policyTypes</td><td>Ingress, Egress or both</td></tr><tr><td>from / to</td><td>Who may talk</td></tr><tr><td>namespaceSelector</td><td>Filters by namespace</td></tr><tr><td>ports</td><td>Protocol and port</td></tr></tbody></table></section>
 <a class="cta" href="../../../?lang=en#netpol-1">▶ Open the interactive lesson</a>
-<nav class="pn"><a href="../../../en/lesson/network/" rel="prev">Previous lesson: Cluster networking: CNI, Services and CoreDNS</a><a href="../../../en/lesson/escala/" rel="next">Next lesson: Autoscaling</a></nav>
+<nav class="pn"><a href="../../../en/lesson/network/" rel="prev">Previous lesson: Cluster networking: CNI, Services and CoreDNS</a><a href="../../../en/lesson/scaling/" rel="next">Next lesson: Autoscaling</a></nav>
 </main>
 </body>
 </html>

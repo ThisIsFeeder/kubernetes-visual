@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS — Kubernetes Visual</title>
+<meta name="description" content="ការការពារទិន្នន័យ និងការញែកក្រុមដែលចែករំលែក cluster ជាមួយគ្នា៖ Secrets ដែលអ៊ិនគ្រីបក្នុង etcd, ក្រុមដែលញែកដាច់ពីគ្នា, container ក្នុង sandbox និងចរាចរណ៍ដែលអ៊ិនគ្រីបរវាង pod។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/isolation/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS">
+<meta property="og:description" content="ការការពារទិន្នន័យ និងការញែកក្រុមដែលចែករំលែក cluster ជាមួយគ្នា៖ Secrets ដែលអ៊ិនគ្រីបក្នុង etcd, ក្រុមដែលញែកដាច់ពីគ្នា, container ក្នុង sandbox និងចរាចរណ៍ដែលអ៊ិនគ្រីបរវាង pod។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS">
+<meta name="twitter:description" content="ការការពារទិន្នន័យ និងការញែកក្រុមដែលចែករំលែក cluster ជាមួយគ្នា៖ Secrets ដែលអ៊ិនគ្រីបក្នុង etcd, ក្រុមដែលញែកដាច់ពីគ្នា, container ក្នុង sandbox និងចរាចរណ៍ដែលអ៊ិនគ្រីបរវាង pod។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS","description":"ការការពារទិន្នន័យ និងការញែកក្រុមដែលចែករំលែក cluster ជាមួយគ្នា៖ Secrets ដែលអ៊ិនគ្រីបក្នុង etcd, ក្រុមដែលញែកដាច់ពីគ្នា, container ក្នុង sandbox និងចរាចរណ៍ដែលអ៊ិនគ្រីបរវាង pod។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/isolation/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"កម្រិតខ្ពស់","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / សុវត្ថិភាពកម្រិតខ្ពស់ (CKS) · <a href="../../../en/lesson/isolation/" hreflang="en">English version</a></p>
+<h1>ការញែកដាច់ និងការអ៊ិនគ្រីប៖ Secrets, sandbox និង mTLS</h1>
+<p class="lede">ការការពារទិន្នន័យ និងការញែកក្រុមដែលចែករំលែក cluster ជាមួយគ្នា៖ Secrets ដែលអ៊ិនគ្រីបក្នុង etcd, ក្រុមដែលញែកដាច់ពីគ្នា, container ក្នុង sandbox និងចរាចរណ៍ដែលអ៊ិនគ្រីបរវាង pod។</p>
+<p class="chips"><span>14 នាទី</span><span>កម្រិតខ្ពស់</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#isolation-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>មើលថាហេតុអ្វី Secrets មិនត្រូវបានអ៊ិនគ្រីបតាមលំនាំដើម</li><li>បើកការអ៊ិនគ្រីបនៅពេលផ្ទុក (encryption at rest)</li><li>កំណត់ថាអ្នកណាអាចអាន Secrets</li><li>ញែកក្រុមនៅក្នុង cluster ដែលចែករំលែក</li><li>រត់ pod ក្នុង sandbox ដោយប្រើ RuntimeClass</li><li>អ៊ិនគ្រីបចរាចរណ៍រវាង pod</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>ក្រុមពីរ cluster មួយ</h3>
+<p>ក្រុម A និង B ចែករំលែក cluster ដោយម្នាក់ៗនៅក្នុង namespace របស់ខ្លួន។ ទាំងពីរទុកពាក្យសម្ងាត់ក្នុង Secrets ដែល API server សរសេរទៅ etcd។</p>
+<p>សំណួរ CKS គឺ៖ តើអ្នកណាអាចអានពាក្យសម្ងាត់ទាំងនោះ ហើយក្រុមមួយអាចប៉ះពាល់ក្រុមមួយទៀតបានប៉ុណ្ណា?</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>Secret គឺ base64 មិនមែនការអ៊ិនគ្រីបទេ</h3>
+<p>តាមលំនាំដើម API server សរសេរ Secrets ទៅ etcd ដោយមិនអ៊ិនគ្រីប។ អ្នកដែលមានសិទ្ធិចូលប្រើ etcd ឬ backup របស់វា អានពាក្យសម្ងាត់បានដោយផ្ទាល់៖ etcdctl get /registry/secrets/shop/db-pass។</p>
+<p>base64 នៅក្នុង YAML គ្រាន់តែជាការបំប្លែងទម្រង់ (encoding) ប៉ុណ្ណោះ៖ base64 -d ផ្តល់អត្ថបទដើមមកវិញ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុងការប្រឡង etcdctl ត្រូវការ certificate៖ --cacert, --cert និង --key។ path ទាំងនោះមានក្នុង manifest របស់ etcd។</p>
+<pre><code>etcdctl get /registry/secrets/shop/db-pass</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>ការអ៊ិនគ្រីបនៅពេលផ្ទុក</h3>
+<p>បង្កើត EncryptionConfiguration ដែលមាន resources (secrets) និង providers តាមលំដាប់។ provider ដំបូងត្រូវបានប្រើសម្រាប់សរសេរ៖ aescbc, aesgcm, secretbox ឬ kms។ identity (គ្មានការអ៊ិនគ្រីប) ដាក់ចុងក្រោយ សម្រាប់តែអានអ្វីដែលមានស្រាប់។</p>
+<p>នៅលើ kube-apiserver៖ --encryption-provider-config ចង្អុលទៅឯកសារ ជាមួយ volume និង volumeMount។ Secrets ថ្មីបង្ហាញក្នុង etcd ដោយមាន prefix k8s:enc:aescbc:v1:។</p>
+<p class="nt good"><b>គួរដឹង:</b> នៅក្នុង production ឯកសារផ្លូវការណែនាំ provider kms (v2) ដោយទុកកូនសោនៅខាងក្រៅ cluster។</p>
+<pre><code>grep encryption-provider-config /etc/kubernetes/manifests/kube-apiserver.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>ការអ៊ិនគ្រីបអ្វីដែលមានស្រាប់</h3>
+<p>ការកំណត់នេះអនុវត្តតែលើការសរសេរថ្មីប៉ុណ្ណោះ។ Secrets ចាស់នៅតែជាអត្ថបទធម្មតារហូតដល់ត្រូវបានសរសេរម្តងទៀត។</p>
+<p>kubectl get secrets -A -o json | kubectl replace -f - សរសេរពួកវាទាំងអស់ឡើងវិញ។ បន្ទាប់មកពិនិត្យក្នុង etcd ថាទាំងអស់មាន prefix k8s:enc។</p>
+
+<pre><code>kubectl get secrets -A -o json | kubectl replace -f -</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>អ្នកណាអាចអាន Secrets</h3>
+<p>ការអ៊ិនគ្រីប etcd មិនការពារអ្នកដែលមានសិទ្ធិ get secrets លើ API ទេ។ ផ្តល់ get និង list លើ secrets តែដល់អ្នកដែលត្រូវការ ក្នុង namespace មួយប៉ុណ្ណោះ។ ចាំថា list ក៏ត្រឡប់មកនូវមាតិកាដែរ។</p>
+<p>ក្នុង pod ចូរ mount Secret ជា volume ជាជាងប្រើអថេរបរិស្ថាន៖ អថេរលេចធ្លាយចូល log, dump និង child process ងាយជាង។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អ្នកណាដែលអាចបង្កើត pod ក្នុង namespace មួយ អាច mount Secret ណាក៏បាននៅក្នុងនោះ។ នោះក៏ជាការចូលប្រើ Secret ដែរ។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>ការញែកក្រុម</h3>
+<p>namespace តែមួយមិនញែកអ្វីទេ។ ត្រូវបញ្ចូលគ្នា RBAC ក្នុងមួយ namespace, NetworkPolicy បដិសេធទាំងអស់ជាលំនាំដើម (default-deny) រវាង namespace, ResourceQuota និង LimitRange ដើម្បីកុំឱ្យក្រុមមួយប្រើ cluster អស់ និង Pod Security Standards (label enforce=restricted)។</p>
+<p>ដើម្បីការញែកដាច់ខ្លាំងជាងនេះ ផ្តល់ node ផ្ទាល់ខ្លួនដល់ក្រុមនីមួយៗដោយប្រើ taint និង nodeSelector ឬប្រើ cluster ដាច់ដោយឡែក។</p>
+
+<pre><code>kubectl label ns tenant-a pod-security.kubernetes.io/enforce=restricted</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · បញ្ហា</span>ទាំងអស់ចែករំលែក kernel តែមួយ</h3>
+<p>Container គឺជា process នៅលើ kernel តែមួយរបស់ node។ ចំណុចខ្សោយរបស់ kernel (container escape) អាចនាំ pod មួយទៅកាន់ pod ផ្សេងទៀតនៅលើ node ដូចគ្នា រួមទាំង pod របស់ក្រុមផ្សេង។</p>
+<p>សម្រាប់កូដដែលមិនអាចទុកចិត្តបាន ដូចជា build របស់អតិថិជន ឬ plugin ពីភាគីទីបី ហានិភ័យនេះខ្ពស់ពេក។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 8 · ដំណោះស្រាយ</span>ការដាក់ក្នុង sandbox ដោយ RuntimeClass</h3>
+<p>Runtime ដូចជា gVisor (runsc) និង Kata Containers បន្ថែមស្រទាប់មួយរវាង container និង kernel របស់ node៖ kernel ក្នុង user-space ឬ VM ស្រាល។</p>
+<p>RuntimeClass ដែលមាន handler: runsc ចង្អុលទៅ runtime ដែលបានដំឡើងលើ node។ ក្នុង pod ប្រើ runtimeClassName: gvisor។ pod ផ្សេងទៀតនៅតែប្រើ runtime ធម្មតា។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> handler ត្រូវតែមានក្នុងការកំណត់របស់ containerd នៅលើគ្រប់ node ប្រសិនបើមិនដូច្នោះទេ pod នឹងមិនចាប់ផ្តើមទេ។</p>
+<pre><code>kubectl get runtimeclass</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · គំនិតគោល</span>ចរាចរណ៍អ៊ិនគ្រីបរវាង pod (mTLS)</h3>
+<p>តាមលំនាំដើម ចរាចរណ៍រវាង pod មិនត្រូវបានអ៊ិនគ្រីបទេ៖ អ្នកណាដែលចាប់ packet លើបណ្តាញ ឃើញមាតិកា។</p>
+<p>service mesh ដូចជា Istio បន្ថែម mTLS រវាង pod (ក្នុង Istio គឺ PeerAuthentication ជាមួយ mode: STRICT)។ Cilium អាចអ៊ិនគ្រីបចរាចរណ៍រវាង node ដោយ WireGuard ឬ IPsec ដោយមិនចាំបាច់ផ្លាស់ប្តូរ pod។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 10 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ គ្រប់ស្រទាប់សុទ្ធតែមានថ្លៃ</h3>
+<p>mesh បន្ថែម proxy (sidecar ឬមួយក្នុងមួយ node), latency និងសមាសភាគមួយទៀតត្រូវរត់។ sandbox ធ្វើឱ្យការហៅមួយចំនួនយឺតជាងមុន ហើយមិនមែនគ្រប់កម្មវិធីសុទ្ធតែឆបគ្នាទេ។</p>
+<p>ប្រើវាតែនៅកន្លែងដែលហានិភ័យសមនឹងការចំណាយ៖ ទិន្នន័យរសើប, multi-tenancy ពិតប្រាកដ, កូដពីភាគីទីបី។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ ទិន្នន័យត្រូវបានការពារ ក្រុមត្រូវបានញែកដាច់</h3>
+<p>ហានិភ័យនីមួយៗមានស្រទាប់ផ្ទាល់ខ្លួន ចូរបញ្ចូលគ្នានូវស្រទាប់ដែលសមស្របសម្រាប់ cluster របស់អ្នក។</p>
+
+<table><thead><tr><th>ហានិភ័យ</th><th>ការការពារ</th></tr></thead><tbody><tr><td>Secret អានបានក្នុង etcd</td><td>EncryptionConfiguration</td></tr><tr><td>ការអានតាមរយៈ API</td><td>RBAC លើ secrets</td></tr><tr><td>ក្រុមមួយប៉ះពាល់ក្រុមមួយទៀត</td><td>namespace + RBAC + NetworkPolicy + quota</td></tr><tr><td>Container escape</td><td>RuntimeClass (gVisor, Kata)</td></tr><tr><td>ចរាចរណ៍អត្ថបទធម្មតា</td><td>mTLS (Istio, Cilium)</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#isolation-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/system/" rel="prev">មេរៀនមុន: សុវត្ថិភាពប្រព័ន្ធ៖ host, port, AppArmor និង seccomp</a><a href="../../../km/lesson/supply/" rel="next">មេរៀនបន្ទាប់: Supply chain៖ image, SBOM និងហត្ថលេខា</a></nav>
+</main>
+</body>
+</html>

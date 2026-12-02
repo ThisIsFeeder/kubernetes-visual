@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service និង Ingress — Kubernetes Visual</title>
+<meta name="description" content="pod ផ្លាស់ប្តូរអាសយដ្ឋានគ្រប់ពេល។ តើគេហទំព័ររកឃើញ API យ៉ាងដូចម្តេច ហើយអ៊ីនធឺណិតរកឃើញហាងយ៉ាងដូចម្តេច? មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/service/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Service និង Ingress">
+<meta property="og:description" content="pod ផ្លាស់ប្តូរអាសយដ្ឋានគ្រប់ពេល។ តើគេហទំព័ររកឃើញ API យ៉ាងដូចម្តេច ហើយអ៊ីនធឺណិតរកឃើញហាងយ៉ាងដូចម្តេច?">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Service និង Ingress">
+<meta name="twitter:description" content="pod ផ្លាស់ប្តូរអាសយដ្ឋានគ្រប់ពេល។ តើគេហទំព័ររកឃើញ API យ៉ាងដូចម្តេច ហើយអ៊ីនធឺណិតរកឃើញហាងយ៉ាងដូចម្តេច?">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Service និង Ingress","description":"pod ផ្លាស់ប្តូរអាសយដ្ឋានគ្រប់ពេល។ តើគេហទំព័ររកឃើញ API យ៉ាងដូចម្តេច ហើយអ៊ីនធឺណិតរកឃើញហាងយ៉ាងដូចម្តេច?","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/service/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"កម្រិតដំបូង","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ការរត់កម្មវិធី · <a href="../../../en/lesson/service/" hreflang="en">English version</a></p>
+<h1>Service និង Ingress</h1>
+<p class="lede">pod ផ្លាស់ប្តូរអាសយដ្ឋានគ្រប់ពេល។ តើគេហទំព័ររកឃើញ API យ៉ាងដូចម្តេច ហើយអ៊ីនធឺណិតរកឃើញហាងយ៉ាងដូចម្តេច?</p>
+<p class="chips"><span>11 នាទី</span><span>កម្រិតដំបូង</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#service-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ថាហេតុអ្វីមិនប្រើអាសយដ្ឋានរបស់ pod</li><li>ប្រើ Service ជាឈ្មោះថេរ</li><li>មើល Service បត់ចៀសពី pod ដែលឈឺ</li><li>បើកកម្មវិធីទៅអ៊ីនធឺណិតដោយ Ingress</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>គេហទំព័រនិយាយជាមួយ API</h3>
+<p>នៅពេលមានអ្នកបើកហាង pod របស់គេហទំព័រ (web) សួរ API សុំបញ្ជីផលិតផលនិងតម្លៃ។ ពេលនេះមាន API pod 3 ដែលចែកខ្លួនលើ node ទាំងអស់។</p>
+<p>បច្ចុប្បន្នគេហទំព័រត្រូវបានកំណត់ជាមួយអាសយដ្ឋាន IP របស់ API pod នីមួយៗ ដែលកត់ទុកដោយដៃ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>អាសយដ្ឋានផ្លាស់ប្តូរ</h3>
+<p>API pod មួយត្រូវបានបង្កើតឡើងវិញ ហើយទទួលបានអាសយដ្ឋានថ្មី៖ វាធ្លាប់ជា 10.1.2.7 ឥឡូវជា 10.1.2.9។ គេហទំព័រនៅតែហៅលេខចាស់ ហើយសំណើបាត់បង់។</p>
+<p>ចាំមេរៀនមុនទេ? pod អាចបោះចោលបាន។ អ្វីៗដែលពឹងលើ IP របស់ pod នឹងខូចនៅពេលប្តូរលើកដំបូង។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការកត់ IP របស់ pod ប្រៀបដូចជាការកត់លេខបន្តរបស់តុបុគ្គលិកបណ្តោះអាសន្ន៖ សប្តាហ៍ក្រោយមានអ្នកផ្សេងទទួល ឬគ្មាននរណាទទួលទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>Service៖ ឈ្មោះដែលមិនប្តូរ</h3>
+<p>Service ផ្តល់ឈ្មោះថេរដល់ pod ដូចជា “api” និងអាសយដ្ឋានដែលមិនដែលប្តូរ។ ឥឡូវគេហទំព័រហៅ http://api ហើយមិនចាំបាច់ដឹងថា pod ណាខ្លះនៅពីក្រោយទេ។</p>
+<p>វាដូចជាលេខ call-centre៖ អ្នកតែងតែស្រែកលេខដដែល ហើយ centre ភ្ជាប់អ្នកទៅអ្នកណាដែលទំនេរ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Service មានស្ថេរភាព ចំណែក pod នៅពីក្រោយវាប្តូរគ្រប់ពេល។ អ្នកដែលហៅ Service មិនកត់សម្គាល់ផង។</p>
+<pre><code>kubectl expose deployment api --port=80</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>ស្លាក៖ របៀបដែល Service រក pod</h3>
+<p>pod នីមួយៗមានស្លាកហៅថា label ដូចជា app=api ឬ app=web។ Service មានតម្រងមួយ គឺ selector ដែលនិយាយថា៖ “ខ្ញុំចង់បាន pod ទាំងអស់ដែលមាន app=api”។</p>
+<p>pod ថ្មីដែលមានស្លាកត្រឹមត្រូវចូលក្នុងបញ្ជីដោយខ្លួនឯង។ pod ដែលស្លាប់ចេញដោយខ្លួនឯង។ បញ្ជីនោះស្ថិតនៅក្នុង object EndpointSlice (object Endpoints ចាស់ត្រូវបានបញ្ឈប់ពី v1.33)។</p>
+<p class="nt good"><b>គួរដឹង:</b> label គឺជាកាវនៃ Kubernetes៖ Service, Deployment និងឧបករណ៍ជាច្រើនរកអ្វីៗតាមស្លាក មិនមែនតាមឈ្មោះទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>Service ចែកការងារ</h3>
+<p>រាល់សំណើទៅ http://api ទៅកាន់ pod មួយក្នុងបញ្ជី។ ជាមធ្យម pod នីមួយៗទទួលបានមួយភាគបីនៃការងារ ហើយពួកវាទាំងអស់មាន CPU ប្រហាក់ប្រហែលគ្នា ប្រហែល 34%។</p>
+<p>នេះហៅថា load balancing៖ ការចែកសំណើដើម្បីកុំឱ្យនរណាម្នាក់ផ្ទុកលើស ខណៈពេលដែលអ្នកផ្សេងអង្គុយទំនេរ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 6 · បញ្ហា</span>pod មួយឈឺ</h3>
+<p>pod មួយបានបាត់ការតភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យ។ វាកំពុងរត់ ប៉ុន្តែវាឆ្លើយតបដោយកំហុស។ kubelet ធ្វើការត្រួតពិនិត្យសុខភាពហៅថា readiness probe (“តើអ្នករួចរាល់បម្រើឬនៅ?”) ហើយទទួលបានចម្លើយថាអត់។</p>
+<p>ទន្ទឹមនឹងនោះ សំណើខ្លះនៅតែធ្លាក់មកលើ pod នោះ ហើយបរាជ័យ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> pod ដែលកំពុងរត់មិនដូចគ្នានឹង pod ដែលមានសុខភាពល្អទេ។ បើគ្មាន readiness probe Kubernetes មិនអាចបែងចែកភាពខុសគ្នាបានទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>pod ឈឺចេញពីបញ្ជីភ្លាមៗ</h3>
+<p>ភ្លាមៗដែល readiness probe បរាជ័យ pod ត្រូវបានដកចេញពី endpoint របស់ Service។ គ្មាននរណាផ្ញើសំណើទៅវាទៀតទេ។</p>
+<p>pod ពីរផ្សេងទៀតទទួលការងារបន្ត (CPU ឡើងដល់ 50%)។ ពេល pod ដែលឈឺជាសះស្បើយ ហើយជាប់ probe វាចូលបញ្ជីវិញដោយខ្លួនឯង។</p>
+
+<pre><code>kubectl get endpointslices -l kubernetes.io/service-name=api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>ចុះអ្នកនៅខាងក្រៅ cluster?</h3>
+<p>Service ដែលយើងបង្កើតគឺជា ClusterIP៖ អាសយដ្ឋានរបស់វាដំណើរការតែនៅក្នុង cluster ប៉ុណ្ណោះ។ សម្រាប់អតិថិជនរបស់អ្នកនៅលើអ៊ីនធឺណិត ហាងមិនមានទេ។</p>
+<p>យើងត្រូវការទ្វារមុខសាធារណៈមួយ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>Ingress៖ តុទទួលភ្ញៀវនៃអគារ</h3>
+<p>Ingress គឺជាតុទទួលភ្ញៀវរបស់ cluster។ វាទទួលចរាចរពីអ៊ីនធឺណិតនៅអាសយដ្ឋានសាធារណៈ ហើយបញ្ជូនទៅ Service ត្រឹមត្រូវ។</p>
+<p>នៅពីក្រោយវាមានកម្មវិធីមួយរត់ ហៅថា Ingress Controller ដូចជា NGINX ឬ Traefik ដែលធ្វើការងារជាក់ស្តែង។</p>
+<p class="nt good"><b>គួរដឹង:</b> Kubernetes កំពុងជំនួស Ingress ដោយ Gateway API ដែលទំនើបនិងបត់បែនជាង។ គំនិតគឺដូចគ្នា៖ ទ្វារមុខដែលមានច្បាប់។</p>
+<pre><code>kubectl get ingress</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>អាសយដ្ឋានមួយ គោលដៅច្រើន</h3>
+<p>តុទទួលភ្ញៀវអានអាសយដ្ឋានរបស់ភ្ញៀវនីមួយៗ ហើយសម្រេចថាបញ្ជូនទៅឯណា៖ shop.com/ ទៅ web Service (ទំព័រ) ហើយ shop.com/api ទៅ api Service (ទិន្នន័យ)។</p>
+<p>វាក៏ដោះស្រាយកូនសោក្នុង browser ផងដែរ៖ វិញ្ញាបនបត្រ HTTPS ដែលរក្សាការតភ្ជាប់ឱ្យអ៊ិនគ្រីប។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> អាសយដ្ឋានសាធារណៈតែមួយបម្រើគេហទំព័រទាំងមូល។ ដើម្បីបន្ថែមផ្នែកថ្មី អ្នកគ្រាន់តែបន្ថែមច្បាប់ថ្មីទៅ Ingress។</p></section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ របៀបបើកកម្មវិធីឱ្យអ្នកខាងក្រៅចូល</h3>
+<p>ក្នុងការអនុវត្ត៖ ClusterIP សម្រាប់ការសន្ទនាខាងក្នុង និង Ingress សម្រាប់អ្វីៗដែលមកពីអ៊ីនធឺណិត។</p>
+
+<table><thead><tr><th>ប្រភេទ</th><th>អ្នកណាចូលបាន</th><th>ការប្រើប្រាស់ទូទៅ</th></tr></thead><tbody><tr><td>ClusterIP</td><td>ក្នុង cluster តែប៉ុណ្ណោះ</td><td>API ខាងក្នុង មូលដ្ឋានទិន្នន័យ</td></tr><tr><td>NodePort</td><td>port ថេរលើ node នីមួយៗ</td><td>ការសាកល្បង</td></tr><tr><td>LoadBalancer</td><td>អ៊ីនធឺណិត តាមរយៈ cloud</td><td>Service មួយ IP មួយ</td></tr><tr><td>Ingress</td><td>អ៊ីនធឺណិត តាមច្បាប់</td><td>គេហទំព័រនិង API តាម HTTP</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#service-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/storage/" rel="prev">មេរៀនមុន: Storage៖ volumes, PV, PVC និង StorageClass</a><a href="../../../km/lesson/network/" rel="next">មេរៀនបន្ទាប់: បណ្តាញ cluster៖ CNI, Service និង CoreDNS</a></nav>
+</main>
+</body>
+</html>

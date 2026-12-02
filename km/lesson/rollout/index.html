@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់ — Kubernetes Visual</title>
+<meta name="description" content="ដាក់កំណែថ្មីឱ្យដំណើរការ ពេលហាងកំពុងមមាញឹក ដោយមិនឱ្យដាច់ទាំងវិនាទី ហើយ rollback វិញប្រសិនបើមានបញ្ហា។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/rollout/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់">
+<meta property="og:description" content="ដាក់កំណែថ្មីឱ្យដំណើរការ ពេលហាងកំពុងមមាញឹក ដោយមិនឱ្យដាច់ទាំងវិនាទី ហើយ rollback វិញប្រសិនបើមានបញ្ហា។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់">
+<meta name="twitter:description" content="ដាក់កំណែថ្មីឱ្យដំណើរការ ពេលហាងកំពុងមមាញឹក ដោយមិនឱ្យដាច់ទាំងវិនាទី ហើយ rollback វិញប្រសិនបើមានបញ្ហា។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់","description":"ដាក់កំណែថ្មីឱ្យដំណើរការ ពេលហាងកំពុងមមាញឹក ដោយមិនឱ្យដាច់ទាំងវិនាទី ហើយ rollback វិញប្រសិនបើមានបញ្ហា។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/rollout/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/rollout/" hreflang="en">English version</a></p>
+<h1>ធ្វើបច្ចុប្បន្នភាពដោយគ្មានការដាច់</h1>
+<p class="lede">ដាក់កំណែថ្មីឱ្យដំណើរការ ពេលហាងកំពុងមមាញឹក ដោយមិនឱ្យដាច់ទាំងវិនាទី ហើយ rollback វិញប្រសិនបើមានបញ្ហា។</p>
+<p class="chips"><span>11 នាទី</span><span>កម្រិតមធ្យម</span><span>11 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#rollout-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពីមូលហេតុដែលការបញ្ឈប់អ្វីៗទាំងអស់ដើម្បីធ្វើបច្ចុប្បន្នភាពជារឿងមិនល្អ</li><li>ដឹងពីរបៀបដែល rolling update ដំណើរការ</li><li>ត្រឡប់កំណែអាក្រក់វិញដោយ rollback</li><li>បែងចែក readiness probe និង liveness probe</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>កំណែ 2.0 ត្រៀមរួចហើយ</h3>
+<p>ហាងកំពុងរត់ Pod 3 នៃកំណែ 1.0 របស់ API។ ក្រុមការងារបានបញ្ចប់កំណែ 2.0 ដែលមានកន្ត្រកទំនិញថ្មី ហើយចង់ដាក់ឱ្យដំណើរការនៅរសៀលនេះ ពេលហាងកំពុងមមាញឹក។</p>
+<p>ការដាក់កំណែថ្មីគឺជាពេលដែលប្រថុយប្រថានបំផុតក្នុងជីវិតរបស់ប្រព័ន្ធមួយ។ តោះមើលថាហេតុអ្វី ហើយ Kubernetes ធ្វើឱ្យវាស្ងប់ស្ងាត់យ៉ាងដូចម្តេច។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>វិធីចាស់៖ បិទហាង</h3>
+<p>វិធីសាមញ្ញបំផុតគឺបិទ Pod 1.0 ទាំងអស់ រួចចាប់ផ្តើម Pod 2.0។ នៅចន្លោះនោះ គ្មាននរណាបម្រើអតិថិជនទេ។</p>
+<p>រយៈពេលពីរបីនាទី អតិថិជនគ្រប់គ្នាឃើញទំព័រកំហុស។ នេះជាមូលហេតុដែលពីមុនគេធ្វើបច្ចុប្បន្នភាពនៅពាក់កណ្តាលអធ្រាត្រ ដោយមានសេចក្តីជូនដំណឹងថា “កំពុងថែទាំ”។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការបញ្ឈប់អ្វីៗទាំងអស់ដើម្បីធ្វើបច្ចុប្បន្នភាព មានន័យថាត្រូវដាច់រាល់ពេលមានកំណែថ្មី។ បើមានការដាក់កំណែច្រើនដងក្នុងមួយសប្តាហ៍ នោះក្លាយជាបញ្ហាធ្ងន់ធ្ងរ។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>Rolling update៖ ម្តងមួយ</h3>
+<p>Deployment ធ្វើបានល្អជាងនេះតាមលំនាំដើម។ ពេលអ្នកប្តូរ image វាបង្កើត Pod 2.0 មួយ មុននឹងបិទ Pod 1.0 ណាមួយ។</p>
+<p>Pod ចាស់ទាំងបីនៅតែបម្រើអតិថិជន ខណៈ Pod ថ្មីកំពុងចាប់ផ្តើម។ ការជំនួសបន្តិចម្តងៗនេះហៅថា rolling update។</p>
+
+<pre><code>kubectl set image deployment/api api=shop/api:2.0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>Readiness probe៖ “តើខ្ញុំអាចបម្រើបានហើយឬនៅ?”</h3>
+<p>ចាប់ផ្តើមមិនមែនមានន័យថាត្រៀមរួចទេ។ កំណែ 2.0 ត្រូវការពេលពីរបីវិនាទីដើម្បីផ្ទុកការកំណត់ និងភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យ។</p>
+<p>kubelet សួរ Pod ថ្មីជាប្រចាំ តាមអាសយដ្ឋានដូចជា /health ថាតើវាត្រៀមរួចឬនៅ។ លុះត្រាតែចម្លើយជា “បាទ/ចាស” ទើប Pod ចូលរួមក្នុង Service ហើយចាប់ផ្តើមទទួលអតិថិជន។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> បើគ្មាន readiness probe ទេ Kubernetes នឹងបញ្ជូនអតិថិជនទៅ Pod ដែលនៅកំពុងផ្ទុក ហើយពួកគេនឹងឃើញកំហុស។</p></section>
+<section class="st"><h3><span>ជំហាន 5 · ដំណោះស្រាយ</span>ត្រៀមរួច? ចាស់មួយចេញទៅ</h3>
+<p>Pod 2.0 បានឆ្លើយ 200 OK ជាកូដជោគជ័យ ហើយចូលរួមក្នុង Service។ ដល់ពេលនេះទើប Pod 1.0 មួយត្រូវបានបិទ។</p>
+<p>គ្មានពេលណាដែលហាងមាន Pod ត្រៀមរួចតិចជាង 3 ទេ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 6 · ការដោះដូរ</span>ការដោះដូរ (trade-off)៖ ពីរកំណែក្នុងពេលតែមួយ</h3>
+<p>វដ្តនេះធ្វើម្តងទៀត៖ ចាប់ផ្តើម 2.0 មួយ រង់ចាំរហូតត្រៀមរួច រួចបិទ 1.0 មួយ។ រយៈពេលពីរបីនាទី អតិថិជនត្រូវបានបម្រើខ្លះដោយកំណែថ្មី ខ្លះដោយកំណែចាស់។</p>
+<p>បើ 2.0 ផ្លាស់ប្តូរទ្រង់ទ្រាយទិន្នន័យណាមួយ នោះ 1.0 ត្រូវតែនៅតែយល់វា ហើយផ្ទុយទៅវិញក៏ដូច្នោះដែរ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការផ្លាស់ប្តូរមូលដ្ឋានទិន្នន័យ និង API ត្រូវតែឆបគ្នាជាមួយកំណែមុន ព្រោះកំណែទាំងពីររត់ជាមួយគ្នាមួយរយៈ។</p></section>
+<section class="st"><h3><span>ជំហាន 7 · ដំណោះស្រាយ</span>កំណែ 2.0 កំពុងដំណើរការ</h3>
+<p>Pod ទាំងបីនៅលើ 2.0 ហើយគ្មានអតិថិជនណាកត់សម្គាល់ការប្តូរទេ៖ ដាច់សូន្យវិនាទី។</p>
+<p>ការកំណត់ពីរគ្រប់គ្រងល្បឿន៖ maxSurge (ចំនួន Pod បន្ថែមដែលអាចមានអំឡុងពេលប្តូរ) និង maxUnavailable (ចំនួនដែលអាចបាត់)។</p>
+
+<pre><code>kubectl rollout status deployment/api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>អូ៎៖ 2.0 មាន bug</h3>
+<p>កន្លះម៉ោងក្រោយមក ផ្នែកជំនួយទូរសព្ទមក៖ អតិថិជនខ្លះបង់ប្រាក់មិនបាន។ 2.0 មាន bug ដែលលេចឡើងតែជាមួយកាតខ្លះ ហើយសំណើខ្លះត្រឡប់មកវិញជាមួយកំហុស 500 គឺ “server error”។</p>
+<p>readiness probe មិនបានចាប់វាទេ ព្រោះ /health ឆ្លើយធម្មតា។ Probe ត្រួតពិនិត្យថា Pod នៅរស់ មិនមែនថាកូដត្រឹមត្រូវទេ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ការធ្វើតេស្តស្វ័យប្រវត្តិ និងការតាមដានកំហុសនៅតែចាំបាច់។ Kubernetes ធានាការប្តូរដោយរលូន មិនមែនគុណភាពកូដទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>Rollback៖ ត្រឡប់ក្រោយដោយពាក្យបញ្ជាតែមួយ</h3>
+<p>Deployment រក្សាទុកកំណែមុនៗ។ ពាក្យបញ្ជាតែមួយនាំអ្នកត្រឡប់ក្រោយ៖ rollout undo។</p>
+<p>វាជា rolling update ដដែល តែបញ្ច្រាស៖ ចាប់ផ្តើម Pod 1.0 រង់ចាំរហូតត្រៀមរួច រួចបិទ Pod 2.0។ ក្នុងរយៈពេលមួយទៅពីរនាទី ហាងត្រឡប់មកដូចដើមវិញ ដោយមិនដាច់ឡើយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ដោយសារការត្រឡប់ក្រោយងាយស្រួល និងមានសុវត្ថិភាព ការដាក់កំណែថ្មីលែងគួរឱ្យខ្លាចទៀតហើយ។ ក្រុមដែល release ញឹកញាប់ពឹងផ្អែកលើរឿងនេះ។</p>
+<pre><code>kubectl rollout undo deployment/api</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · គំនិតគោល</span>Liveness probe៖ “តើអ្នកនៅរស់ទេ?”</h3>
+<p>ពេលខ្លះកម្មវិធីគាំងដោយមិនស្លាប់៖ process នៅតែកំពុងរត់ ប៉ុន្តែវាមិនឆ្លើយអ្វីទាំងអស់។ សម្រាប់ប្រព័ន្ធប្រតិបត្តិការ វាមើលទៅដូចនៅរស់។</p>
+<p>liveness probe គឺជាការត្រួតពិនិត្យសុខភាពមួយទៀតរបស់ kubelet៖ “តើអ្នកនៅតែឆ្លើយទេ?”។ បើ Pod បរាជ័យជាប់គ្នាពីរបីដង kubelet នឹងចាប់ផ្តើម container ឡើងវិញ។ Readiness ដក Pod ចេញពី Service ចំណែក liveness ចាប់ផ្តើមវាឡើងវិញ។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 11 · សង្ខេប</span>សង្ខេប៖ ធ្វើបច្ចុប្បន្នភាពដោយមិនខ្លាច</h3>
+<p>container ដែលគាំងត្រូវបាន kubelet ចាប់ផ្តើមឡើងវិញ ហើយចូលរួមក្នុង Service វិញដោយខ្លួនឯង។</p>
+<p class="nt good"><b>គួរដឹង:</b> សម្រាប់ការ release ដែលប្រុងប្រយ័ត្នជាងនេះ មានយុទ្ធសាស្ត្រដូចជា canary (បញ្ជូនអតិថិជនត្រឹម 5% ទៅកំណែថ្មី) និង blue-green (ច្បាប់ចម្លងពេញពីរ ប្តូរភ្លាមៗ)។</p>
+<table><thead><tr><th>លក្ខណៈ</th><th>សំណួរ</th><th>អ្វីដែលវាធ្វើ</th></tr></thead><tbody><tr><td>Rolling update</td><td>ប្តូរយ៉ាងដូចម្តេច?</td><td>Pod ម្តងមួយ មិនឈប់</td></tr><tr><td>Readiness</td><td>អាចបម្រើបានទេ?</td><td>បន្ថែម ឬដកចេញពី Service</td></tr><tr><td>Liveness</td><td>នៅរស់ទេ?</td><td>ចាប់ផ្តើម container ឡើងវិញ</td></tr><tr><td>Rollback</td><td>មានបញ្ហាឬ?</td><td>ត្រឡប់ទៅកំណែចុងក្រោយ</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#rollout-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/sched/" rel="prev">មេរៀនមុន: Scheduling៖ resources, affinity និង taints</a><a href="../../../km/lesson/probes/" rel="next">មេរៀនបន្ទាប់: ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup</a></nav>
+</main>
+</body>
+</html>

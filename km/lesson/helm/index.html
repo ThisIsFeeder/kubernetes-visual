@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helm និង Kustomize — Kubernetes Visual</title>
+<meta name="description" content="ការដំឡើង និងប្រើឡើងវិញនូវកម្មវិធីទាំងមូល ដោយមិនចម្លង YAML សម្រាប់គ្រប់បរិស្ថាន។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/helm/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Helm និង Kustomize">
+<meta property="og:description" content="ការដំឡើង និងប្រើឡើងវិញនូវកម្មវិធីទាំងមូល ដោយមិនចម្លង YAML សម្រាប់គ្រប់បរិស្ថាន។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helm និង Kustomize">
+<meta name="twitter:description" content="ការដំឡើង និងប្រើឡើងវិញនូវកម្មវិធីទាំងមូល ដោយមិនចម្លង YAML សម្រាប់គ្រប់បរិស្ថាន។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Helm និង Kustomize","description":"ការដំឡើង និងប្រើឡើងវិញនូវកម្មវិធីទាំងមូល ដោយមិនចម្លង YAML សម្រាប់គ្រប់បរិស្ថាន។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/helm/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/helm/" hreflang="en">English version</a></p>
+<h1>Helm និង Kustomize</h1>
+<p class="lede">ការដំឡើង និងប្រើឡើងវិញនូវកម្មវិធីទាំងមូល ដោយមិនចម្លង YAML សម្រាប់គ្រប់បរិស្ថាន។</p>
+<p class="chips"><span>13 នាទី</span><span>កម្រិតមធ្យម</span><span>10 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#helm-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពីបញ្ហានៃការចម្លង YAML</li><li>ដំឡើង chart ដោយ Helm</li><li>កែតម្រូវដោយ values</li><li>Upgrade និង rollback ដោយ Helm</li><li>បង្កើត base និង overlay ដោយ Kustomize</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បញ្ហា</span>YAML មួយក្នុងមួយបរិស្ថាន</h3>
+<p>ហាងមាន dev, staging និង production។ ក្រុមរក្សាច្បាប់ចម្លង manifest បី ហើយកែចំនួន replica, image និង domain ដោយដៃ។</p>
+<p>ការជួសជុលដែលធ្វើក្នុង production ហើយភ្លេចក្នុង dev គ្រាន់តែជារឿងពេលវេលា។ ហើយការដំឡើងអ្វីដែលមានស្រាប់ ដូចជា NGINX ពេញលេញ នឹងមានន័យថាសរសេរឯកសារជាច្រើនសិប។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> YAML ដែលចម្លងគឺជាបំណុល៖ រាល់ការផ្លាស់ប្តូរត្រូវធ្វើម្តងទៀតគ្រប់ទីកន្លែង។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · គំនិតគោល</span>Helm៖ កម្មវិធីគ្រប់គ្រង package</h3>
+<p>Helm វេចខ្ចប់កម្មវិធីជា chart៖ template YAML (templates/) ដែលមានអថេរ និងឯកសារ values.yaml ដែលមានតម្លៃលំនាំដើម។</p>
+<p>chart ស្ថិតក្នុង repository ដូច package របស់ប្រព័ន្ធប្រតិបត្តិការ។ helm repo add ចុះឈ្មោះ repository ហើយ helm search repo រក chart។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> chart គឺជារូបមន្ត ចំណែក release គឺជាការដំឡើងនីមួយៗរបស់វាក្នុង cluster ដោយមានឈ្មោះផ្ទាល់ខ្លួន។</p></section>
+<section class="st"><h3><span>ជំហាន 3 · ដំណោះស្រាយ</span>helm install</h3>
+<p>helm install shop bitnami/nginx -n shop ដំឡើង chart ដោយមានឈ្មោះ release ថា “shop”។ Helm បង្កើត YAML អនុវត្តវាទៅ cluster ហើយរក្សាទុក revision 1។</p>
+<p>helm list -A បង្ហាញគ្រប់ release ក្នុងគ្រប់ namespace ព្រមទាំងកំណែ chart និង status។</p>
+
+<pre><code>helm install shop bitnami/nginx -n shop --create-namespace</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>ការកែតម្រូវដោយ values</h3>
+<p>អ្នកផ្លាស់ប្តូរតម្លៃលំនាំដើមដោយមិនប៉ះ chart៖ --set replicaCount=3 នៅលើ command line ឬ -f values-prod.yaml ដែលមានតម្លៃច្រើនរួមគ្នា។</p>
+<p>helm show values bitnami/nginx រាយគ្រប់តម្លៃដែល chart ទទួលយក។</p>
+<p class="nt good"><b>គួរដឹង:</b> ឯកសារ values មួយក្នុងមួយបរិស្ថានជំនួសច្បាប់ចម្លង YAML ទាំងបី៖ chart នៅដដែល។</p>
+<pre><code>helm upgrade shop bitnami/nginx --set replicaCount=3 -f values-prod.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>helm upgrade និង rollback</h3>
+<p>helm upgrade អនុវត្តតម្លៃថ្មី ឬកំណែ chart ថ្មី ហើយបង្កើត revision ថ្មី។ helm history បង្ហាញគ្រប់ revision។</p>
+<p>មានបញ្ហា? helm rollback shop 1 ត្រឡប់ទៅ revision 1។ Helm អនុវត្តឡើងវិញនូវអ្វីដែលមានក្នុង revision នោះ។</p>
+
+<pre><code>helm history shop &amp;&amp; helm rollback shop 1</code></pre></section>
+<section class="st"><h3><span>ជំហាន 6 · គំនិតគោល</span>មើលមុននឹងអនុវត្ត</h3>
+<p>helm template បង្កើត YAML ដោយមិនដំឡើងអ្វីសោះ។ ល្អសម្រាប់ពិនិត្យ ឬរក្សាទុកក្នុងឯកសារ។</p>
+<p>helm uninstall shop លុបអ្វីៗទាំងអស់ដែល release បានបង្កើត។ --dry-run បង្ហាញអ្វីដែល install ឬ upgrade នឹងធ្វើ។</p>
+
+<pre><code>helm template shop bitnami/nginx &gt; out.yaml</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>Kustomize៖ base និង overlay</h3>
+<p>Kustomize ដើរផ្លូវផ្សេង៖ គ្មាន template ទេ។ អ្នកសរសេរ YAML ធម្មតាក្នុងថត base/ ហើយបង្កើត overlays/ សម្រាប់បរិស្ថាននីមួយៗ ដោយពណ៌នាតែភាពខុសគ្នា។</p>
+<p>វាត្រូវបានភ្ជាប់ក្នុង kubectl រួចហើយ៖ មិនបាច់ដំឡើងអ្វីទេ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Helm ប្រើអថេរក្នុង template។ Kustomize អនុវត្តការកែតម្រូវលើ YAML ធម្មតា។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · គំនិតគោល</span>ឯកសារ kustomization.yaml</h3>
+<p>រាល់ថតមាន kustomization.yaml។ ក្នុង base វារាយឯកសារ (resources)។ ក្នុង overlay វាចង្អុលទៅ base ហើយបន្ថែមការកែតម្រូវ។</p>
+<p>ការកែតម្រូវទូទៅ៖ namePrefix (prod-), namespace, images (ប្តូរ image tag), replicas និង patches (បំណែក YAML ដែលសរសេរជាន់ field)។</p>
+</section>
+<section class="st"><h3><span>ជំហាន 9 · ដំណោះស្រាយ</span>kubectl apply -k</h3>
+<p>kubectl apply -k overlays/prod បញ្ចូល base ជាមួយការកែតម្រូវរបស់ overlay ហើយអនុវត្តទៅ cluster។ kubectl kustomize overlays/prod គ្រាន់តែបង្ហាញលទ្ធផល។</p>
+<p>pod ក្នុង production ទទួលបាន prefix prod- ព្រមទាំង image និងចំនួន replica ដែលកំណត់ក្នុង overlay។</p>
+
+<pre><code>kubectl apply -k overlays/prod</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · សង្ខេប</span>សង្ខេប៖ Helm ឬ Kustomize?</h3>
+<p>ប្រើ Helm ដើម្បីដំឡើងកម្មវិធីរបស់ភាគីទីបី និង package ដែលមានជម្រើសច្រើន។ ប្រើ Kustomize ដើម្បីកែ manifest របស់អ្នកផ្ទាល់តាមបរិស្ថាន។</p>
+
+<table><thead><tr><th></th><th>Helm</th><th>Kustomize</th></tr></thead><tbody><tr><td>វិធីសាស្ត្រ</td><td>Template + values</td><td>Base + patches</td></tr><tr><td>ដំឡើង</td><td>helm install</td><td>kubectl apply -k</td></tr><tr><td>ប្រវត្តិ</td><td>Revision និង rollback</td><td>Git របស់អ្នក</td></tr><tr><td>ភ្ជាប់ក្នុង kubectl</td><td>ទេ</td><td>បាទ/ចាស</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#helm-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/nodefail/" rel="prev">មេរៀនមុន: ពេល node ដាច់</a><a href="../../../km/lesson/observ/" rel="next">មេរៀនបន្ទាប់: ការតាមដាន (Observability) និងការ debug</a></nav>
+</main>
+</body>
+</html>

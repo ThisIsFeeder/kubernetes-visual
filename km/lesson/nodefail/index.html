@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ពេល node ដាច់ — Kubernetes Visual</title>
+<meta name="description" content="អ្វីកើតឡើងជានាទីៗ នៅពេលម៉ាស៊ីនមួយក្នុង cluster បាត់ទៅ និងមូលហេតុដែល pod មិនផ្លាស់ទីភ្លាមៗ។ មេរៀនពីវគ្គសិក្សា Kubernetes ដែលមានរូបភាព និងអន្តរកម្ម។">
+<meta name="author" content="Sovannareach">
+<link rel="canonical" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/">
+<link rel="icon" href="https://thisisfeeder.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="km" href="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/">
+<link rel="alternate" hreflang="en" href="https://thisisfeeder.github.io/kubernetes-visual/en/lesson/nodefail/">
+<link rel="alternate" hreflang="x-default" href="https://thisisfeeder.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="ពេល node ដាច់">
+<meta property="og:description" content="អ្វីកើតឡើងជានាទីៗ នៅពេលម៉ាស៊ីនមួយក្នុង cluster បាត់ទៅ និងមូលហេតុដែល pod មិនផ្លាស់ទីភ្លាមៗ។">
+<meta property="og:url" content="https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/">
+<meta property="og:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="km_KH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ពេល node ដាច់">
+<meta name="twitter:description" content="អ្វីកើតឡើងជានាទីៗ នៅពេលម៉ាស៊ីនមួយក្នុង cluster បាត់ទៅ និងមូលហេតុដែល pod មិនផ្លាស់ទីភ្លាមៗ។">
+<meta name="twitter:image" content="https://thisisfeeder.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"ពេល node ដាច់","description":"អ្វីកើតឡើងជានាទីៗ នៅពេលម៉ាស៊ីនមួយក្នុង cluster បាត់ទៅ និងមូលហេតុដែល pod មិនផ្លាស់ទីភ្លាមៗ។","url":"https://thisisfeeder.github.io/kubernetes-visual/km/lesson/nodefail/","inLanguage":"km","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"កម្រិតមធ្យម","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://thisisfeeder.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f3ede4;color:#211e1b;font:16px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#6b6259}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#4a433c}
+.chips span{display:inline-block;border:1.5px solid #211e1b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fffaf3}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#cfe7b9;color:#211e1b;border:2px solid #211e1b;border-radius:10px;box-shadow:3px 3px 0 #211e1b;text-decoration:none;font-weight:700}
+.st{background:#fffaf3;border:1.5px solid #d9cfc2;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#6b6259;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#211e1b;color:#f3ede4;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d9cfc2;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#6b6259}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=km">Kubernetes Visual</a> / ប្រតិបត្តិការ · <a href="../../../en/lesson/nodefail/" hreflang="en">English version</a></p>
+<h1>ពេល node ដាច់</h1>
+<p class="lede">អ្វីកើតឡើងជានាទីៗ នៅពេលម៉ាស៊ីនមួយក្នុង cluster បាត់ទៅ និងមូលហេតុដែល pod មិនផ្លាស់ទីភ្លាមៗ។</p>
+<p class="chips"><span>12 នាទី</span><span>កម្រិតមធ្យម</span><span>12 ជំហាន</span></p>
+<a class="cta" href="../../../?lang=km#nodefail-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<p><small>នេះជាកំណែអត្ថបទ។ មេរៀនអន្តរកម្មមានដ្យាក្រាមចលនាសម្រាប់គ្រប់ជំហាន។</small></p>
+<h2>អ្នកនឹងរៀន</h2>
+<ul><li>យល់ពី heartbeat របស់ node</li><li>ដឹងថាត្រូវចំណាយពេលប៉ុន្មានទើប node ក្លាយជា NotReady</li><li>យល់ពី taint ស្វ័យប្រវត្តិ និង toleration រយៈពេល 5 នាទី</li><li>មើលថាហេតុអ្វី StatefulSet និង volume ជាប់គាំង</li><li>ដោះស្រាយការជាប់គាំងដោយ out-of-service taint</li></ul>
+<h2>ជាជំហានៗ</h2>
+<section class="st"><h3><span>ជំហាន 1 · បរិបទ</span>រាល់ node ប្រាប់ថាខ្លួននៅរស់</h3>
+<p>cluster មាន node បី។ API ដំណើរការ 3 replica មួយក្នុងមួយ node ហើយ database (db-0 ពី StatefulSet) ដំណើរការលើ node-3 ជាមួយឌីស្កីរបស់វា។</p>
+<p>kubelet របស់ node នីមួយៗផ្ញើសារ “ខ្ញុំនៅរស់” ទៅ API server រៀងរាល់ 10 វិនាទី ដោយបន្តអាយុ object មួយឈ្មោះ Lease។ នៅក្នុង controller-manager មាន controller មួយតាមដានសញ្ញាទាំងនេះ គឺ node lifecycle controller។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> Kubernetes មើលមិនឃើញម៉ាស៊ីនទេ។ វាដឹងថា node នៅរស់ ព្រោះ kubelet បន្តរាយការណ៍មកជានិច្ច។</p></section>
+<section class="st"><h3><span>ជំហាន 2 · បញ្ហា</span>0 s: ម៉ាស៊ីនឈប់ដំណើរការ</h3>
+<p>ការផ្គត់ផ្គង់ថាមពលរបស់ node-3 ខូច។ ម៉ាស៊ីនបាត់ទៅ រួមជាមួយ API replica និង database ដែលដំណើរការលើវា។</p>
+<p>ប៉ុន្តែសម្រាប់ cluster មិនទាន់មានអ្វីប្រែប្រួលទេ៖ node នៅតែជា Ready ហើយ pod នៅតែជា Running ក្នុង kubectl។ ភាពខុសគ្នាតែមួយគឺភាពស្ងាត់ស្ងៀម៖ របាយការណ៍របស់ node-3 លែងមកដល់។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> ក្នុងរយៈពេលប៉ុន្មានវិនាទីដំបូង kubectl បង្ហាញ Running សម្រាប់អ្វីដែលលែងមាន។ វាបង្ហាញស្ថានភាពចុងក្រោយដែលស្គាល់ មិនមែនស្ថានភាពពិតទេ។</p>
+<pre><code>kubectl get nodes</code></pre></section>
+<section class="st"><h3><span>ជំហាន 3 · គំនិតគោល</span>50 s: node ក្លាយជា NotReady</h3>
+<p>controller រង់ចាំមួយរយៈមុននឹងសង្ស័យ៖ node-monitor-grace-period គឺ 50 វិនាទី (វាជា 40 s រហូតដល់កំណែ 1.31)។ បើគ្មានរបាយការណ៍ក្នុងរយៈពេលនោះ វាសម្គាល់ node-3 ជា NotReady ដោយមាន status Unknown។</p>
+<p>ក្នុងពេលតែមួយ វាសម្គាល់ pod របស់ node-3 ថាមិនទាន់ត្រៀមខ្លួន (Ready: False)។ ការនេះដក pod ទាំងនោះចេញពី endpoint របស់ Service រួចហើយ៖ ចាប់ពីពេលនេះ គ្មាន client ណាត្រូវបានបញ្ជូនទៅ node ដែលស្លាប់ទេ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> ផលប៉ះពាល់ដំបូងនៃ node ស្លាប់គឺលើ traffic មិនមែនលើ pod ទេ៖ ក្នុងរយៈ ~50 s Service ឈប់ផ្ញើ client ទៅទីនោះ។</p>
+<p class="nt good"><b>គួរដឹង:</b> រវាង 0 ដល់ 50 s សំណើមួយចំនួននៅតែធ្លាក់ទៅ node ដែលស្លាប់ ហើយបរាជ័យ។ ការព្យាយាមម្តងទៀត (retry) នៅក្នុង client ឬ Ingress បិទគម្លាតនោះ។</p>
+<pre><code>kubectl get nodes</code></pre></section>
+<section class="st"><h3><span>ជំហាន 4 · គំនិតគោល</span>node ទទួលបាលស្លាក “បិទ”</h3>
+<p>រួមជាមួយ NotReady controller ដាក់ taint ពីរលើ node-3៖ node.kubernetes.io/unreachable ជាមួយ effect NoSchedule និងអ្វីដូចគ្នាជាមួយ effect NoExecute។</p>
+<p>taint គឺជាស្លាកនៅមាត់ទ្វារ node។ NoSchedule មានន័យថា “កុំដាក់ pod ថ្មីនៅទីនេះ” ដូច្នេះ scheduler មិនអើពើ node-3។ NoExecute មានន័យថា “អ្នកដែលនៅទីនេះត្រូវចាកចេញ” ប៉ុន្តែបន្ទាប់ពីរយៈពេលដែល pod នីមួយៗអត់ឱនបាន។</p>
+<p class="nt good"><b>គួរដឹង:</b> បើម៉ាស៊ីនគ្រាន់តែបាត់បណ្តាញ container របស់វានៅតែដំណើរការនៅក្នុងនោះ ដោយមិនដឹងអ្វីសោះ។ នេះជាមូលហេតុដែល Kubernetes ប្រុងប្រយ័ត្នមុននឹងបង្កើត pod ឡើងវិញនៅកន្លែងផ្សេង។</p>
+<pre><code>kubectl describe node node-3</code></pre></section>
+<section class="st"><h3><span>ជំហាន 5 · គំនិតគោល</span>រាល់ pod អត់ឱនបាន 5 នាទី</h3>
+<p>រាល់ pod ទទួលបាន toleration សម្រាប់ taint ទាំងនេះដោយស្វ័យប្រវត្តិ ដោយអ្នកមិនបាច់ស្នើ៖ tolerationSeconds: 300។ វាដូចជានិយាយថា “បើ node របស់ខ្ញុំបាត់ ខ្ញុំនឹងរង់ចាំ 5 នាទីមុននឹងចាកចេញ”។</p>
+<p>មូលហេតុ៖ ការដាច់បណ្តាញខ្លីៗកើតមានញឹកញាប់។ បើ Kubernetes បង្កើតអ្វីៗឡើងវិញរាល់ពេលមានបញ្ហាបន្តិចបន្តួច switch ដែលចាប់ផ្តើមឡើងវិញអាចធ្វើឱ្យ cluster ពាក់កណ្តាលផ្លាស់ទីដោយឥតប្រយោជន៍។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> pod នៅលើ node ដែលស្លាប់ត្រូវបានបណ្តេញចេញប្រហែល 5 នាទីបន្ទាប់ពី NotReady ប៉ុណ្ណោះ។ សរុបមក replica ថ្មីលេចឡើងប្រហែល 5 នាទី 50 វិនាទីបន្ទាប់ពីការគាំង។</p>
+<p class="nt good"><b>គួរដឹង:</b> អ្នកអាចកែវាតាម pod៖ toleration សម្រាប់ node.kubernetes.io/unreachable ជាមួយ tolerationSeconds: 30 ធ្វើឱ្យ pod ប្តូរ node លឿនជាងច្រើន។ ល្អសម្រាប់កម្មវិធី stateless តែប្រថុយសម្រាប់ database។</p></section>
+<section class="st"><h3><span>ជំហាន 6 · ដំណោះស្រាយ</span>5 នាទី 50 វិនាទី៖ pod ត្រូវបានបណ្តេញចេញ</h3>
+<p>អស់ពេលហើយ។ controller លុប pod របស់ node-3 ដែលឥឡូវបង្ហាញជា Terminating។</p>
+<p>ReplicaSet របស់ API សម្គាល់ឃើញថាវាមាន replica ពិតតែ 2 ហើយបង្កើតមួយថ្មី។ scheduler ជ្រើសរើស node-1 ដែលមានទំហំទំនេរ ហើយគោរព taint៖ node-3 មិនត្រូវបានពិចារណាសោះ។ ក្នុងរយៈប៉ុន្មានវិនាទី API ត្រឡប់មកមាន 3 replica ដែលត្រៀមខ្លួនវិញ។</p>
+
+<pre><code>kubectl get pods -o wide</code></pre></section>
+<section class="st"><h3><span>ជំហាន 7 · គំនិតគោល</span>pod ចាស់នៅជា Terminating</h3>
+<p>API pod ចាស់បន្តបង្ហាញជា Terminating ហើយអាចនៅបែបនោះជាច្រើនម៉ោង។ ដើម្បីបាត់ទៅជាអចិន្ត្រៃយ៍ kubelet របស់ node-3 ត្រូវតែបញ្ជាក់ថាវាបានបញ្ឈប់ container ប៉ុន្តែវាមិននៅទីនោះដើម្បីឆ្លើយទេ។</p>
+<p>សម្រាប់ Deployment ការនេះមិនសំខាន់ទេ៖ វាបានបង្កើតអ្នកជំនួសរួចហើយ ហើយមិនរាប់ pod ដែលកំពុងត្រូវលុបទេ។ pod “zombie” គ្រាន់តែយកបន្ទាត់មួយក្នុង kubectl ប៉ុណ្ណោះ។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> pod ជាប់ក្នុង Terminating លើ node NotReady គឺធម្មតា។ វាមិនមានន័យថា cluster ជាប់គាំងទេ។</p></section>
+<section class="st"><h3><span>ជំហាន 8 · បញ្ហា</span>database មិនត្រឡប់មកវិញដោយខ្លួនឯងទេ</h3>
+<p>db-0 ខុសគ្នា។ StatefulSet សន្យាថានឹងមិនដែលមាន pod ពីរមានឈ្មោះដូចគ្នាក្នុងពេលតែមួយទេ។ ខណៈដែល db-0 ចាស់នៅជា Terminating វានឹងមិនបង្កើត db-0 មួយទៀតទេ។</p>
+<p>ហើយ cluster មិនអាចប្រាប់បានថាម៉ាស៊ីនស្លាប់ ឬគ្រាន់តែបាត់បណ្តាញ ខណៈ database នៅតែសរសេរទៅឌីស្កីទេ។ db-0 ទីពីរអាចមានន័យថា database ពីរសរសេរទៅទិន្នន័យតែមួយ។</p>
+<p class="nt key"><b>គំនិតសំខាន់:</b> សម្រាប់ Deployment node ស្លាប់ជួសជុលខ្លួនឯងក្នុងរយៈប្រហែល 6 នាទី។ សម្រាប់ StatefulSet ត្រូវមានអ្នកណាម្នាក់បញ្ជាក់ថាម៉ាស៊ីនស្លាប់ពិតប្រាកដ។</p>
+<pre><code>kubectl get pods -l app=db</code></pre></section>
+<section class="st"><h3><span>ជំហាន 9 · បញ្ហា</span>ការបង្ខំលុបមិនគ្រប់គ្រាន់ទេ</h3>
+<p>មនុស្សជាច្រើនបង្ខំលុប៖ kubectl delete pod db-0 --force --grace-period=0។ pod ចាស់បាត់ពី cluster ហើយ StatefulSet បង្កើត db-0 ថ្មីលើ node-2។</p>
+<p>ប៉ុន្តែឌីស្កីរបស់ database (ReadWriteOnce) នៅតែត្រូវបានកត់ត្រាថាភ្ជាប់ទៅ node-3។ pod ថ្មីជាប់ក្នុង ContainerCreating ជាមួយកំហុស Multi-Attach ព្រោះ RWO volume អាចភ្ជាប់ទៅ node តែមួយក្នុងពេលតែមួយប៉ុណ្ណោះ។ Kubernetes រង់ចាំ 6 នាទីទៀតមុននឹងបង្ខំផ្ដាច់វា។</p>
+<p class="nt warn"><b>ប្រយ័ត្ន:</b> --force លុបតែកំណត់ត្រាក្នុង cluster ប៉ុណ្ណោះ វាមិនបិទអ្វីទាំងអស់។ ប្រើវាតែពេលអ្នកប្រាកដថាម៉ាស៊ីនបិទ បើមិនដូច្នោះអ្នកអាចមាន database ពីរលើឌីស្កីតែមួយ។</p>
+<pre><code>kubectl delete pod db-0 --force --grace-period=0</code></pre></section>
+<section class="st"><h3><span>ជំហាន 10 · ដំណោះស្រាយ</span>វិធីត្រឹមត្រូវ៖ ប្រាប់ថា node ស្លាប់</h3>
+<p>តាំងពីកំណែ 1.28 មានវិធីផ្លូវការ៖ បន្ទាប់ពីបញ្ជាក់ថាម៉ាស៊ីនបិទ អ្នកដាក់ taint node.kubernetes.io/out-of-service លើ node។</p>
+<p>វាដូចជាប្រាប់ cluster ថា “ជឿខ្ញុំចុះ ម៉ាស៊ីននេះមិនត្រឡប់មកវិញឆាប់ៗទេ”។ Kubernetes លុប pod ដែលជាប់គាំងភ្លាមៗ ផ្ដាច់ volume ហើយអនុញ្ញាតឱ្យ StatefulSet បង្កើត db-0 ឡើងវិញលើ node ផ្សេង ដោយមិនបាច់រង់ចាំ 6 នាទី។</p>
+<p class="nt good"><b>គួរដឹង:</b> នៅលើ cloud នៅពេល VM ត្រូវបានលុប cloud controller manager ជាធម្មតាដក Node object ចេញពី cluster ដែលមានផលប៉ះពាល់ស្រដៀងគ្នា។</p>
+<pre><code>kubectl taint nodes node-3 node.kubernetes.io/out-of-service=nodeshutdown:NoExecute</code></pre></section>
+<section class="st"><h3><span>ជំហាន 11 · ដំណោះស្រាយ</span>ម៉ាស៊ីនត្រឡប់មកវិញ ប៉ុន្តែនៅទទេ</h3>
+<p>ការផ្គត់ផ្គង់ថាមពលត្រូវបានជំនួស ហើយ node-3 boot ឡើងវិញ។ kubelet រាយការណ៍ម្តងទៀត node ក្លាយជា Ready ហើយ unreachable taint បាត់ទៅដោយខ្លួនឯង។ ចំណែក out-of-service taint អ្នកត្រូវដកចេញដោយដៃ។</p>
+<p>pod មិនត្រឡប់ទៅ node-3 វិញទេ៖ Kubernetes មិនបែងចែកឡើងវិញនូវអ្វីដែលកំពុងដំណើរការរួចហើយទេ។ node-3 ទទួលតែ pod ថ្មីចាប់ពីពេលនេះទៅ។ ដើម្បីចែកចាយឡើងវិញ សូមប្រើ kubectl rollout restart ឬឧបករណ៍ដូចជា descheduler។</p>
+
+<pre><code>kubectl taint nodes node-3 node.kubernetes.io/out-of-service-</code></pre></section>
+<section class="st"><h3><span>ជំហាន 12 · សង្ខេប</span>សង្ខេប៖ ពេលវេលានៃ node ស្លាប់</h3>
+<p>នៅពេល node ដាច់ Kubernetes ដំបូងសង្ស័យ បន្ទាប់មកញែកវាចេញ ហើយទើបបង្កើតឡើងវិញ។ គ្រប់ដំណាក់កាលមាន timer ហើយទាំងអស់អាចកែតម្រូវបាន។</p>
+<p>ដើម្បីឱ្យរងគ្រោះតិច៖ ដំណើរការយ៉ាងហោចណាស់ 2 replica ចែកចាយវាលើ node ផ្សេងៗគ្នា (topologySpreadConstraints ឬ anti-affinity) ហើយប្រើ retry។ PodDisruptionBudget មិនការពារពីម៉ាស៊ីនស្លាប់ទេ វាអនុវត្តតែលើការបណ្តេញចេញដែលបានគ្រោងទុកដូចជា drain ប៉ុណ្ណោះ។</p>
+
+<table><thead><tr><th>ពេលណា</th><th>អ្វីកើតឡើង</th></tr></thead><tbody><tr><td>0 s</td><td>node ឈប់រាយការណ៍ គ្មានអ្វីប្រែប្រួលក្នុង kubectl</td></tr><tr><td>~50 s</td><td>NotReady, pod ចាកចេញពី Service, unreachable taint</td></tr><tr><td>~5 min 50 s</td><td>pod ត្រូវបានបណ្តេញចេញ Deployment បង្កើតវាឡើងវិញនៅកន្លែងផ្សេង</td></tr><tr><td>StatefulSet</td><td>រង់ចាំការបញ្ជាក់៖ out-of-service ឬ --force</td></tr><tr><td>RWO volume</td><td>ត្រូវបានដោះលែងតែជាមួយ out-of-service ឬបន្ទាប់ពី 6 នាទីទៀត</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=km#nodefail-1">▶ បើកមេរៀនអន្តរកម្ម</a>
+<nav class="pn"><a href="../../../km/lesson/probes/" rel="prev">មេរៀនមុន: ការត្រួតពិនិត្យសុខភាព៖ readiness, liveness និង startup</a><a href="../../../km/lesson/helm/" rel="next">មេរៀនបន្ទាប់: Helm និង Kustomize</a></nav>
+</main>
+</body>
+</html>
