@@ -1,0 +1,104 @@
+/* IGDISCO brand layer — loaded after css/app.css.
+   Palette, typography and gradient follow the IGDISCO brand guide:
+   Primary Blue #0C51A3 · Deep Purple #662D91 · Magenta #92278F · Cyan #00B3F0 · Ink #1F2937 · Surface #F3F4F8.
+   Headings: Barlow Semi Condensed (web stand-in for Bahnschrift). Body: Inter. Khmer: Noto Sans Khmer.
+   Diagram colours that carry meaning (healthy/failed pods, Kubernetes blue) are intentionally left as they were.
+   To go back to the original look, remove the <link> to this file in index.html. */
+
+:root{
+  --ig-blue:#0C51A3; --ig-purple:#662D91; --ig-magenta:#92278F; --ig-cyan:#00B3F0;
+  --ig-gradient:linear-gradient(90deg,#662D91 0%,#92278F 45%,#00B3F0 100%);
+  --ig-h:light-dark(#0C51A3,#6EA8FF);          /* H1/H2 (dark mode: lightened blue for contrast) */
+  --ig-h3:light-dark(#662D91,#C39BE8);         /* H3 */
+  --ig-tint:light-dark(#E8EFFA,#1B2A55);       /* selected / hover background */
+  --ig-font-head:"Barlow Semi Condensed","Bahnschrift","Noto Sans Khmer","Segoe UI",sans-serif;
+  --ig-font-body:"Inter","Noto Sans Khmer","Khmer OS Battambang","Khmer Sangam MN","Segoe UI",Arial,sans-serif;
+
+  --paper:light-dark(#FFFFFF,#0B1020);
+  --paper2:light-dark(#F3F4F8,#111833);
+  --card:light-dark(#FFFFFF,#141C38);
+  --line:light-dark(#E5E7EB,#252E4D);
+  --line2:light-dark(#CBD2E0,#37426A);
+  --ink:light-dark(#1F2937,#E5E7EB);
+  --muted:light-dark(#6B7280,#9CA3B8);
+  --drop:light-dark(#D3DEF0,#05070F);
+  --grid:light-dark(#E5E7EB,#1E2745);
+  --slabT:light-dark(#F7F9FC,#1A2342);
+  --slabS:light-dark(#E1E7F1,#121933);
+  --edge:light-dark(#1F2937,#05070F);
+}
+
+/* ---------- Typography ---------- */
+body{font-family:var(--ig-font-body);font-size:14px;line-height:1.65}
+:lang(km) body{font-size:14.5px;line-height:1.95}
+h1,h2,h3,h4,.th,.logo span,.progc .ph,.met b,.kind,.tabs button{font-family:var(--ig-font-head)}
+h1,h2{color:var(--ig-h)}
+h3{color:var(--ig-h3)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:0}
+h1{letter-spacing:-.01em}
+.tabs button{font-weight:600;font-size:14.5px}
+:lang(km) h1,:lang(km) h2,:lang(km) h3,:lang(km) h4,:lang(km) .tabs button{font-weight:700}
+.main h1::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--ig-gradient);margin-top:10px}
+
+/* ---------- Header: logo, gradient edge ---------- */
+.bar{border-bottom:0;background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ig-gradient)}
+.logo{gap:12px;font-weight:700;font-size:21px}
+.logo img{display:block;height:46px;width:auto;flex:none}
+.logo .ig-d{display:none}
+@media (prefers-color-scheme:dark){html:not([data-k8s=light]) .logo .ig-l{display:none}html:not([data-k8s=light]) .logo .ig-d{display:block}}
+html[data-k8s=dark] .logo .ig-l{display:none}html[data-k8s=dark] .logo .ig-d{display:block}
+.logo span{color:var(--ig-h);line-height:1}
+.logo mark{background:var(--ig-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding:0}
+@media(max-width:560px){.logo img{height:34px}.logo span{font-size:15px}}
+
+/* ---------- Controls: borders softened, brand tints instead of green ---------- */
+.ib,.chip,.cap,.sres,.pbar,.progc li b,.exseg,.pop{border-color:var(--line2)}
+.chip,.cap,.sres,.les.on,.tabs button[aria-current=page]{box-shadow:0 1px 3px rgba(12,81,163,.14)}
+.ib:focus-visible,.pop:focus-visible,.les:focus-visible,.dot button:focus-visible,.tabs button:focus-visible{outline-color:var(--ig-cyan)}
+.search:focus-within{border-color:var(--ig-blue)}
+
+.les.on,.sres button:hover,.sres button:focus-visible,.chip.b,.chip.sim,.comp .lk button:hover,
+.langm button:hover,.langm button[aria-checked=true],.fstog:hover,#motionB[aria-pressed="true"],
+.qzo button[aria-checked="true"],.qzgrid button.an,.rb.cur,.dot.past button{background:var(--ig-tint)}
+.les.on,.qzo button[aria-checked="true"],.rb.cur{border-color:var(--ig-blue)}
+.les.on{color:var(--ig-h)}
+
+/* tabs: tinted pill with a brand-gradient underline */
+.tabs button:hover{background:var(--ig-tint)}
+.tabs button[aria-current=page]{color:var(--ig-h);border-color:transparent;
+  background:var(--ig-gradient) left bottom/100% 3px no-repeat,var(--ig-tint)}
+
+/* step dots */
+.dot.on button{background:var(--ig-blue);color:#fff;border-color:var(--ig-blue);box-shadow:none;outline:3px solid color-mix(in srgb,var(--ig-cyan) 40%,transparent)}
+
+/* primary buttons (Next, Start…) */
+.pop.go,.qz .pop.go{background:var(--ig-blue);border-color:var(--ig-blue);color:#fff;box-shadow:0 1px 3px rgba(12,81,163,.3)}
+html[data-k8s=dark] .pop.go,html[data-k8s=dark] .qz .pop.go{background:#2563EB;border-color:#2563EB}
+@media (prefers-color-scheme:dark){html:not([data-k8s=light]) .pop.go,html:not([data-k8s=light]) .qz .pop.go{background:#2563EB;border-color:#2563EB}}
+
+/* progress */
+.pbar i{background:var(--ig-gradient)}
+.progc li b{background:linear-gradient(90deg,var(--ig-blue) var(--p),transparent var(--p))}
+
+/* cards */
+.card{box-shadow:0 1px 2px rgba(31,41,55,.05),0 10px 24px -18px rgba(12,81,163,.35)}
+.dia{background:var(--paper2)}
+
+/* author credit (LinkedIn) */
+.credit__x{background:var(--ig-blue);border-color:var(--ig-blue);color:#fff;box-shadow:none}
+.credit__text b span{background:none;color:var(--ig-h)}
+
+/* ---------- Footer (brand contact block + gradient bar) ---------- */
+.igfoot{margin-top:18px;border-top:0;position:relative;padding:20px max(16px,2vw) 26px;background:var(--paper2);color:var(--muted);font-size:12px;line-height:1.7}
+.igfoot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ig-gradient)}
+.igfoot .in{max-width:1640px;margin:0 auto;display:flex;gap:18px 32px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.igfoot .brand{display:flex;align-items:center;gap:12px}
+.igfoot img{height:44px;width:auto;display:block}
+.igfoot .ig-d{display:none}
+@media (prefers-color-scheme:dark){html:not([data-k8s=light]) .igfoot .ig-l{display:none}html:not([data-k8s=light]) .igfoot .ig-d{display:block}}
+html[data-k8s=dark] .igfoot .ig-l{display:none}html[data-k8s=dark] .igfoot .ig-d{display:block}
+.igfoot b{color:var(--ig-h);font-family:var(--ig-font-head);font-size:14px;font-weight:700}
+.igfoot a{color:var(--ig-h);text-decoration:none}.igfoot a:hover{text-decoration:underline}
+.igfoot .svc{display:block;color:var(--ig-magenta);font-family:var(--ig-font-head);letter-spacing:.04em;font-size:11px;text-transform:uppercase}
+.igfoot .lic{font-size:11px}
