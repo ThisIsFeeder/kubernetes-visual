@@ -39,7 +39,7 @@ test('robots.txt points to the sitemap, which is valid XML', () => {
 
 test('index.html loads only the language loader, not the two text files (ADR-003)', () => {
   const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
-  assert.ok(html.includes('src="i18n/labels.js"'));
-  assert.ok(html.includes('src="js/boot.js"'));
+  assert.ok(html.includes('src="i18n/labels.js'));  // the build tag (?v=...) follows the file name
+  assert.ok(html.includes('src="js/boot.js'));
   assert.ok(!/src="i18n\/(pt|en)\.js"/.test(html));
 });

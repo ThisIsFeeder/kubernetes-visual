@@ -30,7 +30,7 @@ test('terminal shows the simulation notice and runs a typed command', async ({ p
   await term.locator('input').fill('cat deployment.yaml');
   await term.locator('input').press('Enter');
   await expect(term.locator('.tout')).toContainText('kind: Deployment');
-  await expect(term.locator('.tout')).toContainText('Somente leitura');
+  await expect(term.locator('.tout')).toContainText('Read-only');
 });
 
 test('a lesson without a terminal hides the terminal', async ({ page }) => {

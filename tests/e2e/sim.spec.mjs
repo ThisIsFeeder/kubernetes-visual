@@ -15,7 +15,7 @@ test('take down node-3, jump to NotReady and eviction, go back 1 s and return to
   await page.locator('#simn button[data-n="2"]').click();        // takes it down (and starts playing)
   await page.locator('#simplay').click();                         // pauses
   await page.evaluate(() => SIMUI.sim().seek(1));                 // ensures the starting point (t=1)
-  await expect(page.locator('#simf')).toContainText('node-3 desligou');
+  await expect(page.locator('#simf')).toContainText('node-3 went down');
 
   await page.locator('[data-a="next"]').click();                  // next: NotReady (last Lease at 0, 51 − 0 > 50)
   await expect(met(page, 0)).toHaveText('0:51');
@@ -38,7 +38,7 @@ test('take down node-3, jump to NotReady and eviction, go back 1 s and return to
   await expect(met(page, 3)).toHaveText('0');
 
   await page.locator('a[href="#nodefail-1"]').click();
-  await expect(page.locator('#title')).toHaveText('Quando um node cai');
+  await expect(page.locator('#title')).toHaveText('When a node goes down');
   await expect(page.locator('body')).not.toHaveClass(/simmode/);
   expect(errors).toEqual([]);
 });

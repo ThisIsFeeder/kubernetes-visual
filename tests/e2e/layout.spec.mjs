@@ -67,8 +67,8 @@ test('side menu: edge handle collapses; icon column with tooltips, submenu per m
 
   // clicking a lesson navigates and keeps the menu collapsed
   await m3.click();
-  await fly.locator('.les', { hasText: 'Quando um node cai' }).click();
-  await expect(page.locator('#title')).toHaveText('Quando um node cai');
+  await fly.locator('.les', { hasText: 'When a node goes down' }).click();
+  await expect(page.locator('#title')).toHaveText('When a node goes down');
   await expect(fly).toBeHidden();
   await expect(page.locator('body')).toHaveClass(/sidecol/);
 

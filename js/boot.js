@@ -9,7 +9,8 @@
   if(l!=='en'&&l!=='km')l=(navigator.language||'en').toLowerCase().indexOf('km')===0?'km':'en';
   window.K8S_LANG=l;
   try{if(localStorage.getItem('k8s-side')==='0')document.body.classList.add('sidecol')}catch(e){}  // side menu collapsed
-  function add(src,cb){var s=document.createElement('script');s.src=src;s.async=false;if(cb){s.onload=cb;s.onerror=cb}document.head.appendChild(s)}
+  var BUILD='20261204a';  // bump when files change so browsers do not serve stale copies
+  function add(src,cb){var s=document.createElement('script');s.src=src+(src.indexOf('?')<0?'?v='+BUILD:'');s.async=false;if(cb){s.onload=cb;s.onerror=cb}document.head.appendChild(s)}
   ['i18n/'+l+'.js','js/content.js','js/renderer.js','js/ui.js'].forEach(function(src){add(src)});
   /** Loads scripts on demand, in order, and calls cb after the last one (e.g. the simulator). */
   var loaded={};
